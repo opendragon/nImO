@@ -315,10 +315,9 @@ nImO::WatchWindow::describe
     (void)
 {
     ODL_ENTER(); //####
-    QMessageBox     msgBox{this};
+    QMessageBox msgBox{this};
 
-    msgBox.setText(QApplication::applicationDisplayName());
-    msgBox.setInformativeText(tr("An application to explore GUI features for nImO."));
+    msgBox.setInformativeText(tr("An application to monitor the log, Registry and status channels for nImO."));
     msgBox.setStandardButtons(QMessageBox::Ok);
     msgBox.setDefaultButton(QMessageBox::Ok);
     msgBox.exec();

@@ -244,6 +244,12 @@ if(APPLE)
     function(fix_app_dynamic_libs target)
         add_custom_command(TARGET ${target}
                             POST_BUILD COMMAND
+                            mkdir -p ${target}.app/Contents/Frameworks)
+        add_custom_command(TARGET ${target}
+                            POST_BUILD COMMAND
+                            cp ${odl_LIBRARY} ../../nImO/libnImOcommon.dylib ${target}.app/Contents/Frameworks)
+        add_custom_command(TARGET ${target}
+                            POST_BUILD COMMAND
                             install_name_tool -change libnImOcommon.dylib
                             @executable_path/../Frameworks/libnImOcommon.dylib ${target}.app/Contents/MacOS/${target})
         add_custom_command(TARGET ${target}

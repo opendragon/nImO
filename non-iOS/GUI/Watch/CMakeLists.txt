@@ -48,13 +48,13 @@ else()
     set(VERS_RESOURCE "")
 endif()
 
-find_package(Qt6 REQUIRED COMPONENTS Widgets Gui Core)
+# Note that 'extra' components are needed beyond the minimal...
+find_package(Qt6 REQUIRED COMPONENTS Widgets Gui Core Pdf Svg VirtualKeyboard)
 
 qt_standard_project_setup()
 
 # Set up our program
 qt_add_executable(${THIS_TARGET}
-                    WIN32 MACOSX_BUNDLE
                     ${THIS_SOURCE_DIR}/nImOwatchFilterDialog.cpp
                     ${THIS_SOURCE_DIR}/nImOwatchMain.cpp
                     ${THIS_SOURCE_DIR}/nImOwatchThread.cpp
@@ -70,7 +70,6 @@ if(APPLE)
     set(MACOSX_BUNDLE_INFO_STRING "${nImO_VERSION}, Copyright 2026 ${nImO_COMPANY}")
     set(MACOSX_BUNDLE_LONG_VERSION_STRING "${nImO_VERSION}")
     set(MACOSX_BUNDLE_SHORT_VERSION_STRING "${nImO_VERSION}")
-#    set_target_properties(${THIS_TARGET} PROPERTIES MACOSX_BUNDLE TRUE)
 endif()
 
 # Note that the order of inclusion of libraries is critical in Linux, as they appear to only be
@@ -80,7 +79,15 @@ target_link_libraries(${THIS_TARGET}
                         ${nImO_LINK_LIBRARIES}
                         Qt6::Widgets
                         Qt6::Gui
-                        Qt6::Core)
+                        Qt6::Core
+                        Qt6::Pdf
+                        Qt6::Svg
+                        Qt6::VirtualKeyboard)
+
+set_target_properties(${THIS_TARGET}
+                        PROPERTIES
+                        WIN32_EXECUTABLE TRUE
+                        MACOSX_BUNDLE TRUE)
 
 #fix_dynamic_libs(${THIS_TARGET})
 

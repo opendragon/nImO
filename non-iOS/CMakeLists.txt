@@ -61,6 +61,7 @@ if(APPLE)
 endif()
 
 include(../nImOcommonSettings.cmake NO_POLICY_SCOPE)
+include(../nImOfixDynamic.cmake NO_POLICY_SCOPE)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -232,50 +233,9 @@ if(LINUX)
 #    set(nImO_LINK_LIBRARIES ${nImO_LINK_LIBRARIES} dns_sd)
 endif()
 
-if(APPLE)
-    function(fix_dynamic_libs target)
-        add_custom_command(TARGET ${target} POST_BUILD COMMAND install_name_tool -change
-                            libnImOcommon.dylib "@rpath/libnImOcommon.dylib" ${target})
-
-        add_custom_command(TARGET ${target} POST_BUILD COMMAND install_name_tool -change
-                            ${odl_LIBRARY_ROOT} "@rpath/${odl_LIBRARY_ROOT}" ${target})
-
-    endfunction()
-    function(fix_app_dynamic_libs target)
-        add_custom_command(TARGET ${target}
-                            POST_BUILD COMMAND
-                            mkdir -p ${target}.app/Contents/Frameworks)
-        add_custom_command(TARGET ${target}
-                            POST_BUILD COMMAND
-                            cp ${odl_LIBRARY} ../../nImO/libnImOcommon.dylib ${target}.app/Contents/Frameworks)
-        add_custom_command(TARGET ${target}
-                            POST_BUILD COMMAND
-                            install_name_tool -change libnImOcommon.dylib
-                            @executable_path/../Frameworks/libnImOcommon.dylib ${target}.app/Contents/MacOS/${target})
-        add_custom_command(TARGET ${target}
-                            POST_BUILD COMMAND
-                            install_name_tool -change ${odl_LIBRARY_ROOT}
-                            @executable_path/../Frameworks/${odl_LIBRARY_ROOT} ${target}.app/Contents/MacOS/${target})
-        add_custom_command(TARGET ${target}
-                            POST_BUILD COMMAND
-                            install_name_tool -change "@rpath/${odl_LIBRARY_ROOT}"
-                            @executable_path/../Frameworks/${odl_LIBRARY_ROOT} ${target}.app/Contents/MacOS/${target})
-    endfunction()
-elseif(UNIX)
-    function(fix_dynamic_libs target)
-    endfunction()
-    function(fix_app_dynamic_libs target)
-    endfunction()
-else()
-# Do nothing
-    function(fix_dynamic_libs target)
-    endfunction()
-    function(fix_app_dynamic_libs target)
-    endfunction()
-endif()
-
 install(FILES
         ${nImO_CONFIG_DIR}/nImOConfig.cmake
+        ${nImO_CONFIG_DIR}/nImOfixDynamic.cmake
         ${CMAKE_CURRENT_BINARY_DIR}/nImOConfigVersion.cmake
         DESTINATION ${LIB_DEST}
         COMPONENT scripts)

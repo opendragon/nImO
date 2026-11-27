@@ -395,6 +395,7 @@
 		F69DD8F92B8CA93200B8C8CB /* nImOaddInputChannelCommandHandler.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = nImOaddInputChannelCommandHandler.h; path = nImO/CommandHandlers/nImOaddInputChannelCommandHandler.h; sourceTree = "<group>"; };
 		F69DD8FA2B8CAA6E00B8C8CB /* nImOaddOutputChannelCommandHandler.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOaddOutputChannelCommandHandler.cpp; path = nImO/CommandHandlers/nImOaddOutputChannelCommandHandler.cpp; sourceTree = "<group>"; };
 		F69DD8FB2B8CAA6E00B8C8CB /* nImOaddOutputChannelCommandHandler.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = nImOaddOutputChannelCommandHandler.h; path = nImO/CommandHandlers/nImOaddOutputChannelCommandHandler.h; sourceTree = "<group>"; };
+		F69F396230B999DF0023B566 /* nImOfixDynamic.cmake */ = {isa = PBXFileReference; lastKnownFileType = text; path = nImOfixDynamic.cmake; sourceTree = "<group>"; };
 		F6A395372B39C1910098CF7C /* nImOsetUpSenderCommandHandler.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = nImOsetUpSenderCommandHandler.h; path = nImO/CommandHandlers/nImOsetUpSenderCommandHandler.h; sourceTree = "<group>"; };
 		F6A395382B39C1910098CF7C /* nImOsetUpSenderCommandHandler.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOsetUpSenderCommandHandler.cpp; path = nImO/CommandHandlers/nImOsetUpSenderCommandHandler.cpp; sourceTree = "<group>"; };
 		F6A395392B39C1910098CF7C /* nImOsetUpReceiverCommandHandler.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOsetUpReceiverCommandHandler.cpp; path = nImO/CommandHandlers/nImOsetUpReceiverCommandHandler.cpp; sourceTree = "<group>"; };
@@ -2076,6 +2077,7 @@
 				F6F1D465294CE0E5000B48A7 /* nImOcommonSettings.cmake */,
 				F6F8A1461EA164C5002C7228 /* nImOConfig.cmake */,
 				F6F8A1471EA164C5002C7228 /* nImOConfigVersion.cmake.in */,
+				F69F396230B999DF0023B566 /* nImOfixDynamic.cmake */,
 				F6D7AD05224A5D560095AA43 /* non-iOS */,
 				F6CA167C2CD950EB00BA78EB /* ProgrammableServices */,
 				F60B49742104F787009D2CDA /* README.md */,

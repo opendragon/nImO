@@ -115,6 +115,6 @@ qt_generate_deploy_app_script(TARGET
 
 install(SCRIPT ${deploy_script})
 
-fix_app_dynamic_libs(${THIS_TARGET})
+fix_app_dynamic_libs("" ${THIS_TARGET})
 
 enable_testing()

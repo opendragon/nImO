@@ -36,9 +36,9 @@
 #
 #--------------------------------------------------------------------------------------------------
 
-set(nImO_VERSION_MAJOR 0)
-set(nImO_VERSION_MINOR 8)
-set(nImO_VERSION_PATCH 7)
+set(nImO_VERSION_MAJOR 1)
+set(nImO_VERSION_MINOR 0)
+set(nImO_VERSION_PATCH 0)
 set(nImO_VERSION "${nImO_VERSION_MAJOR}.${nImO_VERSION_MINOR}.${nImO_VERSION_PATCH}")
 set(nImO_COMPANY "OpenDragon")
 

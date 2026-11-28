@@ -92,7 +92,7 @@ nImO::ReceiveQueue::addRawBytesAsMessage
      const std::string &    receivedAsString)
 {
     ODL_OBJENTER(); //####
-    if (! _stop)
+    if ((! _stop) && gKeepRunning)
     {
         ByteVector  inBytes;
 
@@ -152,6 +152,7 @@ nImO::ReceiveQueue::hasMessage
     bool    found{false};
 
     boost::this_thread::yield();
+    if ((! _stop) && gKeepRunning)
     {
         // Check for messages.
         std::unique_lock<std::mutex>    lock{_receivedLock};

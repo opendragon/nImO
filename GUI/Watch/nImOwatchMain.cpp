@@ -39,11 +39,6 @@
 #include "nImOwatchThread.h"
 #include "nImOwatchWindow.h"
 
-//#include <BasicTypes/nImOinteger.h>
-//#include <BasicTypes/nImOstring.h>
-//#include <Containers/nImOstringBuffer.h>
-//#include <Containers/nImOarray.h>
-//#include <Containers/nImOmap.h>
 #include <Contexts/nImOsearchContext.h>
 #include <nImOcallbackFunction.h>
 #include <nImOmainSupport.h>

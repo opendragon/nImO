@@ -87,6 +87,11 @@ namespace nImO
             ~ReceiveFromMulticast
                 (void);
 
+            /*! @brief Stop receiving from the multicast group. */
+            void
+            stop
+                (void);
+
         protected :
             // Protected methods.
 

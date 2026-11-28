@@ -102,6 +102,7 @@ nImO::ReceiveFromMulticast::~ReceiveFromMulticast
     (void)
 {
     ODL_OBJENTER(); //####
+    stop();
     ODL_OBJEXIT(); //####
 } // nImO::ReceiveFromMulticast::~ReceiveFromMulticast
 
@@ -134,6 +135,14 @@ nImO::ReceiveFromMulticast::receiveAMessage
     }
     ODL_OBJEXIT(); //####
 } // nImO::ReceiveFromMulticast::receiveAMessage
+
+void
+nImO::ReceiveFromMulticast::stop
+    (void)
+{
+    _queue.stop();
+    _socket.close();
+} // nImO::ReceiveFromMulticast::stop
 
 #if defined(__APPLE__)
 # pragma mark Global functions

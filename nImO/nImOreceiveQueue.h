@@ -113,7 +113,7 @@ namespace nImO
             hasMessage
                 (void);
 
-            /*! @brief Empty the queue and stop adding to it.*/
+            /*! @brief Empty the queue and stop adding to it. */
             void
             stop
                 (void);

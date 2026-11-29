@@ -1,6 +1,6 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  File:       nImOwatchThread.h
+//  File:       WatcherThread.h
 //
 //  Project:    nImO
 //
@@ -32,16 +32,15 @@
 //              ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
 //              DAMAGE.
 //
-//  Created:    2026-09-27
+//  Created:    2026-11-29
 //
 //--------------------------------------------------------------------------------------------------
 
-#if (! defined(nImOwatchThread_H_))
-# define nImOwatchThread_H_ /* Header guard */
+#if (! defined(WatcherThread_H_))
+# define WatcherThread_H_ /* Header guard */
 
+# include <JuceHeader.h>
 # include <nImOreceiveQueue.h>
-# include <QDebug>
-# include <QThread>
 
 # if defined(__APPLE__)
 #  pragma clang diagnostic push
@@ -54,71 +53,71 @@
 #  pragma clang diagnostic pop
 # endif // defined(__APPLE__)
 
-namespace nImO
+// Forward declarations.
+class WatcherMainWindow;
+
+/*! @brief A class to monitor the receive queue for the application. */
+class WatcherThread final : public juce::Thread
 {
-    /*! @brief A class to monitor the receive queue for the application. */
-    class WatchThread final : public QThread
-    {
-        public :
-            // Public type definitions.
+    public :
+        // Public type definitions.
 
-        protected :
-            // Protected type definitions.
+    protected :
+        // Protected type definitions.
 
-        private :
-            // Private type definitions.
+    private :
+        // Private type definitions.
 
-            /*! @brief The class that this class is derived from. */
-            using inherited = QThread;
+        /*! @brief The class that this class is derived from. */
+        using inherited = juce::Thread;
 
-            Q_OBJECT
+    public :
+        // Public methods.
 
-        public :
-            // Public methods.
+        /*! @brief The constructor.
+         @param[in] name The name of the thread.
+         @param[in] theQueue The queue to hold messages received by this thread.
+         @param[in] theWindow The window where the messages are to be displayed. */
+        WatcherThread
+            (const juce::String &   name,
+             nImO::ReceiveQueue &   theQueue,
+             WatcherMainWindow *    theWindow);
 
-            /*! @brief The constructor. */
-            WatchThread
-                (nImO::ReceiveQueue &   theQueue,
-                 Ptr(QObject)           parent = nullptr);
+        /*! @brief The destructor. */
+        ~WatcherThread
+            (void)
+            override;
 
-            /*! @brief The destructor. */
-            virtual ~WatchThread
-                (void);
+    protected :
+        // Protected methods.
 
-        signals:
-            // Public signals.
+        /*! @brief The run loop for the thread. */
+        void
+        run
+            (void)
+            override;
 
-            void
-            addLine
-                (QString    aLine);
+    private :
+        // Private methods.
 
-        protected :
-            // Protected methods.
+    public :
+        // Public fields.
 
-            void
-            run
-                (void)
-                override;
+    protected :
+        // Protected fields.
 
-        private :
-            // Private methods.
+    private :
+        // Private fields.
 
-        public :
-            // Public fields.
+        /*! @brief The sequence of received messages. */
+        nImO::ReceiveQueue &    _receiveQueue;
 
-        protected :
-            // Protected fields.
+        /*! @brief The window where the messages will be displayed. */
+        WatcherMainWindow * _theWindow;
 
-        private :
-            // Private fields.
-        
-            /*! @brief The sequence of received messages. */
-            ReceiveQueue &  _receiveQueue;
+};
 
-    }; // WatchThread
+/*! @brief Set to @c true to cause the watch thread to terminate. */
+extern std::atomic<bool>    gWatcherThreadStop;
 
-    /*! @brief Set to @c true to cause the watch thread to terminate. */
-    extern std::atomic_bool gWatchThreadStop;
-
-} // nImO
-#endif // not defined(nImOwatchThread_H_)
+#endif // not defined(nImOWatcherThread_H_)

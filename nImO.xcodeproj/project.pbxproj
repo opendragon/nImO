@@ -100,8 +100,6 @@
 		F639E41D2EC613620088F313 /* nImOgetParameterValueResponseHandler.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOgetParameterValueResponseHandler.cpp; path = nImO/ResponseHandlers/nImOgetParameterValueResponseHandler.cpp; sourceTree = "<group>"; };
 		F639E41E2EC6142A0088F313 /* nImOsetParameterValueResponseHandler.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = nImOsetParameterValueResponseHandler.h; path = nImO/ResponseHandlers/nImOsetParameterValueResponseHandler.h; sourceTree = "<group>"; };
 		F639E41F2EC6142A0088F313 /* nImOsetParameterValueResponseHandler.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOsetParameterValueResponseHandler.cpp; path = nImO/ResponseHandlers/nImOsetParameterValueResponseHandler.cpp; sourceTree = "<group>"; };
-		F63A9F0D3067D45C00FB4A85 /* nImOwatchWindow.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = nImOwatchWindow.h; sourceTree = "<group>"; };
-		F63A9F0E3067D46E00FB4A85 /* nImOwatchWindow.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = nImOwatchWindow.cpp; sourceTree = "<group>"; };
 		F63DDD6D2B56AD4100182B28 /* nimo-services.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = "nimo-services.txt"; path = "non-iOS/nimo-services.txt"; sourceTree = "<group>"; };
 		F640ADAD2EC219FE00A83703 /* nImOstart.rc.in */ = {isa = PBXFileReference; lastKnownFileType = text; name = nImOstart.rc.in; path = Start/nImOstart.rc.in; sourceTree = "<group>"; };
 		F640ADAE2EC219FE00A83703 /* nImOstartMain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOstartMain.cpp; path = Start/nImOstartMain.cpp; sourceTree = "<group>"; };
@@ -423,7 +421,6 @@
 		F6AB47A82AB8DACA006A6446 /* nImOaddress.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOaddress.cpp; path = nImO/BasicTypes/nImOaddress.cpp; sourceTree = "<group>"; };
 		F6ACA6D82DCD0EB3004A2336 /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
 		F6ACA6DA2DCD0EB3004A2336 /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
-		F6ACA6DC2DCD0EB3004A2336 /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
 		F6ACA6DE2DCD0EB3004A2336 /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
 		F6ACA6E02DCD0EEE004A2336 /* nImOdisplay.rc.in */ = {isa = PBXFileReference; lastKnownFileType = text; path = nImOdisplay.rc.in; sourceTree = "<group>"; };
 		F6ACA6E12DCD0EEE004A2336 /* nImOdisplayMain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = nImOdisplayMain.cpp; sourceTree = "<group>"; };
@@ -431,9 +428,6 @@
 		F6ACA6E42DCD0EEE004A2336 /* nImOmanage.rc.in */ = {isa = PBXFileReference; lastKnownFileType = text; path = nImOmanage.rc.in; sourceTree = "<group>"; };
 		F6ACA6E52DCD0EEE004A2336 /* nImOmanageMain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = nImOmanageMain.cpp; sourceTree = "<group>"; };
 		F6ACA6E62DCD0EEE004A2336 /* resource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = resource.h; sourceTree = "<group>"; };
-		F6ACA6E82DCD0EEE004A2336 /* nImOwatch.rc.in */ = {isa = PBXFileReference; lastKnownFileType = text; path = nImOwatch.rc.in; sourceTree = "<group>"; };
-		F6ACA6E92DCD0EEE004A2336 /* nImOwatchMain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = nImOwatchMain.cpp; sourceTree = "<group>"; };
-		F6ACA6EA2DCD0EEE004A2336 /* resource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = resource.h; sourceTree = "<group>"; };
 		F6ADA5D72B51500F00BE55B0 /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = CMakeLists.txt; path = "non-iOS/Wiring/CMakeLists.txt"; sourceTree = "<group>"; };
 		F6ADA5D92B51505700BE55B0 /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = CMakeLists.txt; path = "non-iOS/Wiring/Commutator/CMakeLists.txt"; sourceTree = "<group>"; };
 		F6ADA5DB2B5150B100BE55B0 /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = CMakeLists.txt; path = "non-iOS/Wiring/Delay/CMakeLists.txt"; sourceTree = "<group>"; };
@@ -534,6 +528,27 @@
 		F6CA16B02CD955E700BA78EB /* resource.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = resource.h; sourceTree = "<group>"; };
 		F6CA16B12CD955E700BA78EB /* nImOrepeatMain.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = nImOrepeatMain.cpp; sourceTree = "<group>"; };
 		F6CA16B22CD955E700BA78EB /* nImOrepeat.rc.in */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = nImOrepeat.rc.in; sourceTree = "<group>"; };
+		F6CF9E4930BC5833006E59B1 /* watcherIconBig.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = watcherIconBig.jpg; sourceTree = "<group>"; };
+		F6CF9E4B30BC5833006E59B1 /* Info-App.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info-App.plist"; sourceTree = "<group>"; };
+		F6CF9E4C30BC5833006E59B1 /* MeasurableLabel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MeasurableLabel.h; sourceTree = "<group>"; };
+		F6CF9E4D30BC5833006E59B1 /* Watcher.rc.in */ = {isa = PBXFileReference; lastKnownFileType = text; path = Watcher.rc.in; sourceTree = "<group>"; };
+		F6CF9E4E30BC5833006E59B1 /* WatcherApplication.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WatcherApplication.h; sourceTree = "<group>"; };
+		F6CF9E4F30BC5833006E59B1 /* WatcherApplication.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = WatcherApplication.cpp; sourceTree = "<group>"; };
+		F6CF9E5030BC5833006E59B1 /* WatcherBreakHandler.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WatcherBreakHandler.h; sourceTree = "<group>"; };
+		F6CF9E5130BC5833006E59B1 /* WatcherBreakHandler.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = WatcherBreakHandler.cpp; sourceTree = "<group>"; };
+		F6CF9E5230BC5833006E59B1 /* WatcherFilterComponent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WatcherFilterComponent.h; sourceTree = "<group>"; };
+		F6CF9E5330BC5833006E59B1 /* WatcherFilterComponent.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = WatcherFilterComponent.cpp; sourceTree = "<group>"; };
+		F6CF9E5430BC5833006E59B1 /* WatcherMain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = WatcherMain.cpp; sourceTree = "<group>"; };
+		F6CF9E5530BC5833006E59B1 /* WatcherMainComponent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WatcherMainComponent.h; sourceTree = "<group>"; };
+		F6CF9E5630BC5833006E59B1 /* WatcherMainComponent.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = WatcherMainComponent.cpp; sourceTree = "<group>"; };
+		F6CF9E5730BC5833006E59B1 /* WatcherMainWindow.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WatcherMainWindow.h; sourceTree = "<group>"; };
+		F6CF9E5830BC5833006E59B1 /* WatcherMainWindow.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = WatcherMainWindow.cpp; sourceTree = "<group>"; };
+		F6CF9E5930BC5833006E59B1 /* WatcherMenuBar.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WatcherMenuBar.h; sourceTree = "<group>"; };
+		F6CF9E5A30BC5833006E59B1 /* WatcherMenuBar.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = WatcherMenuBar.cpp; sourceTree = "<group>"; };
+		F6CF9E5B30BC5833006E59B1 /* WatcherThread.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WatcherThread.h; sourceTree = "<group>"; };
+		F6CF9E5C30BC5833006E59B1 /* WatcherThread.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = WatcherThread.cpp; sourceTree = "<group>"; };
+		F6CF9E5F30BC5879006E59B1 /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		F6CF9E6030BC5920006E59B1 /* resource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = resource.h; sourceTree = "<group>"; };
 		F6D00FB420D4915000C29946 /* nImOconverters.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = nImOconverters.h; path = nImO/nImOconverters.h; sourceTree = "<group>"; };
 		F6D00FB520D4915000C29946 /* nImOconverters.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = nImOconverters.cpp; path = nImO/nImOconverters.cpp; sourceTree = "<group>"; };
 		F6D1740924128D1000133E72 /* Test_argumentDescriptors.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = Test_argumentDescriptors.txt; path = "non-iOS/Tests/Test_argumentDescriptors.txt"; sourceTree = "<group>"; };
@@ -588,8 +603,6 @@
 		F6E299922B8BD104006FEE77 /* resource.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = resource.h; path = AddChannel/resource.h; sourceTree = "<group>"; };
 		F6E299932B8BD104006FEE77 /* nImOaddChannel.rc.in */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = nImOaddChannel.rc.in; path = AddChannel/nImOaddChannel.rc.in; sourceTree = "<group>"; };
 		F6E299942B8BD104006FEE77 /* nImOaddChannelMain.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = nImOaddChannelMain.cpp; path = AddChannel/nImOaddChannelMain.cpp; sourceTree = "<group>"; };
-		F6E452D93094A2B5006460AC /* nImOwatchFilterDialog.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = nImOwatchFilterDialog.cpp; sourceTree = "<group>"; };
-		F6E452DA3094A388006460AC /* nImOwatchFilterDialog.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = nImOwatchFilterDialog.h; sourceTree = "<group>"; };
 		F6E510812A19675600D52E80 /* nImOgetNamesOfNodesResponseHandler.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOgetNamesOfNodesResponseHandler.cpp; path = nImO/ResponseHandlers/nImOgetNamesOfNodesResponseHandler.cpp; sourceTree = "<group>"; };
 		F6E510822A19675600D52E80 /* nImOgetInformationForAllMachinesResponseHandler.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOgetInformationForAllMachinesResponseHandler.cpp; path = nImO/ResponseHandlers/nImOgetInformationForAllMachinesResponseHandler.cpp; sourceTree = "<group>"; };
 		F6E510832A19675600D52E80 /* nImOgetInformationForAllMachinesResponseHandler.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = nImOgetInformationForAllMachinesResponseHandler.h; path = nImO/ResponseHandlers/nImOgetInformationForAllMachinesResponseHandler.h; sourceTree = "<group>"; };
@@ -751,8 +764,6 @@
 		F6F0F3A329828DA100E8A1CE /* nImOregistryTest.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = nImOregistryTest.cpp; path = Tests/nImOregistryTest.cpp; sourceTree = "<group>"; };
 		F6F0F3A429828DA100E8A1CE /* nImOregistryTest.rc.in */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = nImOregistryTest.rc.in; path = Tests/nImOregistryTest.rc.in; sourceTree = "<group>"; };
 		F6F1D465294CE0E5000B48A7 /* nImOcommonSettings.cmake */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = nImOcommonSettings.cmake; sourceTree = "<group>"; };
-		F6F62CAF30692A3C0070C375 /* nImOwatchThread.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = nImOwatchThread.h; sourceTree = "<group>"; };
-		F6F62CB030692A600070C375 /* nImOwatchThread.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = nImOwatchThread.cpp; sourceTree = "<group>"; };
 		F6F875F72F83B762004A9574 /* nImOvector.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = nImOvector.h; path = nImO/Containers/nImOvector.h; sourceTree = "<group>"; };
 		F6F875F82F83B762004A9574 /* nImOvector.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOvector.cpp; path = nImO/Containers/nImOvector.cpp; sourceTree = "<group>"; };
 		F6F8A1461EA164C5002C7228 /* nImOConfig.cmake */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = nImOConfig.cmake; sourceTree = "<group>"; };
@@ -1936,21 +1947,13 @@
 			path = Manage;
 			sourceTree = "<group>";
 		};
-		F6ACA6DD2DCD0EB3004A2336 /* Watch */ = {
-			isa = PBXGroup;
-			children = (
-				F6ACA6DC2DCD0EB3004A2336 /* CMakeLists.txt */,
-			);
-			path = Watch;
-			sourceTree = "<group>";
-		};
 		F6ACA6DF2DCD0EB3004A2336 /* GUI */ = {
 			isa = PBXGroup;
 			children = (
 				F6484BE42DE07FE00078F729 /* Chart */,
 				F6ACA6D92DCD0EB3004A2336 /* Display */,
 				F6ACA6DB2DCD0EB3004A2336 /* Manage */,
-				F6ACA6DD2DCD0EB3004A2336 /* Watch */,
+				F6CF9E5E30BC5846006E59B1 /* Watcher */,
 				F6ACA6DE2DCD0EB3004A2336 /* CMakeLists.txt */,
 			);
 			name = GUI;
@@ -1977,29 +1980,13 @@
 			path = Manage;
 			sourceTree = "<group>";
 		};
-		F6ACA6EB2DCD0EEE004A2336 /* Watch */ = {
-			isa = PBXGroup;
-			children = (
-				F6E452D93094A2B5006460AC /* nImOwatchFilterDialog.cpp */,
-				F6E452DA3094A388006460AC /* nImOwatchFilterDialog.h */,
-				F6F62CB030692A600070C375 /* nImOwatchThread.cpp */,
-				F6F62CAF30692A3C0070C375 /* nImOwatchThread.h */,
-				F63A9F0E3067D46E00FB4A85 /* nImOwatchWindow.cpp */,
-				F63A9F0D3067D45C00FB4A85 /* nImOwatchWindow.h */,
-				F6ACA6E82DCD0EEE004A2336 /* nImOwatch.rc.in */,
-				F6ACA6E92DCD0EEE004A2336 /* nImOwatchMain.cpp */,
-				F6ACA6EA2DCD0EEE004A2336 /* resource.h */,
-			);
-			path = Watch;
-			sourceTree = "<group>";
-		};
 		F6ACA6EC2DCD0EEE004A2336 /* GUI */ = {
 			isa = PBXGroup;
 			children = (
 				F6484BE22DE07B080078F729 /* Chart */,
 				F6ACA6E32DCD0EEE004A2336 /* Display */,
 				F6ACA6E72DCD0EEE004A2336 /* Manage */,
-				F6ACA6EB2DCD0EEE004A2336 /* Watch */,
+				F6CF9E4830BC5796006E59B1 /* Watcher */,
 			);
 			path = GUI;
 			sourceTree = "<group>";
@@ -2488,6 +2475,57 @@
 				F6CA16B02CD955E700BA78EB /* resource.h */,
 			);
 			path = Repeat;
+			sourceTree = "<group>";
+		};
+		F6CF9E4830BC5796006E59B1 /* Watcher */ = {
+			isa = PBXGroup;
+			children = (
+				F6CF9E4A30BC5833006E59B1 /* Resource */,
+				F6CF9E5D30BC5833006E59B1 /* Source */,
+			);
+			path = Watcher;
+			sourceTree = "<group>";
+		};
+		F6CF9E4A30BC5833006E59B1 /* Resource */ = {
+			isa = PBXGroup;
+			children = (
+				F6CF9E4930BC5833006E59B1 /* watcherIconBig.jpg */,
+			);
+			path = Resource;
+			sourceTree = "<group>";
+		};
+		F6CF9E5D30BC5833006E59B1 /* Source */ = {
+			isa = PBXGroup;
+			children = (
+				F6CF9E6030BC5920006E59B1 /* resource.h */,
+				F6CF9E4B30BC5833006E59B1 /* Info-App.plist */,
+				F6CF9E4C30BC5833006E59B1 /* MeasurableLabel.h */,
+				F6CF9E4D30BC5833006E59B1 /* Watcher.rc.in */,
+				F6CF9E4E30BC5833006E59B1 /* WatcherApplication.h */,
+				F6CF9E4F30BC5833006E59B1 /* WatcherApplication.cpp */,
+				F6CF9E5030BC5833006E59B1 /* WatcherBreakHandler.h */,
+				F6CF9E5130BC5833006E59B1 /* WatcherBreakHandler.cpp */,
+				F6CF9E5230BC5833006E59B1 /* WatcherFilterComponent.h */,
+				F6CF9E5330BC5833006E59B1 /* WatcherFilterComponent.cpp */,
+				F6CF9E5430BC5833006E59B1 /* WatcherMain.cpp */,
+				F6CF9E5530BC5833006E59B1 /* WatcherMainComponent.h */,
+				F6CF9E5630BC5833006E59B1 /* WatcherMainComponent.cpp */,
+				F6CF9E5730BC5833006E59B1 /* WatcherMainWindow.h */,
+				F6CF9E5830BC5833006E59B1 /* WatcherMainWindow.cpp */,
+				F6CF9E5930BC5833006E59B1 /* WatcherMenuBar.h */,
+				F6CF9E5A30BC5833006E59B1 /* WatcherMenuBar.cpp */,
+				F6CF9E5B30BC5833006E59B1 /* WatcherThread.h */,
+				F6CF9E5C30BC5833006E59B1 /* WatcherThread.cpp */,
+			);
+			path = Source;
+			sourceTree = "<group>";
+		};
+		F6CF9E5E30BC5846006E59B1 /* Watcher */ = {
+			isa = PBXGroup;
+			children = (
+				F6CF9E5F30BC5879006E59B1 /* CMakeLists.txt */,
+			);
+			path = Watcher;
 			sourceTree = "<group>";
 		};
 		F6D7AD05224A5D560095AA43 /* non-iOS */ = {

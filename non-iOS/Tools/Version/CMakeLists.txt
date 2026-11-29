@@ -48,14 +48,11 @@ else()
     set(VERS_RESOURCE "")
 endif()
 
-find_package(Qt6 REQUIRED COMPONENTS Widgets Gui Core)
-
-qt_standard_project_setup()
-
 # Set up our program
-qt_add_executable(${THIS_TARGET}
-                   ${THIS_SOURCE_DIR}/nImOversionMain.cpp
-                   ${VERS_RESOURCE})
+# Set up our program
+add_executable(${THIS_TARGET}
+               ${THIS_SOURCE_DIR}/nImOversionMain.cpp
+               ${VERS_RESOURCE})
 
 # Note that the order of inclusion of libraries is critical in Linux, as they appear to only be
 # processed once.

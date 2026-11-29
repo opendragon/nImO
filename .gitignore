@@ -10,6 +10,8 @@ _CPack_Packages
 *.xcscheme
 .qt
 *_autogen
+_deps
+*_artefacts
 cmake_install.cmake
 CMakeCache.txt
 CMakeFiles

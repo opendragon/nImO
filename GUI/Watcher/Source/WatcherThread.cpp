@@ -1,6 +1,6 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  File:       nImOwatchThread.cpp
+//  File:       WatcherThread.h
 //
 //  Project:    nImO
 //
@@ -32,12 +32,12 @@
 //              ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
 //              DAMAGE.
 //
-//  Created:    2026-09-27
+//  Created:    2026-11-29
 //
 //--------------------------------------------------------------------------------------------------
 
-#include "nImOwatchThread.h"
-#include "nImOwatchWindow.h"
+#include "WatcherThread.h"
+#include "WatcherMainWindow.h"
 
 #include <BasicTypes/nImOinteger.h>
 #include <BasicTypes/nImOstring.h>
@@ -72,7 +72,7 @@
 # pragma mark Global constants and variables
 #endif // defined(__APPLE__)
 
-std::atomic_bool    nImO::gWatchThreadStop;
+std::atomic_bool    gWatcherThreadStop;
 
 #if defined(__APPLE__)
 # pragma mark Local functions
@@ -86,35 +86,35 @@ std::atomic_bool    nImO::gWatchThreadStop;
 # pragma mark Constructors and Destructors
 #endif // defined(__APPLE__)
 
-nImO::WatchThread::WatchThread
-    (nImO::ReceiveQueue &   theQueue,
-     Ptr(QObject)           parent) :
-        inherited{parent}, _receiveQueue{theQueue}
+WatcherThread::WatcherThread
+    (const juce::String &   name,
+     nImO::ReceiveQueue &   theQueue,
+     WatcherMainWindow *    theWindow) :
+        inherited{name}, _receiveQueue{theQueue}, _theWindow{theWindow}
 {
     ODL_ENTER(); //####
-    ODL_P2(&theQueue, parent); //####
+    ODL_P2(&theQueue, theWindow); //####
     ODL_EXIT_P(this); //####
-}   // nImO::WatcherThread::WatcherThread
+}   // WatcherThread::WatcherThread
 
-nImO::WatchThread::~WatchThread
+WatcherThread::~WatcherThread
     (void)
 {
     ODL_ENTER(); //####
+    stopThread(2000);
     ODL_EXIT(); //####
-}   // nImO::WatcherThread::~WatcherThread
+}   // WatcherThread::~WatcherThread
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
 #endif // defined(__APPLE__)
 
 void
-nImO::WatchThread::run
+WatcherThread::run
     (void)
 {
     ODL_ENTER(); //####
-    auto    theWindow{ReinterpretCast(Ptr(WatchWindow), parent())};
-
-    for ( ; nImO::gKeepRunning && (! gWatchThreadStop); )
+    for ( ; nImO::gKeepRunning && (! gWatcherThreadStop) && (! threadShouldExit()); )
     {
         if (_receiveQueue.hasMessage())
         {
@@ -122,29 +122,36 @@ nImO::WatchThread::run
             std::string sourceTag;
             bool        processThisMessage;
 
-            switch (nextData->_tag)
+            if (_theWindow->getEnableTracking())
             {
-                case kMessageFromLog :
-                    sourceTag = "%L% "s;
-                    processThisMessage = theWindow->isWatchLogChecked();
-                    break;
+                switch (nextData->_tag)
+                {
+                    case nImO::kMessageFromLog :
+                        sourceTag = "%L% "s;
+                        processThisMessage = _theWindow->getWatchForLogMessages();
+                        break;
 
-                case kMessageFromRegistrySearch :
-                    sourceTag = "%R% "s;
-                    processThisMessage = theWindow->isWatchRegistrySearchChecked();
-                    break;
+                    case nImO::kMessageFromRegistrySearch :
+                        sourceTag = "%R% "s;
+                        processThisMessage = _theWindow->getWatchForRegistrySearchMessages();
+                        break;
 
-                case kMessageFromStatus :
-                    sourceTag = "%S% "s;
-                    processThisMessage = theWindow->isWatchStatusChecked();
-                    break;
+                    case nImO::kMessageFromStatus :
+                        sourceTag = "%S% "s;
+                        processThisMessage = _theWindow->getWatchForStatusMessages();
+                        break;
 
-                default :
-                    processThisMessage = false;
-                    break;
+                    default :
+                        processThisMessage = false;
+                        break;
 
+                }
             }
-            if (nImO::gKeepRunning && processThisMessage && (! gWatchThreadStop))
+            else
+            {
+                processThisMessage = false;
+            }
+            if (nImO::gKeepRunning && processThisMessage && (! gWatcherThreadStop) && (! threadShouldExit()))
             {
                 time_t              rawTime;
                 std::string         nowAsString;
@@ -174,7 +181,7 @@ nImO::WatchThread::run
                         {
                             aLine.addString(asString->getValue());
                         }
-                        emit addLine(aLine.getString().c_str());
+                        _theWindow->addLine(aLine.getString().c_str());
                     }
                     else
                     {
@@ -195,7 +202,7 @@ nImO::WatchThread::run
                             {
                                 aLine.addString(asString->getValue());
                             }
-                            emit addLine(aLine.getString().c_str());
+                            _theWindow->addLine(aLine.getString().c_str());
                             aLine.reset();
                         }
                     }
@@ -281,7 +288,7 @@ nImO::WatchThread::run
                             {
                                 aLine.addString(asString->getValue());
                             }
-                            emit addLine(aLine.getString().c_str());
+                            _theWindow->addLine(aLine.getString().c_str());
                         }
                         else
                         {
@@ -300,22 +307,23 @@ nImO::WatchThread::run
                                 {
                                     aLine.addString(asString->getValue());
                                 }
-                                emit addLine(aLine.getString().c_str());
+                                _theWindow->addLine(aLine.getString().c_str());
                                 aLine.reset();
                             }
                         }
                     }
                 }
-                nextData.reset();               
+                nextData.reset();
             }
         }
         else
         {
-            yieldCurrentThread();
+            yield();
         }
     }
+    sleep(100);
     ODL_EXIT(); //####
-}   // nImO::WatchThread::run
+}   // WatcherThread::run
 
 #if defined(__APPLE__)
 # pragma mark Global functions

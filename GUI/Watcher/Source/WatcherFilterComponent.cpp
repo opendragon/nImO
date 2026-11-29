@@ -38,6 +38,7 @@
 
 #include "WatcherFilterComponent.h"
 
+#include <nImOcommon.h>
 #include "WatcherMainComponent.h"
 
 //#include <odlEnable.h>

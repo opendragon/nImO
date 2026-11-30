@@ -81,11 +81,11 @@
 
 nImO::StopCommandHandler::StopCommandHandler
     (SpServiceContext       owner,
-     Ptr(CallbackFunction)  callback) :
+     const SimpleLambda &   callback) :
         inherited{owner}, _callback(callback)
 {
     ODL_ENTER(); //####
-    ODL_P2(owner.get(), callback); //####
+    ODL_P1(owner.get()); //####
     ODL_EXIT_P(this); //####
 } // nImO::StopCommandHandler::StopCommandHandler
 
@@ -110,9 +110,9 @@ nImO::StopCommandHandler::doIt
     // Signal to the application that it should terminate.
     gPendingStop = true;
     ODL_B1(gPendingStop); //####
-    if (okSoFar && (nullptr != _callback))
+    if (okSoFar)
     {
-        (*_callback)();
+        _callback();
     }
     ODL_OBJEXIT_B(okSoFar); //####
     return okSoFar;

@@ -39,7 +39,6 @@
 #include <JuceHeader.h>
 
 #include "WatcherApplication.h"
-#include "WatcherBreakHandler.h"
 #include "WatcherThread.h"
 #include "WatcherMainWindow.h"
 
@@ -170,8 +169,14 @@ WatcherApplication::initialise
         try
         {
             nImO::SetSignalHandlers(nImO::CatchSignal);
-            nImO::SetSpecialBreakObject(new WatcherBreakHandler);
-            _searchContext.reset(new nImO::SearchContext{"watch"s, optionValues._logging});
+            nImO::SetBreakHandler([]
+                                  (void)
+                                    {
+                                        gReceiveQueue.stop();
+                                        gWatcherThreadStop = true;
+                                        ODL_B1(gWatcherThreadStop); //####
+                                    });
+            _searchContext.reset(new nImO::SearchContext{"watcher"s, optionValues._logging});
             ODL_P1(_searchContext.get()); //####
             auto    loggingConnection{_searchContext->getLoggingInfo()};
             auto    registrySearchConnection{_searchContext->getRegistrySearchInfo()};

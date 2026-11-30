@@ -44,7 +44,6 @@
 #include <nImOmainSupport.h>
 #include <nImOregistryProxy.h>
 #include <nImOserviceOptions.h>
-#include <nImOsinkBreakHandler.h>
 
 //#include <odlEnable.h>
 #include <odlInclude.h>
@@ -125,9 +124,16 @@ std::cerr << "** Unimplemented **\n";
             auto                basePath{optionValues._base};
             auto                ourContext{std::make_shared<nImO::SinkContext>(argc, argv, thisService, optionValues._logging, nodeName)};
             nImO::Connection    registryConnection;
-            auto                cleanup{new nImO::SinkBreakHandler{ourContext.get()}};
             auto                addInputChannelCallback{new nImO::AddInputChannelCallbackHandler{ourContext.get(), basePath}};
             auto                longName{progName + " ["s + nodeName + "]"s};
+            auto                cleanup{[ourContext]
+                                        (void)
+                                            {
+                                                if (ourContext)
+                                                {
+                                                    ourContext->stopInputQueue();
+                                                }
+                                            }};
 
             if (! basePath.empty())
             {
@@ -136,7 +142,7 @@ std::cerr << "** Unimplemented **\n";
                     basePath = "/"s + basePath;
                 }
             }
-            nImO::SetSpecialBreakObject(cleanup);
+            nImO::SetBreakHandler(cleanup);
             ourContext->setChannelLimits(nImO::kUnlimitedChannels, 0);
             if (optionValues._autolaunch)
             {

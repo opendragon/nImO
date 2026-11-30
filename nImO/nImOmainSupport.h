@@ -95,10 +95,10 @@ namespace nImO
          const std::string &    longForm = ""s);
 
     /*! @brief Set the function object to be invoked when a system break signal is received.
-     @param[in] sigHObject The function object to be invoked. */
+     @param[in] sigFunctor The function lambda to be invoked. */
     void
-    SetSpecialBreakObject
-        (Ptr(CallbackFunction)    sigObject);
+    SetBreakHandler
+        (const SimpleLambda &   sigFunctor = kDoNothingCallback);
 
     /*! @brief Remove a connection between two channels.
      @param[in] ourContext A context to use for requests.

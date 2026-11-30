@@ -146,7 +146,6 @@
 #include "nImOcompareValues.h"
 #include "nImOcomparisonStatus.h"
 #include "nImOconverters.h"
-#include "nImOfilterBreakHandler.h"
 #include "nImOinChannel.h"
 #include "nImOinputOutputCommands.h"
 #include "nImOlauncherCommands.h"
@@ -164,7 +163,5 @@
 #include "nImOscriptRunnerBreakHandler.h"
 #include "nImOsendToMulticast.h"
 #include "nImOserviceOptions.h"
-#include "nImOsinkBreakHandler.h"
-#include "nImOsourceBreakHandler.h"
 #include "nImOstandardOptions.h"
 %}

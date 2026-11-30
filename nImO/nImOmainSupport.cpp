@@ -40,6 +40,7 @@
 
 #include <BasicTypes/nImOstring.h>
 #include <Containers/nImOarray.h>
+#include <functional>
 #include <nImOinputOutputCommands.h>
 #include <nImOrequestResponse.h>
 #include <ResponseHandlers/nImOstopReceiverResponseHandler.h>
@@ -70,8 +71,7 @@
 # pragma mark Private structures, constants and variables
 #endif // defined(__APPLE__)
 
-/*! @brief A pointer to a function object to be invoked when a Control-C is handled. */
-static Ptr(nImO::CallbackFunction)    lSpecialSignalObject{nullptr};
+static nImO::SimpleLambda   lSpecialSignalLambda = [](){std::cerr << "got here\n";};
 
 #if defined(__APPLE__)
 # pragma mark Global constants and variables
@@ -101,10 +101,7 @@ nImO::CatchSignal
         gKeepRunning = false;
         ODL_B1(gKeepRunning); //####
         InterruptRegistryWait();
-        if (nullptr != lSpecialSignalObject)
-        {
-            (*lSpecialSignalObject)();
-        }
+        lSpecialSignalLambda();
     }
     else
 #endif // defined(SIGINT)
@@ -298,14 +295,11 @@ nImO::MakeOption
 } // nImO::MakeOption
 
 void
-nImO::SetSpecialBreakObject
-    (Ptr(CallbackFunction)    sigObject)
+nImO::SetBreakHandler
+    (const SimpleLambda &   sigFunctor)
 {
-    ODL_ENTER(); //####
-    ODL_P1(sigObject); //####
-    lSpecialSignalObject = sigObject;
-    ODL_EXIT(); //####
-} // nImO::SetSpecialBreakObject
+    lSpecialSignalLambda = sigFunctor;
+} // nImO::SetBreakHandler
 
 void
 nImO::StopConnection

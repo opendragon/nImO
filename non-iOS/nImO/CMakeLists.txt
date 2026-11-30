@@ -199,7 +199,6 @@ add_library(${THIS_TARGET}
             "${THIS_SOURCE_DIR}/nImOcompareStrings.cpp"
             "${THIS_SOURCE_DIR}/nImOcompareValues.cpp"
             "${THIS_SOURCE_DIR}/nImOconverters.cpp"
-            "${THIS_SOURCE_DIR}/nImOfilterBreakHandler.cpp"
             "${THIS_SOURCE_DIR}/nImOinChannel.cpp"
             "${THIS_SOURCE_DIR}/nImOlogger.cpp"
             "${THIS_SOURCE_DIR}/nImOmainSupport.cpp"
@@ -212,8 +211,6 @@ add_library(${THIS_TARGET}
             "${THIS_SOURCE_DIR}/nImOrequestResponse.cpp"
             "${THIS_SOURCE_DIR}/nImOsendToMulticast.cpp"
             "${THIS_SOURCE_DIR}/nImOserviceOptions.cpp"
-            "${THIS_SOURCE_DIR}/nImOsinkBreakHandler.cpp"
-            "${THIS_SOURCE_DIR}/nImOsourceBreakHandler.cpp"
             "${THIS_SOURCE_DIR}/nImOstandardOptions.cpp"
             "${nImO_THIRD_PARTY_DIR}/optionparser.cpp"
             "${nImO_THIRD_PARTY_DIR}/whereami.c")
@@ -261,7 +258,6 @@ install(FILES
         "${THIS_SOURCE_DIR}/nImOcomparisonStatus.h"
         "${THIS_SOURCE_DIR}/nImOconfig.h"
         "${THIS_SOURCE_DIR}/nImOconverters.h"
-        "${THIS_SOURCE_DIR}/nImOfilterBreakHandler.h"
         "${THIS_SOURCE_DIR}/nImOinChannel.h"
         "${THIS_SOURCE_DIR}/nImOinputOutputCommands.h"
         "${THIS_SOURCE_DIR}/nImOlauncherCommands.h"
@@ -278,8 +274,6 @@ install(FILES
         "${THIS_SOURCE_DIR}/nImOrequestResponse.h"
         "${THIS_SOURCE_DIR}/nImOsendToMulticast.h"
         "${THIS_SOURCE_DIR}/nImOserviceOptions.h"
-        "${THIS_SOURCE_DIR}/nImOsinkBreakHandler.h"
-        "${THIS_SOURCE_DIR}/nImOsourceBreakHandler.h"
         "${THIS_SOURCE_DIR}/nImOstandardOptions.h"
         "${nImO_THIRD_PARTY_DIR}/optionparser.hpp"
         "${nImO_THIRD_PARTY_DIR}/whereami.h"
@@ -676,7 +670,6 @@ if(nImO_DO_SWIG)
         ${THIS_SOURCE_DIR}/nImOcompareValues.cpp ${THIS_SOURCE_DIR}/nImOcompareValues.h
         ${THIS_SOURCE_DIR}/nImOcomparisonStatus.cpp ${THIS_SOURCE_DIR}/nImOcomparisonStatus.h
         ${THIS_SOURCE_DIR}/nImOconverters.cpp ${THIS_SOURCE_DIR}/nImOconverters.h
-        ${THIS_SOURCE_DIR}/nImOfilterBreakHandler.cpp ${THIS_SOURCE_DIR}/nImOfilterBreakHandler.h
         ${THIS_SOURCE_DIR}/nImOinChannel.cpp ${THIS_SOURCE_DIR}/nImOinChannel.h
         ${THIS_SOURCE_DIR}/nImOinputOutputCommands.h
         ${THIS_SOURCE_DIR}/nImOlauncherCommands.h
@@ -693,8 +686,6 @@ if(nImO_DO_SWIG)
         ${THIS_SOURCE_DIR}/nImOrequestResponse.cpp ${THIS_SOURCE_DIR}/nImOrequestResponse.h
         ${THIS_SOURCE_DIR}/nImOsendToMulticast.cpp ${THIS_SOURCE_DIR}/nImOsendToMulticast.h
         ${THIS_SOURCE_DIR}/nImOserviceOptions.cpp ${THIS_SOURCE_DIR}/nImOserviceOptions.h
-        ${THIS_SOURCE_DIR}/nImOsinkBreakHandler.cpp ${THIS_SOURCE_DIR}/nImOsinkBreakHandler.h
-        ${THIS_SOURCE_DIR}/nImOsourceBreakHandler.cpp ${THIS_SOURCE_DIR}/nImOsourceBreakHandler.h
         ${THIS_SOURCE_DIR}/nImOstandardOptions.cpp ${THIS_SOURCE_DIR}/nImOstandardOptions.h)
 
     include_directories("${nImO_SOURCE_DIR}/nImO")

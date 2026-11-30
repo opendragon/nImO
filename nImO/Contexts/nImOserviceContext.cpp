@@ -151,10 +151,10 @@ nImO::ServiceContext::addHandler
 void
 nImO::ServiceContext::addStandardHandlers
     (SpServiceContext       context,
-     Ptr(CallbackFunction)  stopCallback)
+     const SimpleLambda &   stopCallback)
 {
     ODL_ENTER(); //####
-    ODL_P2(context.get(), stopCallback); //####
+    ODL_P1(context.get()); //####
     if (context)
     {
         auto    newHandler{std::make_shared<StopCommandHandler>(context, stopCallback)};

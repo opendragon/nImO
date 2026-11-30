@@ -81,61 +81,6 @@
 /*! @brief The sequence of received messages. */
 static nImO::ReceiveQueue   lReceiveQueue;
 
-/*! @brief A class to provide values that are used for handling callbacks for the application. */
-class LogBreakHandler final : public nImO::CallbackFunction
-{
-    public :
-        // Public type definitions.
-
-    protected :
-        // Protected type definitions.
-
-    private :
-        // Private type definitions.
-
-        /*! @brief The class that this class is derived from. */
-        using inherited = CallbackFunction;
-
-    public :
-        // Public methods.
-
-        /*! @brief The constructor. */
-        inline LogBreakHandler
-            (void) :
-                inherited{}
-        {
-        }
-
-    protected :
-        // Protected methods.
-
-    private :
-        // Private methods.
-
-        /*! @brief Process a break signal.
-         @return @c true on success. */
-        bool
-        operator()
-            (void)
-            override
-        {
-            ODL_OBJENTER(); //####
-            lReceiveQueue.stop();
-            ODL_OBJEXIT_B(true); //####
-            return true;
-        }
-
-    public :
-        // Public fields.
-
-    protected :
-        // Protected fields.
-
-    private :
-        // Private fields.
-
-}; // LogBreakHandler
-
 #if defined(__APPLE__)
 # pragma mark Global constants and variables
 #endif // defined(__APPLE__)
@@ -189,7 +134,11 @@ std::cerr << "** Unimplemented **\n";
             auto                registrySearchReceiver{std::make_shared<nImO::ReceiveFromMulticast>(ourContext.getService(), registrySearchConnection, lReceiveQueue)};
             auto                statusReceiver{std::make_shared<nImO::ReceiveFromMulticast>(ourContext.getService(), statusConnection, lReceiveQueue)};
 
-            nImO::SetSpecialBreakObject(new LogBreakHandler);
+            nImO::SetBreakHandler([]
+                                  (void)
+                                    {
+                                        lReceiveQueue.stop();
+                                    });
             // Wait for messages until exit requested via Ctrl-C.
             for ( ; nImO::gKeepRunning; )
             {

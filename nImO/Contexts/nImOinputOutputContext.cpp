@@ -383,13 +383,12 @@ void
 nImO::AddInputOutputHandlers
     (SpInputOutputContext   context,
      DescriptorVector &     argumentList,
-     Ptr(CallbackFunction)  stopCallback,
+     const SimpleLambda &   stopCallback,
      Ptr(CallbackFunction)  addInputChannelCallback,
      Ptr(CallbackFunction)  addOutputChannelCallback)
 {
     ODL_ENTER(); //####
-    ODL_P4(context.get(), &argumentList, stopCallback, addInputChannelCallback); //####
-    ODL_P1(addOutputChannelCallback); //####
+    ODL_P4(context.get(), &argumentList, addInputChannelCallback, addOutputChannelCallback); //####
     // Note that we have to add our handlers first, since adding the standard handlers initiates an acceptor.
     if (context)
     {

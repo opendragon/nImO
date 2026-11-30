@@ -118,7 +118,7 @@ namespace nImO
             static void
             addStandardHandlers
                 (SpServiceContext       context,
-                 Ptr(CallbackFunction)  stopCallback = nullptr);
+                 const SimpleLambda &   stopCallback = kDoNothingCallback);
 
             /*! @brief Is this a ServiceContext?
              @return @c this. */

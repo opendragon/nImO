@@ -41,7 +41,6 @@
 #include <nImOaddInputChannelCallbackHandler.h>
 #include <nImOaddOutputChannelCallbackHandler.h>
 #include <nImOchannelName.h>
-#include <nImOfilterBreakHandler.h>
 #include <nImOinputOutputCommands.h>
 #include <nImOmainSupport.h>
 #include <nImOregistryProxy.h>
@@ -124,10 +123,17 @@ main
             auto                basePath{optionValues._base};
             auto                ourContext{std::make_shared<nImO::FilterContext>(argc, argv, optionValues._missingMode, thisService, optionValues._logging, nodeName)};
             nImO::Connection    registryConnection;
-            auto                cleanup{new nImO::FilterBreakHandler{ourContext.get()}};
             auto                addInputChannelCallback{new nImO::AddInputChannelCallbackHandler{ourContext.get(), basePath}};
             auto                addOutputChannelCallback{new nImO::AddOutputChannelCallbackHandler{ourContext.get(), basePath}};
             auto                longName{progName + " ["s + nodeName + "]"s};
+            auto                cleanup{[ourContext]
+                                        (void)
+                                            {
+                                                if (ourContext)
+                                                {
+                                                    ourContext->stopInputQueue();
+                                                }
+                                            }};
 
             if (! basePath.empty())
             {
@@ -136,7 +142,7 @@ main
                     basePath = "/"s + basePath;
                 }
             }
-            nImO::SetSpecialBreakObject(cleanup);
+            nImO::SetBreakHandler(cleanup);
             ourContext->setChannelLimits(nImO::kUnlimitedChannels, nImO::kUnlimitedChannels);
             if (optionValues._autolaunch)
             {

@@ -922,6 +922,9 @@ namespace nImO
     /*! @brief The line length for command-line help output. */
     constexpr size_t    kHelpLineLength{250};
 
+    /*! @brief A callback function that does nothing. */
+    const auto  kDoNothingCallback = [](void){};
+
     /*! @brief The standard copyright holder name to use for nImO-created executables. */
     const std::string   kCopyrightName{"OpenDragon"s};
 
@@ -945,6 +948,9 @@ namespace nImO
 
     /*! @brief The status separator string. */
     const std::string   kStatusSeparator{"\t"s};
+
+    /*! @brief A simple lambda function to use for 'callbacks'. */
+    using SimpleLambda = std::function<void(void)>;
 
     /*! @brief A byte array that is the same size as an integer. */
     using NumberAsBytes = uint8_t[sizeof(int64_t)];

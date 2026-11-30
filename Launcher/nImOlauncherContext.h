@@ -134,7 +134,7 @@ namespace nImO
     void
     AddLauncherHandlers
         (SpLauncherContext      context,
-         Ptr(CallbackFunction)  stopCallback = nullptr);
+         const SimpleLambda &   stopCallback = kDoNothingCallback);
 
 } // nImO
 

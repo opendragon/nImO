@@ -75,60 +75,6 @@
 /*! @brief The default path to the application file list file. */
 static const std::string    kDefaultAppListFilePath{nImO_RUN_CONFIG_DIR_ "nimo-services.txt"};
 
-/*! @brief A class to provide values that are used for handling callbacks for the application. */
-class LauncherBreakHandler final : public nImO::CallbackFunction
-{
-    public :
-        // Public type definitions.
-
-    protected :
-        // Protected type definitions.
-
-    private :
-        // Private type definitions.
-
-        /*! @brief The class that this class is derived from. */
-        using inherited = CallbackFunction;
-
-    public :
-        // Public methods.
-
-        /*! @brief The constructor. */
-        inline LauncherBreakHandler
-            (void) :
-                inherited{}
-        {
-        }
-
-    protected :
-        // Protected methods.
-
-    private :
-        // Private methods.
-
-        /*! @brief Process a break signal.
-         @return @c true on success. */
-        bool
-        operator()
-            (void)
-            override
-        {
-            ODL_OBJENTER(); //####
-            ODL_OBJEXIT_B(true); //####
-            return true;
-        }
-
-    public :
-        // Public fields.
-
-    protected :
-        // Protected fields.
-
-    private :
-        // Private fields.
-
-}; // LauncherBreakHandler
-
 #if defined(__APPLE__)
 # pragma mark Global constants and variables
 #endif // defined(__APPLE__)
@@ -356,11 +302,10 @@ main
             auto                nodeName{nImO::ConstructNodeName(optionValues._node, optionValues._randomNodeName, thisService, optionValues._tag, false)};
             auto                ourContext{std::make_shared<nImO::LauncherContext>(argc, argv, thisService, optionValues._logging, nodeName)};
             nImO::Connection    registryConnection;
-            auto                cleanup{new LauncherBreakHandler};
             auto                longName{progName + " ["s + nodeName + "]"s};
 
-            nImO::SetSpecialBreakObject(cleanup);
-            nImO::AddLauncherHandlers(ourContext, cleanup);
+            nImO::SetBreakHandler();
+            nImO::AddLauncherHandlers(ourContext);
             if (optionValues._autolaunch)
             {
                 ourContext->findAndLaunchTheRegistry();

@@ -378,7 +378,7 @@ namespace nImO
     AddInputOutputHandlers
         (SpInputOutputContext   context,
          DescriptorVector &     argumentList,
-         Ptr(CallbackFunction)  stopCallback,
+         const SimpleLambda &   stopCallback = kDoNothingCallback,
          Ptr(CallbackFunction)  addInputChannelCallback = nullptr,
          Ptr(CallbackFunction)  addOutputChannelCallback = nullptr);
 

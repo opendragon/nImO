@@ -47,7 +47,6 @@
 #include <nImOmainSupport.h>
 #include <nImOregistryProxy.h>
 #include <nImOserviceOptions.h>
-#include <nImOsourceBreakHandler.h>
 
 #include <chrono>
 
@@ -132,10 +131,17 @@ main
                                                                  ! optionValues._suppressStandardSuffix)};
             auto                ourContext{std::make_shared<nImO::SourceContext>(argc, argv, thisService, optionValues._logging, nodeName)};
             nImO::Connection    registryConnection;
-            auto                cleanup{new nImO::SourceBreakHandler{}};
             auto                longName{progName + " ["s + nodeName + "]"s};
+            auto                cleanup{[ourContext]
+                                        (void)
+                                          {
+                                              if (ourContext)
+                                              {
+                                                  ourContext->stopInputQueue();
+                                              }
+                                          }};
 
-            nImO::SetSpecialBreakObject(cleanup);
+            nImO::SetBreakHandler(cleanup);
             ourContext->setChannelLimits(0, 1);
             if (optionValues._autolaunch)
             {

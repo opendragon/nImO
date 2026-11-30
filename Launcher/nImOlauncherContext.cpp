@@ -115,10 +115,10 @@ nImO::LauncherContext::LauncherContext
 void
 nImO::AddLauncherHandlers
     (SpLauncherContext      context,
-     Ptr(CallbackFunction)  stopCallback)
+     const SimpleLambda &   stopCallback)
 {
     ODL_ENTER(); //####
-    ODL_P2(context.get(), stopCallback); //####
+    ODL_P1(context.get()); //####
     // Note that we have to add our handlers first, since adding the standard handlers initiates an acceptor.
     if (context)
     {

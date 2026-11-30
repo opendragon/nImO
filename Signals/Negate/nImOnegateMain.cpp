@@ -40,7 +40,6 @@
 #include <Containers/nImOstringBuffer.h>
 #include <Contexts/nImOfilterContext.h>
 #include <nImOchannelName.h>
-#include <nImOfilterBreakHandler.h>
 #include <nImOmainSupport.h>
 #include <nImOregistryProxy.h>
 #include <nImOserviceOptions.h>
@@ -116,10 +115,17 @@ main
                                                                  ! optionValues._suppressStandardSuffix)};
             auto                ourContext{std::make_shared<nImO::FilterContext>(argc, argv, optionValues._missingMode, thisService, optionValues._logging, nodeName)};
             nImO::Connection    registryConnection;
-            auto                cleanup{new nImO::FilterBreakHandler{ourContext.get()}};
             auto                longName{progName + " ["s + nodeName + "]"s};
+            auto                cleanup{[ourContext]
+                                        (void)
+                                            {
+                                                if (ourContext)
+                                                {
+                                                    ourContext->stopInputQueue();
+                                                }
+                                            }};
 
-            nImO::SetSpecialBreakObject(cleanup);
+            nImO::SetBreakHandler(cleanup);
             ourContext->setChannelLimits(1, 1);
             if (optionValues._autolaunch)
             {

@@ -87,7 +87,6 @@ juce_generate_juce_header(${THIS_TARGET})
 
 target_sources(${THIS_TARGET} PRIVATE
                 ${THIS_SOURCE_DIR}/WatcherApplication.cpp
-                ${THIS_SOURCE_DIR}/WatcherBreakHandler.cpp
                 ${THIS_SOURCE_DIR}/WatcherFilterComponent.cpp
                 ${THIS_SOURCE_DIR}/WatcherMain.cpp
                 ${THIS_SOURCE_DIR}/WatcherMainComponent.cpp

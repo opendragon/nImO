@@ -79,7 +79,7 @@ namespace nImO
              @param[in] callback The function to invoke when the command is received. */
             StopCommandHandler // cppcheck-suppress noExplicitConstructor
                 (SpServiceContext       owner,
-                 Ptr(CallbackFunction)  callback = nullptr);
+                 const SimpleLambda &   callback = kDoNothingCallback);
 
             /*! @brief Handle the command, returning @c true if successful.
              @param[in] socket The socket where the response should be sent.
@@ -110,7 +110,7 @@ namespace nImO
             // Private fields.
 
             /*! @brief A function to invoke when the command is triggered via doIt(). */
-            Ptr(CallbackFunction)   _callback{nullptr};
+            SimpleLambda    _callback{kDoNothingCallback};
 
     }; // StopCommandHandler
 

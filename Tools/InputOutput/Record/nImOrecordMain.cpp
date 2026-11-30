@@ -43,7 +43,6 @@
 #include <nImOmainSupport.h>
 #include <nImOregistryProxy.h>
 #include <nImOserviceOptions.h>
-#include <nImOsinkBreakHandler.h>
 
 //#include <odlEnable.h>
 #include <odlInclude.h>
@@ -118,10 +117,17 @@ main
                                                                  ! optionValues._suppressStandardSuffix)};
             auto                ourContext{std::make_shared<nImO::SinkContext>(argc, argv, thisService, optionValues._logging, nodeName)};
             nImO::Connection    registryConnection;
-            auto                cleanup{new nImO::SinkBreakHandler{ourContext.get()}};
             auto                longName{progName + " ["s + nodeName + "]"s};
+            auto                cleanup{[ourContext]
+                                        (void)
+                                          {
+                                              if (ourContext)
+                                              {
+                                                  ourContext->stopInputQueue();
+                                              }
+                                          }};
 
-            nImO::SetSpecialBreakObject(cleanup);
+            nImO::SetBreakHandler(cleanup);
             ourContext->setChannelLimits(1, 0);
             if (optionValues._autolaunch)
             {

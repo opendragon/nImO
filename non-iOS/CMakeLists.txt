@@ -36,7 +36,7 @@
 #
 #--------------------------------------------------------------------------------------------------
 
-cmake_minimum_required(VERSION 3.12 FATAL_ERROR)
+cmake_minimum_required(VERSION 3.21 FATAL_ERROR)
 
 set(PROJECT_NAME "nImO")
 
@@ -128,7 +128,6 @@ else()
     set(WIN64 OFF)
 endif()
 
-option(nImO_BuildGUIApps "Build the GUI applications" ON)
 option(nImO_BuildProgrammableServices "Build the programmable services" ON)
 option(nImO_ChattyStart "Report the version numbers when launching an executable" OFF)
 
@@ -258,9 +257,6 @@ install(EXPORT ${PROJECT_NAME}
 add_subdirectory(nImO)
 add_subdirectory(CPack)
 add_subdirectory(examples)
-if(nImO_BuildGUIApps)
-    add_subdirectory(GUI)
-endif()
 add_subdirectory(Launcher)
 if(nImO_BuildProgrammableServices)
     add_subdirectory(ProgrammableServices)

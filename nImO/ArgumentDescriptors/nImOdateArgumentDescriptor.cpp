@@ -85,10 +85,10 @@ using namespace nImO;
 #endif // defined(__APPLE__)
 
 DateArgumentDescriptor::DateArgumentDescriptor
-    (const std::string &    argName,
-     const std::string &    argDescription,
-     const ArgumentMode     argMode,
-     const std::string &    defaultValue) :
+    (CRef(std::string)  argName,
+     CRef(std::string)  argDescription,
+     const ArgumentMode argMode,
+     CRef(std::string)  defaultValue) :
         inherited{argName, argDescription, argMode}
 {
     ODL_ENTER(); //####
@@ -100,7 +100,7 @@ DateArgumentDescriptor::DateArgumentDescriptor
 } // DateArgumentDescriptor::DateArgumentDescriptor
 
 DateArgumentDescriptor::DateArgumentDescriptor
-    (const DateArgumentDescriptor &  other) :
+    (CRef(DateArgumentDescriptor)   other) :
         inherited{other}, _currentValue(other._currentValue), _defaultValue{other._defaultValue}
 {
     ODL_ENTER(); //####
@@ -201,7 +201,7 @@ DateArgumentDescriptor::getType
 
 DateArgumentDescriptor &
 DateArgumentDescriptor::operator=
-    (const DateArgumentDescriptor &   other)
+    (CRef(DateArgumentDescriptor)   other)
 {
     if (this != &other)
     {
@@ -230,7 +230,7 @@ DateArgumentDescriptor::operator=
 
 SpBaseArgumentDescriptor
 DateArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
-    (const std::string &    inString)
+    (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
     ODL_S1s(inString); //####
@@ -259,7 +259,7 @@ DateArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
 
 bool
 DateArgumentDescriptor::setCurrentValue
-    (const std::string &    newValue)
+    (CRef(std::string)  newValue)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(newValue); //####
@@ -277,7 +277,7 @@ DateArgumentDescriptor::setCurrentValue
 
 bool
 DateArgumentDescriptor::setDefaultValue
-    (const std::string &    newValue)
+    (CRef(std::string)  newValue)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(newValue); //####
@@ -305,7 +305,7 @@ DateArgumentDescriptor::setToDefaultValue
 
 void
 DateArgumentDescriptor::swap
-    (DateArgumentDescriptor &    other)
+    (Ref(DateArgumentDescriptor)    other)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&other); //####
@@ -327,7 +327,7 @@ DateArgumentDescriptor::toString
 
 bool
 DateArgumentDescriptor::validate
-    (const std::string &    value)
+    (CRef(std::string)  value)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(value); //####

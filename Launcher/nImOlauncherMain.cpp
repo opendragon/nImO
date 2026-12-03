@@ -90,7 +90,7 @@ static const std::string    kDefaultAppListFilePath{nImO_RUN_CONFIG_DIR_ "nimo-s
 static bool
 loadApplicationInformation
     (nImO::SpLauncherContext    ourContext,
-     const std::string &        appListFilePath)
+     CRef(std::string)          appListFilePath)
 {
     ODL_ENTER(); //####
     ODL_P1(ourContext.get()); //####
@@ -272,8 +272,8 @@ loadApplicationInformation
  @return @c 0. */
 int
 main
-    (int            argc,
-     Ptr(Ptr(char)) argv)
+    (const int      argc,
+     Handle(char)   argv)
 {
     std::string             progName{*argv};
     auto                    firstArg{std::make_shared<nImO::FilePathArgumentDescriptor>("appList"s, "File containing a list of applications"s,
@@ -427,7 +427,7 @@ main
             }
             ourContext->report("Exiting."s);
         }
-        catch (const std::string &  fault)
+        catch (CRef(std::string) fault)
         {
             std::cerr << "Exception: " << fault << "\n";
             exitCode = -1;

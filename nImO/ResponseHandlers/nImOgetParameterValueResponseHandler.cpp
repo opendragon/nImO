@@ -92,7 +92,7 @@ nImO::GetParameterValueResponseHandler::GetParameterValueResponseHandler
 
 bool
 nImO::GetParameterValueResponseHandler::doIt
-    (const Array &  stuff)
+    (CRef(Array)    stuff)
 {
     ODL_OBJENTER(); //####
     bool    okSoFar{false};

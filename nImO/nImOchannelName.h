@@ -91,7 +91,7 @@ namespace nImO
             /*! @brief The copy constructor.
              @param[in] other The object to be copied. */
             ChannelName
-                (const ChannelName &  other);
+                (CRef(ChannelName)  other);
 
             /*! @brief The move constructor.
              @param[in] other The object to be moved. */
@@ -108,11 +108,11 @@ namespace nImO
              @return @c true if the base name was valid so that the path could be generated. */
             static bool
             generatePath
-                (const std::string &    base,
-                 const ChannelType      typeOfChannel,
-                 const int64_t          numChannels,
-                 const int64_t          channelNumber,
-                 std::string &          path);
+                (CRef(std::string)  base,
+                 const ChannelType  typeOfChannel,
+                 const int64_t      numChannels,
+                 const int64_t      channelNumber,
+                 Ref(std::string)   path);
 
             /*! @brief Return the name in standard form.
              @return The name in standard form. */
@@ -123,7 +123,7 @@ namespace nImO
 
             /*! @brief Return the name of the node for the channel.
              @return The node name for the channel. */
-            inline const std::string &
+            inline CRef(std::string)
             getNode
                 (void)
                 const
@@ -133,7 +133,7 @@ namespace nImO
 
             /*! @brief Return the path for the channel.
              @return The path for the channel. */
-            inline const std::string &
+            inline CRef(std::string)
             getPath
                 (void)
                 const
@@ -156,7 +156,7 @@ namespace nImO
              @return The updated object. */
             ChannelName &
             operator=
-                (const ChannelName &  other);
+                (CRef(ChannelName)  other);
 
             /*! @brief The move assignment operator.
              @param[in] other The object to be moved.
@@ -172,21 +172,21 @@ namespace nImO
              @return @c nullptr if the ChannelName could not be extracted or a non-@c nullptr ChannelName if extraction was successful. */
             static SpChannelName
             parse
-                (const std::string &    input,
-                 std::string &          problemDescription);
+                (CRef(std::string)  input,
+                 Ref(std::string)   problemDescription);
 
             /*! @brief Exchanges the contents of the object with those of other.
              @param[in,out] other The object to be swapped with. */
             void
             swap
-                (ChannelName &  other);
+                (Ref(ChannelName)   other);
 
             /*! @brief Returns the TransportType value corresponding to a name.
              @param[in] aName The name of the TransportType to be converted.
              @return The TransportType value corresponding to the name. */
             static TransportType
             transportFromName
-                (const std::string &    aName);
+                (CRef(std::string)  aName);
 
             /*! @brief Returns the set of names for TransportType values.
              @return The standard names for the TransportType values. */
@@ -206,21 +206,21 @@ namespace nImO
              @return @c true if the string is in the correct format for a node name. */
             static bool
             validNode
-                (const std::string &    input);
+                (CRef(std::string)  input);
 
             /*! @brief Check if the provided string is a valid channel path.
              @parm[in] input The string being checked.
              @return @c true if the string is in the correct format for a channel path. */
             static bool
             validPath
-                (const std::string &    input);
+                (CRef(std::string)  input);
 
             /*! @brief Check if the provided string is a valid transport.
              @parm[in] input The string being checked.
              @return @c true if the string is in the correct format for a transport. */
             static bool
             validTransport
-                (const std::string &    input);
+                (CRef(std::string)  input);
 
         protected :
             // Protected methods.
@@ -253,7 +253,7 @@ namespace nImO
      @return @c true if the string is a valid name and @c false otherwise. */
     bool
     ValidNameSegment
-        (const std::string &    inString);
+        (CRef(std::string)  inString);
 
     /*! @brief The standard name for any protocol. */
     extern const std::string    kProtocolAnyName;

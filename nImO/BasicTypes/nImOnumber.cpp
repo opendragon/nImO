@@ -114,7 +114,7 @@ nImO::Number::asNumber
 
 std::ostream &
 nImO::Number::describe
-    (std::ostream & output)
+    (Ref(std::ostream)  output)
     const
 {
     ODL_OBJENTER(); //####
@@ -151,8 +151,8 @@ nImO::Number::operator=
 
 nImO::SpValue
 nImO::Number::readFromStringBuffer // cppcheck-suppress duplInheritedMember
-    (const StringBuffer &   inBuffer,
-     size_t &               position)
+    (CRef(StringBuffer) inBuffer,
+     Ref(size_t)        position)
 {
     ODL_ENTER(); //####
     ODL_P2(&inBuffer, &position); //####

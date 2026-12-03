@@ -87,7 +87,7 @@ nImO::Invalid::Invalid
 } // nImO::Invalid::Invalid
 
 nImO::Invalid::Invalid
-    (const std::string &    description) :
+    (CRef(std::string)  description) :
         inherited{}, _description{description}
 {
     ODL_ENTER(); //####
@@ -96,8 +96,8 @@ nImO::Invalid::Invalid
 } // nImO::Invalid::Invalid
 
 nImO::Invalid::Invalid
-    (const std::string &    description,
-     const int64_t          position) :
+    (CRef(std::string)  description,
+     const int64_t      position) :
         inherited{}, _description{description}
 {
     std::stringstream   restOfDescription;
@@ -126,7 +126,7 @@ nImO::Invalid::Invalid
 
 std::ostream &
 nImO::Invalid::describe
-    (std::ostream & output)
+    (Ref(std::ostream)  output)
     const
 {
     ODL_OBJENTER(); //####

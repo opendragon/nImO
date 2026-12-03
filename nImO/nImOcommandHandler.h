@@ -78,7 +78,7 @@ namespace nImO
             /*! @brief The copy constructor.
             @param[in] other The object to be copied. */
             CommandHandler
-                (const CommandHandler &  other) = delete;
+                (CRef(CommandHandler)   other) = delete;
 
             /*! @brief The move constructor.
             @param[in] other The object to be moved. */
@@ -92,9 +92,9 @@ namespace nImO
              @return @c true if a response was sent. */
             virtual bool
             doIt
-                (BTCP::socket & socket,
-                 const Array &  arguments,
-                 std::string &  reason)
+                (Ref(BTCP::socket)  socket,
+                 CRef(Array)        arguments,
+                 Ref(std::string)   reason)
                 const = 0;
 
             /*! @brief The copy assignment operator.
@@ -102,7 +102,7 @@ namespace nImO
              @return The updated object. */
             CommandHandler &
             operator=
-                (const CommandHandler &  other) = delete;
+                (CRef(CommandHandler)   other) = delete;
 
             /*! @brief The move assignment operator.
              @param[in] other The object to be moved.
@@ -117,9 +117,9 @@ namespace nImO
              @param[in] reason The failure reason, if specified. */
             static void
             SendBadResponse
-                (SpServiceContext       context,
-                 SpSocketTCP            socket,
-                 const std::string &    reason);
+                (SpServiceContext   context,
+                 SpSocketTCP        socket,
+                 CRef(std::string)  reason);
 
         protected :
             // Protected methods.
@@ -138,11 +138,11 @@ namespace nImO
              @return @c true if a response was sent. */
             bool
             sendComplexResponse
-                (BTCP::socket &         socket,
-                 const std::string &    responseKey,
-                 const std::string &    responseText,
-                 SpValue                contents,
-                 std::string &          reason)
+                (Ref(BTCP::socket)  socket,
+                 CRef(std::string)  responseKey,
+                 CRef(std::string)  responseText,
+                 SpValue            contents,
+                 Ref(std::string)   reason)
                 const;
 
             /*! @brief Send a simple reponse for the command.
@@ -154,11 +154,11 @@ namespace nImO
              @return @c true if a response was sent. */
             bool
             sendSimpleResponse
-                (BTCP::socket &         socket,
-                 const std::string &    responseKey,
-                 const std::string &    responseText,
-                 const bool             wasOK,
-                 std::string &          reason)
+                (Ref(BTCP::socket)  socket,
+                 CRef(std::string)  responseKey,
+                 CRef(std::string)  responseText,
+                 const bool         wasOK,
+                 Ref(std::string)   reason)
                 const;
 
             /*! @brief Send a status report.
@@ -167,9 +167,9 @@ namespace nImO
              @param[in] statusChange The status change details. */
             void
             sendStatusReport
-                (SpServiceContext       context,
-                 const Connection &     whereToSend,
-                 const std::string &    statusChange)
+                (SpServiceContext   context,
+                 CRef(Connection)   whereToSend,
+                 CRef(std::string)  statusChange)
                 const;
 
         private :
@@ -185,12 +185,12 @@ namespace nImO
              @return @c true if a response was sent. */
             static bool
             sendComplexResponseWithContext
-                (SpServiceContext       context,
-                 BTCP::socket &         socket,
-                 const std::string &    responseKey,
-                 const std::string &    responseText,
-                 SpValue                contents,
-                 std::string &          reason);
+                (SpServiceContext   context,
+                 Ref(BTCP::socket)  socket,
+                 CRef(std::string)  responseKey,
+                 CRef(std::string)  responseText,
+                 SpValue            contents,
+                 Ref(std::string)   reason);
 
             /*! @brief Send a simple reponse for the command.
              @param[in] context The context for the responder.
@@ -202,12 +202,12 @@ namespace nImO
              @return @c true if a response was sent. */
             static bool
             sendSimpleResponseWithContext
-                (SpServiceContext       context,
-                 BTCP::socket &         socket,
-                 const std::string &    responseKey,
-                 const std::string &    responseText,
-                 const bool             wasOK,
-                 std::string &          reason);
+                (SpServiceContext   context,
+                 Ref(BTCP::socket)  socket,
+                 CRef(std::string)  responseKey,
+                 CRef(std::string)  responseText,
+                 const bool         wasOK,
+                 Ref(std::string)   reason);
 
         public :
             // Public fields.

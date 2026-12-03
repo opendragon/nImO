@@ -6199,7 +6199,7 @@ doTestCreateLauncherAndLauncherContexts
 int
 main
     (int            argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     std::string progName{*argv};
     int         result{1};
@@ -6801,7 +6801,7 @@ main
             ODL_LOG("! (0 < --argc)"); //####
         }
     }
-    catch (const std::string &  fault)
+    catch (CRef(std::string) fault)
     {
         std::cerr << "Exception: " << fault << "\n";
         result = -1;

@@ -138,7 +138,7 @@
 
 nImO::RegistryProxy::RegistryProxy
     (SpNetworkingContext    context,
-     const Connection &     connection) :
+     CRef(Connection)       connection) :
         _connection{connection}, _context{context}
 {
     ODL_ENTER(); //####
@@ -160,10 +160,10 @@ nImO::RegistryProxy::RegistryProxy
 
 nImO::BoolOrFailure
 nImO::RegistryProxy::addAppToList
-    (const std::string &    nodeName,
-     const std::string &    applicationName,
-     const std::string &    applicationCategory,
-     const std::string &    applicationDescription)
+    (CRef(std::string)  nodeName,
+     CRef(std::string)  applicationName,
+     CRef(std::string)  applicationCategory,
+     CRef(std::string)  applicationDescription)
 {
     ODL_OBJENTER(); //####
     ODL_S4s(nodeName, applicationName, applicationCategory, applicationDescription); //####
@@ -183,10 +183,10 @@ nImO::RegistryProxy::addAppToList
 
 nImO::BoolOrFailure
 nImO::RegistryProxy::addChannel
-    (const std::string &    nodeName,
-     const std::string &    path,
+    (CRef(std::string)      nodeName,
+     CRef(std::string)      path,
      const bool             isOutput,
-     const std::string &    dataType,
+     CRef(std::string)      dataType,
      const TransportType    modes)
 {
     ODL_OBJENTER(); //####
@@ -210,11 +210,11 @@ nImO::RegistryProxy::addChannel
 
 nImO::BoolOrFailure
 nImO::RegistryProxy::addConnection
-    (const std::string &    fromNodeName,
-     const std::string &    fromPath,
-     const std::string &    toNodeName,
-     const std::string &    toPath,
-     const std::string &    dataType,
+    (CRef(std::string)      fromNodeName,
+     CRef(std::string)      fromPath,
+     CRef(std::string)      toNodeName,
+     CRef(std::string)      toPath,
+     CRef(std::string)      dataType,
      const TransportType    mode)
 {
     ODL_OBJENTER(); //####
@@ -239,11 +239,11 @@ nImO::RegistryProxy::addConnection
 
 nImO::BoolOrFailure
 nImO::RegistryProxy::addNode
-    (const std::string &    nodeName,
-     const int              argc,
-     Ptr(Ptr(char))         argv,
-     const ServiceType      serviceType,
-     const Connection &     nodeConnection)
+    (CRef(std::string)  nodeName,
+     const int          argc,
+     Handle(char)       argv,
+     const ServiceType  serviceType,
+     CRef(Connection)   nodeConnection)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(nodeName); //####
@@ -275,7 +275,7 @@ nImO::RegistryProxy::addNode
 
 nImO::BoolOrFailure
 nImO::RegistryProxy::clearAppListForLauncher
-    (const std::string &    nodeName)
+    (CRef(std::string)  nodeName)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(nodeName); //####
@@ -292,8 +292,8 @@ nImO::RegistryProxy::clearAppListForLauncher
 
 nImO::BoolOrFailure
 nImO::RegistryProxy::clearChannelInUse
-    (const std::string &    nodeName,
-     const std::string &    path)
+    (CRef(std::string)  nodeName,
+     CRef(std::string)  path)
 {
     ODL_OBJENTER(); //####
     ODL_S2s(nodeName, path); //####
@@ -311,8 +311,8 @@ nImO::RegistryProxy::clearChannelInUse
 
 nImO::ChannelInfoOrFailure
 nImO::RegistryProxy::getChannelInformation
-    (const std::string &    nodeName,
-     const std::string &    path)
+    (CRef(std::string)  nodeName,
+     CRef(std::string)  path)
 {
     ODL_OBJENTER(); //####
     ODL_S2s(nodeName, path); //####
@@ -330,8 +330,8 @@ nImO::RegistryProxy::getChannelInformation
 
 nImO::BoolOrFailure
 nImO::RegistryProxy::getChannelInUseAndSet
-    (const std::string &    nodeName,
-     const std::string &    path)
+    (CRef(std::string)  nodeName,
+     CRef(std::string)  path)
 {
     ODL_OBJENTER(); //####
     ODL_S2s(nodeName, path); //####
@@ -349,9 +349,9 @@ nImO::RegistryProxy::getChannelInUseAndSet
 
 nImO::ConnectionInfoOrFailure
 nImO::RegistryProxy::getConnectionInformation
-    (const std::string &    nodeName,
-     const std::string &    path,
-     const bool             fromIsSpecified)
+    (CRef(std::string)  nodeName,
+     CRef(std::string)  path,
+     const bool         fromIsSpecified)
 {
     ODL_OBJENTER(); //####
     ODL_S2s(nodeName, path); //####
@@ -384,7 +384,7 @@ nImO::RegistryProxy::getInformationForAllApplications
 
 nImO::ApplicationInfoVectorOrFailure
 nImO::RegistryProxy::getInformationForAllApplicationsOnNode
-    (const std::string &    nodeName)
+    (CRef(std::string)  nodeName)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(nodeName); //####
@@ -415,7 +415,7 @@ nImO::RegistryProxy::getInformationForAllChannels
 
 nImO::ChannelInfoVectorOrFailure
 nImO::RegistryProxy::getInformationForAllChannelsOnMachine
-    (const std::string &    machineName)
+    (CRef(std::string)  machineName)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(machineName); //####
@@ -433,7 +433,7 @@ nImO::RegistryProxy::getInformationForAllChannelsOnMachine
 
 nImO::ChannelInfoVectorOrFailure
 nImO::RegistryProxy::getInformationForAllChannelsOnNode
-    (const std::string &    nodeName)
+    (CRef(std::string)  nodeName)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(nodeName); //####
@@ -464,7 +464,7 @@ nImO::RegistryProxy::getInformationForAllConnections
 
 nImO::ConnectionInfoVectorOrFailure
 nImO::RegistryProxy::getInformationForAllConnectionsOnMachine
-    (const std::string &    machineName)
+    (CRef(std::string)  machineName)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(machineName); //####
@@ -482,7 +482,7 @@ nImO::RegistryProxy::getInformationForAllConnectionsOnMachine
 
 nImO::ConnectionInfoVectorOrFailure
 nImO::RegistryProxy::getInformationForAllConnectionsOnNode
-    (const std::string &    nodeName)
+    (CRef(std::string)  nodeName)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(nodeName); //####
@@ -526,7 +526,7 @@ nImO::RegistryProxy::getInformationForAllNodes
 
 nImO::NodeInfoVectorOrFailure
 nImO::RegistryProxy::getInformationForAllNodesOnMachine
-    (const std::string &    machineName)
+    (CRef(std::string)  machineName)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(machineName); //####
@@ -557,7 +557,7 @@ nImO::RegistryProxy::getKeysForAllUnconnectedChannels
 
 nImO::ChannelKeysVectorOrFailure
 nImO::RegistryProxy::getKeysForAllUnconnectedChannelsOnMachine
-    (const std::string &    machineName)
+    (CRef(std::string)  machineName)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(machineName); //####
@@ -575,7 +575,7 @@ nImO::RegistryProxy::getKeysForAllUnconnectedChannelsOnMachine
 
 nImO::ChannelKeysVectorOrFailure
 nImO::RegistryProxy::getKeysForAllUnconnectedChannelsOnNode
-    (const std::string &    nodeName)
+    (CRef(std::string)  nodeName)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(nodeName); //####
@@ -593,7 +593,7 @@ nImO::RegistryProxy::getKeysForAllUnconnectedChannelsOnNode
 
 nImO::LaunchDetailsOrFailure
 nImO::RegistryProxy::getLaunchDetails
-    (const std::string &    nodeName)
+    (CRef(std::string)  nodeName)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(nodeName); //####
@@ -610,7 +610,7 @@ nImO::RegistryProxy::getLaunchDetails
 
 nImO::MachineInfoOrFailure
 nImO::RegistryProxy::getMachineInformation
-    (const std::string &    machineName)
+    (CRef(std::string)  machineName)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(machineName); //####
@@ -653,7 +653,7 @@ nImO::RegistryProxy::getNamesOfNodes
 
 nImO::StdStringSetOrFailure
 nImO::RegistryProxy::getNamesOfNodesOnMachine
-    (const std::string &    machineName)
+    (CRef(std::string)  machineName)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(machineName); //####
@@ -670,7 +670,7 @@ nImO::RegistryProxy::getNamesOfNodesOnMachine
 
 nImO::NodeInfoOrFailure
 nImO::RegistryProxy::getNodeInformation
-    (const std::string &    nodeName)
+    (CRef(std::string)  nodeName)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(nodeName); //####
@@ -687,7 +687,7 @@ nImO::RegistryProxy::getNodeInformation
 
 nImO::StdStringSetOrFailure
 nImO::RegistryProxy::getNodesWithApplication
-    (const std::string &    applicationName)
+    (CRef(std::string)  applicationName)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(applicationName); //####
@@ -717,7 +717,7 @@ nImO::RegistryProxy::getNumberOfApplications
 
 nImO::IntOrFailure
 nImO::RegistryProxy::getNumberOfApplicationsOnNode
-    (const std::string &    nodeName)
+    (CRef(std::string)  nodeName)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(nodeName); //####
@@ -747,7 +747,7 @@ nImO::RegistryProxy::getNumberOfChannels
 
 nImO::IntOrFailure
 nImO::RegistryProxy::getNumberOfChannelsOnNode
-    (const std::string &    nodeName)
+    (CRef(std::string)  nodeName)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(nodeName); //####
@@ -777,7 +777,7 @@ nImO::RegistryProxy::getNumberOfConnections
 
 nImO::IntOrFailure
 nImO::RegistryProxy::getNumberOfInputChannelsOnNode
-    (const std::string &    nodeName)
+    (CRef(std::string)  nodeName)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(nodeName); //####
@@ -820,7 +820,7 @@ nImO::RegistryProxy::getNumberOfNodes
 
 nImO::IntOrFailure
 nImO::RegistryProxy::getNumberOfNodesOnMachine
-    (const std::string &    machineName)
+    (CRef(std::string)  machineName)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(machineName); //####
@@ -837,7 +837,7 @@ nImO::RegistryProxy::getNumberOfNodesOnMachine
 
 nImO::IntOrFailure
 nImO::RegistryProxy::getNumberOfOutputChannelsOnNode
-    (const std::string &    nodeName)
+    (CRef(std::string)  nodeName)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(nodeName); //####
@@ -854,8 +854,8 @@ nImO::RegistryProxy::getNumberOfOutputChannelsOnNode
 
 nImO::BoolOrFailure
 nImO::RegistryProxy::isChannelPresent
-    (const std::string &    nodeName,
-     const std::string &    path)
+    (CRef(std::string)  nodeName,
+     CRef(std::string)  path)
 {
     ODL_OBJENTER(); //####
     ODL_S2s(nodeName, path); //####
@@ -873,7 +873,7 @@ nImO::RegistryProxy::isChannelPresent
 
 nImO::BoolOrFailure
 nImO::RegistryProxy::isMachinePresent
-    (const std::string &    machineName)
+    (CRef(std::string)  machineName)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(machineName); //####
@@ -890,7 +890,7 @@ nImO::RegistryProxy::isMachinePresent
 
 nImO::BoolOrFailure
 nImO::RegistryProxy::isNodePresent
-    (const std::string &    nodeName)
+    (CRef(std::string)  nodeName)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(nodeName); //####
@@ -907,8 +907,8 @@ nImO::RegistryProxy::isNodePresent
 
 nImO::BoolOrFailure
 nImO::RegistryProxy::removeChannel
-    (const std::string &    nodeName,
-     const std::string &    path)
+    (CRef(std::string)  nodeName,
+     CRef(std::string)  path)
 {
     ODL_OBJENTER(); //####
     ODL_S2s(nodeName, path); //####
@@ -926,7 +926,7 @@ nImO::RegistryProxy::removeChannel
 
 nImO::BoolOrFailure
 nImO::RegistryProxy::removeChannelsForNode
-    (const std::string &    nodeName)
+    (CRef(std::string)  nodeName)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(nodeName); //####
@@ -943,9 +943,9 @@ nImO::RegistryProxy::removeChannelsForNode
 
 nImO::BoolOrFailure
 nImO::RegistryProxy::removeConnection
-    (const std::string &    nodeName,
-     const std::string &    path,
-     const bool             fromIsSpecified)
+    (CRef(std::string)  nodeName,
+     CRef(std::string)  path,
+     const bool         fromIsSpecified)
 {
     ODL_OBJENTER(); //####
     ODL_S2s(nodeName, path); //####
@@ -965,7 +965,7 @@ nImO::RegistryProxy::removeConnection
 
 nImO::BoolOrFailure
 nImO::RegistryProxy::removeNode
-    (const std::string &    nodeName)
+    (CRef(std::string)  nodeName)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(nodeName); //####
@@ -982,8 +982,8 @@ nImO::RegistryProxy::removeNode
 
 nImO::BoolOrFailure
 nImO::RegistryProxy::setChannelInUse
-    (const std::string &    nodeName,
-     const std::string &    path)
+    (CRef(std::string)  nodeName,
+     CRef(std::string)  path)
 {
     ODL_OBJENTER(); //####
     ODL_S2s(nodeName, path); //####
@@ -1005,7 +1005,7 @@ nImO::RegistryProxy::setChannelInUse
 
 nImO::SpMap
 nImO::ConvertApplicationListToMap
-    (const ApplicationInfoVector &  applications)
+    (CRef(ApplicationInfoVector)    applications)
 {
     ODL_ENTER(); //####
     ODL_P1(&applications); //####

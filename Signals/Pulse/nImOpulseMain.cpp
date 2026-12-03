@@ -88,8 +88,8 @@
  @return @c 0. */
 int
 main
-    (int            argc,
-     Ptr(Ptr(char)) argv)
+    (const int      argc,
+     Handle(char)   argv)
 {
     constexpr double        tinyValue{1e-6};
     std::string             progName{*argv};
@@ -270,7 +270,7 @@ main
                                                 timers.insert(aTimer);
                                                 aTimer->expires_after(delayTime);
                                                 aTimer->async_wait([&outChannel, &ourContext, valueToSend, outChannelPath, aTimer, &doAnother]
-                                                                   (const BSErr & error)
+                                                                   (CRef(BSErr) error)
                                                                    {
                                                                         if ((! error) && nImO::gKeepRunning)
                                                                         {
@@ -368,7 +368,7 @@ main
             }
             ourContext->report("Exiting."s);
         }
-        catch (const std::string &  fault)
+        catch (CRef(std::string) fault)
         {
             std::cerr << "Exception: " << fault << "\n";
             exitCode = -1;

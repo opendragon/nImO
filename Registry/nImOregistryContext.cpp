@@ -93,21 +93,21 @@ static char lSendBuffer[1024];
 /*! @brief Handle received mDNS service requests. */
 static bool
 announcementServiceCallback
-    (const int                  sock,
-     const struct sockaddr &    from,
-     const size_t               addrLen,
-     mDNS::entry_type_t         entry,
-     const uint16_t             queryId,
-     const uint16_t             rType,
-     const uint16_t             rClass,
-     const uint32_t             ttl,
-     CPtr(void)                 data,
-     const size_t               size,
-     const size_t               nameOffset,
-     const size_t               nameLength,
-     const size_t               recordOffset,
-     const size_t               recordLength,
-     Ptr(void)                  userData)
+    (const int              sock,
+     CRef(struct sockaddr)  from,
+     const size_t           addrLen,
+     mDNS::entry_type_t     entry,
+     const uint16_t         queryId,
+     const uint16_t         rType,
+     const uint16_t         rClass,
+     const uint32_t         ttl,
+     CPtr(void)             data,
+     const size_t           size,
+     const size_t           nameOffset,
+     const size_t           nameLength,
+     const size_t           recordOffset,
+     const size_t           recordLength,
+     Ptr(void)              userData)
 {
     bool    result;
 
@@ -126,10 +126,10 @@ announcementServiceCallback
         }
         else
         {
-            const nImO::AnnounceServiceData &   serviceData{*servicePtr};
-            size_t                              offset{nameOffset};
-            mDNS::string_t                      name{mDNSP::string_extract(data, size, offset, nImO::SearchContext::gNameBuffer,
-                                                                           sizeof(nImO::SearchContext::gNameBuffer))};
+            CRef(nImO::AnnounceServiceData) serviceData{*servicePtr};
+            size_t                          offset{nameOffset};
+            mDNS::string_t                  name{mDNSP::string_extract(data, size, offset, nImO::SearchContext::gNameBuffer,
+                                                                       sizeof(nImO::SearchContext::gNameBuffer))};
 
             if (((sizeof(kDnsSd) - 1) == name.length) && (0 == strncmp(name.str, kDnsSd, sizeof(kDnsSd) - 1)))
             {
@@ -376,11 +376,11 @@ announcementServiceCallback
 #endif // defined(__APPLE__)
 
 nImO::RegistryContext::RegistryContext
-    (const int              argc,
-     Ptr(Ptr(char))         argv,
-     const std::string &    tagForLogging,
-     const bool             logging,
-     const bool             startAnnouncer) :
+    (const int          argc,
+     Handle(char)       argv,
+     CRef(std::string)  tagForLogging,
+     const bool         logging,
+     const bool         startAnnouncer) :
         inherited{argc, argv, tagForLogging, logging, true}, _startAnnouncer{startAnnouncer}
 {
     ODL_ENTER(); //####
@@ -413,7 +413,7 @@ nImO::RegistryContext::~RegistryContext
 
 void
 nImO::RegistryContext::executeAnnouncer
-    (RegistryContext &  owner)
+    (Ref(RegistryContext)   owner)
 {
     ODL_ENTER(); //####
     ODL_P1(&owner); //####
@@ -492,10 +492,10 @@ nImO::RegistryContext::executeAnnouncer
 
 bool
 nImO::RegistryContext::makePortAnnouncement
-    (const IPv4Port         port,
-     const std::string &    serviceName,
-     const std::string &    hostName,
-     const std::string &    dataKey)
+    (const IPv4Port     port,
+     CRef(std::string)  serviceName,
+     CRef(std::string)  hostName,
+     CRef(std::string)  dataKey)
 {
     ODL_OBJENTER(); //####
     ODL_I1(port); //####

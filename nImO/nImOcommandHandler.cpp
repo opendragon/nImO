@@ -116,11 +116,11 @@ nImO::CommandHandler::~CommandHandler
 
 bool
 nImO::CommandHandler::sendComplexResponse
-    (BTCP::socket &         socket,
-     const std::string &    responseKey,
-     const std::string &    responseText,
-     SpValue                contents,
-     std::string &          reason)
+    (Ref(BTCP::socket)  socket,
+     CRef(std::string)  responseKey,
+     CRef(std::string)  responseText,
+     SpValue            contents,
+     Ref(std::string)   reason)
     const
 {
     ODL_OBJENTER(); //####
@@ -134,12 +134,12 @@ nImO::CommandHandler::sendComplexResponse
 
 bool
 nImO::CommandHandler::sendComplexResponseWithContext
-    (SpServiceContext       context,
-     BTCP::socket &         socket,
-     const std::string &    responseKey,
-     const std::string &    responseText,
-     SpValue                contents,
-     std::string &          reason)
+    (SpServiceContext   context,
+     Ref(BTCP::socket)  socket,
+     CRef(std::string)  responseKey,
+     CRef(std::string)  responseText,
+     SpValue            contents,
+     Ref(std::string)   reason)
 {
     ODL_ENTER(); //####
     ODL_P4(context.get(), &socket, contents.get(), &reason); //####
@@ -175,7 +175,7 @@ nImO::CommandHandler::sendComplexResponseWithContext
 #endif /* defined(nImO_ChattyTcpUdpLogging) */
             BA::async_write(socket, BA::buffer(outString->c_str(), outString->length()),
                                       [context, &keepGoing, &okSoFar, responseText, &reason]
-                                      (const BSErr &        ec,
+                                      (CRef(BSErr)          ec,
                                        const std::size_t    bytes_transferred)
                                       {
                                         NIMO_UNUSED_VAR_(bytes_transferred);
@@ -222,11 +222,11 @@ nImO::CommandHandler::sendComplexResponseWithContext
 
 bool
 nImO::CommandHandler::sendSimpleResponse
-    (BTCP::socket &         socket,
-     const std::string &    responseKey,
-     const std::string &    responseText,
-     const bool             wasOK,
-     std::string &          reason)
+    (Ref(BTCP::socket)  socket,
+     CRef(std::string)  responseKey,
+     CRef(std::string)  responseText,
+     const bool         wasOK,
+     Ref(std::string)   reason)
     const
 {
     ODL_OBJENTER(); //####
@@ -241,12 +241,12 @@ nImO::CommandHandler::sendSimpleResponse
 
 bool
 nImO::CommandHandler::sendSimpleResponseWithContext
-    (SpServiceContext       context,
-     BTCP::socket &         socket,
-     const std::string &    responseKey,
-     const std::string &    responseText,
-     const bool             wasOK,
-     std::string &          reason)
+    (SpServiceContext   context,
+     Ref(BTCP::socket)  socket,
+     CRef(std::string)  responseKey,
+     CRef(std::string)  responseText,
+     const bool         wasOK,
+     Ref(std::string)   reason)
 {
     ODL_ENTER(); //####
     ODL_P3(context.get(), &socket, &reason); //####
@@ -283,7 +283,7 @@ nImO::CommandHandler::sendSimpleResponseWithContext
 #endif /* defined(nImO_ChattyTcpUdpLogging) */
             BA::async_write(socket, BA::buffer(outString->c_str(), outString->length()),
                                       [context, &keepGoing, &okSoFar, responseText, &reason]
-                                      (const BSErr &        ec,
+                                      (CRef(BSErr)          ec,
                                        const std::size_t    bytes_transferred)
                                       {
                                         NIMO_UNUSED_VAR_(bytes_transferred);
@@ -331,9 +331,9 @@ nImO::CommandHandler::sendSimpleResponseWithContext
 
 void
 nImO::CommandHandler::sendStatusReport
-    (SpServiceContext       context,
-     const Connection &     whereToSend,
-     const std::string &    statusChange)
+    (SpServiceContext   context,
+     CRef(Connection)   whereToSend,
+     CRef(std::string)  statusChange)
     const
 {
     ODL_OBJENTER(); //####
@@ -351,9 +351,9 @@ nImO::CommandHandler::sendStatusReport
 
 void
 nImO::CommandHandler::SendBadResponse
-    (SpServiceContext       context,
-     SpSocketTCP            socket,
-     const std::string &    reason)
+    (SpServiceContext   context,
+     SpSocketTCP        socket,
+     CRef(std::string)  reason)
 {
     ODL_ENTER(); //####
     ODL_P2(context.get(), socket.get()); //####

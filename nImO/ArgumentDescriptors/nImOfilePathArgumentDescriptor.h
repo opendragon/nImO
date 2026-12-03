@@ -97,18 +97,18 @@ namespace nImO
             @param[in] useRandomPath @c true if the file path will be constructed with a random number
             and @c false if the file path is fixed. */
             FilePathArgumentDescriptor
-                (const std::string &    argName,
-                 const std::string &    argDescription,
-                 const ArgumentMode     argMode,
-                 const std::string &    pathPrefix = ""s,
-                 const std::string &    pathSuffix = ""s,
-                 const bool             forOutput = false,
-                 const bool             useRandomPath = false);
+                (CRef(std::string)  argName,
+                 CRef(std::string)  argDescription,
+                 const ArgumentMode argMode,
+                 CRef(std::string)  pathPrefix = ""s,
+                 CRef(std::string)  pathSuffix = ""s,
+                 const bool         forOutput = false,
+                 const bool         useRandomPath = false);
 
             /*! @brief The copy constructor.
             @param[in] other The object to be copied. */
             FilePathArgumentDescriptor
-                (const FilePathArgumentDescriptor & other);
+                (CRef(FilePathArgumentDescriptor)   other);
 
             /*! @brief The move constructor.
             @param[in] other The object to be moved. */
@@ -150,7 +150,7 @@ namespace nImO
              @return The updated object. */
             FilePathArgumentDescriptor &
             operator=
-                (const FilePathArgumentDescriptor & other);
+                (CRef(FilePathArgumentDescriptor)   other);
 
             /*! @brief The move assignment operator.
              @param[in] other The object to be moved.
@@ -165,13 +165,13 @@ namespace nImO
             @return A valid descriptor or @c nullptr if the input is not recognized. */
             static SpBaseArgumentDescriptor
             parseArgString // cppcheck-suppress duplInheritedMember
-                (const std::string &    inString);
+                (CRef(std::string)  inString);
 
             /*! @brief Exchanges the contents of the object with those of other.
             @param[in,out] other The object to be swapped with. */
             void
             swap
-                (FilePathArgumentDescriptor &   other);
+                (Ref(FilePathArgumentDescriptor)    other);
 
         protected :
             // Protected methods.
@@ -200,7 +200,7 @@ namespace nImO
             @return @c true if the argument is for file paths and @c false otherwise. */
             bool
             isForFiles
-                (bool & isForOutput)
+                (Ref(bool)  isForOutput)
                 const
                 override;
 
@@ -223,7 +223,7 @@ namespace nImO
             otherwise. */
             bool
             validate
-                (const std::string &    value)
+                (CRef(std::string)  value)
                 override;
 
         public :

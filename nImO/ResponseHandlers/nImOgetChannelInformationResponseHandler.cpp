@@ -94,7 +94,7 @@ nImO::GetChannelInformationResponseHandler::GetChannelInformationResponseHandler
 
 bool
 nImO::GetChannelInformationResponseHandler::doIt
-    (const Array &  stuff)
+    (CRef(Array)    stuff)
 {
     ODL_OBJENTER(); //####
     bool    okSoFar{false};

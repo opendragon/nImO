@@ -99,9 +99,9 @@ nImO::GetChannelInformationCommandHandler::GetChannelInformationCommandHandler
 
 bool
 nImO::GetChannelInformationCommandHandler::doIt
-    (BTCP::socket & socket,
-     const Array &  arguments,
-     std::string &  reason)
+    (Ref(BTCP::socket)  socket,
+     CRef(Array)        arguments,
+     Ref(std::string)   reason)
     const
 {
     NIMO_UNUSED_VAR_(arguments);
@@ -121,8 +121,8 @@ nImO::GetChannelInformationCommandHandler::doIt
 
             if (statusWithInfo.first.first)
             {
-                ChannelInfo &   theInfo{statusWithInfo.second};
-                auto            infoArray{std::make_shared<Array>()};
+                Ref(ChannelInfo)    theInfo{statusWithInfo.second};
+                auto                infoArray{std::make_shared<Array>()};
 
                 infoArray->addValue(std::make_shared<Logical>(theInfo._found));
                 infoArray->addValue(std::make_shared<String>(theInfo._node));

@@ -119,7 +119,7 @@ catchSignal
  @return Zero on success and non-zero on failure. */
 static int
 setValueAndCheck
-    (Message &          stuff,
+    (Ref(Message)       stuff,
      SpValue            aValue,
      CPtr(std::string)  expectedContents,
      const size_t       expectedSize)
@@ -181,10 +181,10 @@ setValueAndCheck
  @return Zero on success and non-zero on failure. */
 static int
 extractValueAndCheck
-    (Message &          stuff,
+    (Ref(Message)       stuff,
      CPtr(std::string)  insertedContents,
      const size_t       insertedSize,
-     const Value &      expectedValue)
+     CRef(Value)        expectedValue)
 {
     ODL_ENTER(); //####
     ODL_P3(&stuff, insertedContents, &expectedValue); //####
@@ -266,7 +266,7 @@ static int
 doTestMIMEBytesMod3Is0
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -336,7 +336,7 @@ static int
 doTestMIMEBytesMod3Is1
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -406,7 +406,7 @@ static int
 doTestMIMEBytesMod3Is2
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -476,7 +476,7 @@ static int
 doTestMIMEBytesMod3Is0Packaged
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -549,7 +549,7 @@ static int
 doTestMIMEBytesMod3Is1Packaged
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -622,7 +622,7 @@ static int
 doTestMIMEBytesMod3Is2Packaged
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -695,7 +695,7 @@ static int
 doTestMIMEInsertEmptyMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -776,7 +776,7 @@ static int
 doTestMIMEExtractEmptyMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -869,7 +869,7 @@ static int
 doTestMIMEInsertLogicalMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -925,7 +925,7 @@ static int
 doTestMIMEExtractLogicalMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -981,7 +981,7 @@ static int
 doTestMIMEInsertTinyIntegerMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1044,7 +1044,7 @@ static int
 doTestMIMEExtractTinyIntegerMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1107,7 +1107,7 @@ static int
 doTestMIMEInsertSmallIntegerMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1163,7 +1163,7 @@ static int
 doTestMIMEExtractSmallIntegerMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1219,7 +1219,7 @@ static int
 doTestMIMEInsertMediumIntegerMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1275,7 +1275,7 @@ static int
 doTestMIMEExtractMediumIntegerMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1331,7 +1331,7 @@ static int
 doTestMIMEInsertBigIntegerMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1387,7 +1387,7 @@ static int
 doTestMIMEExtractBigIntegerMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1443,7 +1443,7 @@ static int
 doTestMIMEInsertEmptyStringMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1492,7 +1492,7 @@ static int
 doTestMIMEExtractEmptyStringMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1541,7 +1541,7 @@ static int
 doTestMIMEInsertShortStringMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1590,7 +1590,7 @@ static int
 doTestMIMEExtractShortStringMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1639,7 +1639,7 @@ static int
 doTestMIMEInsertMediumStringMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1688,7 +1688,7 @@ static int
 doTestMIMEExtractMediumStringMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1737,7 +1737,7 @@ static int
 doTestMIMEInsertEmptyBlobMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1786,7 +1786,7 @@ static int
 doTestMIMEExtractEmptyBlobMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1835,7 +1835,7 @@ static int
 doTestMIMEInsertSmallBlobMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1889,7 +1889,7 @@ static int
 doTestMIMEExtractSmallBlobMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1943,7 +1943,7 @@ static int
 doTestMIMEInsertMediumBlobMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2003,7 +2003,7 @@ static int
 doTestMIMEExtractMediumBlobMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2063,7 +2063,7 @@ static int
 doTestMIMEInsertSingleDoubleMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2119,7 +2119,7 @@ static int
 doTestMIMEExtractSingleDoubleMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2175,7 +2175,7 @@ static int
 doTestMIMEInsertAddressMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2224,7 +2224,7 @@ static int
 doTestMIMEExtractAddressMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2273,7 +2273,7 @@ static int
 doTestMIMEInsertDateMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2323,7 +2323,7 @@ static int
 doTestMIMEExtractDateMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2373,7 +2373,7 @@ static int
 doTestMIMEInsertTimeMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2423,7 +2423,7 @@ static int
 doTestMIMEExtractTimeMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2473,7 +2473,7 @@ static int
 doTestMIMEInsertEmptyArrayMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2522,7 +2522,7 @@ static int
 doTestMIMEExtractEmptyArrayMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2571,7 +2571,7 @@ static int
 doTestMIMEInsertEmptyMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2620,7 +2620,7 @@ static int
 doTestMIMEExtractEmptyMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2669,7 +2669,7 @@ static int
 doTestMIMEInsertEmptySetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2718,7 +2718,7 @@ static int
 doTestMIMEExtractEmptySetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2767,7 +2767,7 @@ static int
 doTestMIMEInsertEmptyVectorMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2816,7 +2816,7 @@ static int
 doTestMIMEExtractEmptyVectorMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2865,7 +2865,7 @@ static int
 doTestMIMEInsertArrayWithOneLogicalMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2915,7 +2915,7 @@ static int
 doTestMIMEExtractArrayWithOneLogicalMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2965,7 +2965,7 @@ static int
 doTestMIMEInsertArrayWithOneIntegerMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3015,7 +3015,7 @@ static int
 doTestMIMEExtractArrayWithOneIntegerMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3065,7 +3065,7 @@ static int
 doTestMIMEInsertArrayWithOneDoubleMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3115,7 +3115,7 @@ static int
 doTestMIMEExtractArrayWithOneDoubleMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3165,7 +3165,7 @@ static int
 doTestMIMEInsertArrayWithOneStringMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3215,7 +3215,7 @@ static int
 doTestMIMEExtractArrayWithOneStringMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3265,7 +3265,7 @@ static int
 doTestMIMEInsertArrayWithOneBlobMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3315,7 +3315,7 @@ static int
 doTestMIMEExtractArrayWithOneBlobMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3365,7 +3365,7 @@ static int
 doTestMIMEInsertArrayWithOneArrayMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3415,7 +3415,7 @@ static int
 doTestMIMEExtractArrayWithOneArrayMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3465,7 +3465,7 @@ static int
 doTestMIMEInsertArrayWithOneMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3515,7 +3515,7 @@ static int
 doTestMIMEExtractArrayWithOneMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3565,7 +3565,7 @@ static int
 doTestMIMEInsertArrayWithOneSetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3615,7 +3615,7 @@ static int
 doTestMIMEExtractArrayWithOneSetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3665,7 +3665,7 @@ static int
 doTestMIMEInsertArrayWithOneAddressMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3715,7 +3715,7 @@ static int
 doTestMIMEExtractArrayWithOneAddressMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3765,7 +3765,7 @@ static int
 doTestMIMEInsertArrayWithOneDateMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3816,7 +3816,7 @@ static int
 doTestMIMEExtractArrayWithOneDateMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3867,7 +3867,7 @@ static int
 doTestMIMEInsertArrayWithOneTimeMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3918,7 +3918,7 @@ static int
 doTestMIMEExtractArrayWithOneTimeMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3969,7 +3969,7 @@ static int
 doTestMIMEInsertArrayWithOneVectorMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4019,7 +4019,7 @@ static int
 doTestMIMEExtractArrayWithOneVectorMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4069,7 +4069,7 @@ static int
 doTestMIMEInsertArrayWithTwoLogicalsMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4120,7 +4120,7 @@ static int
 doTestMIMEExtractArrayWithTwoLogicalsMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4171,7 +4171,7 @@ static int
 doTestMIMEInsertArrayWithTwoIntegersMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4222,7 +4222,7 @@ static int
 doTestMIMEExtractArrayWithTwoIntegersMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4273,7 +4273,7 @@ static int
 doTestMIMEInsertArrayWithTwoDoublesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4324,7 +4324,7 @@ static int
 doTestMIMEExtractArrayWithTwoDoublesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4375,7 +4375,7 @@ static int
 doTestMIMEInsertArrayWithTwoStringsMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4426,7 +4426,7 @@ static int
 doTestMIMEExtractArrayWithTwoStringsMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4477,7 +4477,7 @@ static int
 doTestMIMEInsertArrayWithTwoBlobsMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4528,7 +4528,7 @@ static int
 doTestMIMEExtractArrayWithTwoBlobsMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4579,7 +4579,7 @@ static int
 doTestMIMEInsertArrayWithTwoArraysMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4630,7 +4630,7 @@ static int
 doTestMIMEExtractArrayWithTwoArraysMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4681,7 +4681,7 @@ static int
 doTestMIMEInsertArrayWithTwoMapsMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4732,7 +4732,7 @@ static int
 doTestMIMEExtractArrayWithTwoMapsMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4783,7 +4783,7 @@ static int
 doTestMIMEInsertArrayWithTwoSetsMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4834,7 +4834,7 @@ static int
 doTestMIMEExtractArrayWithTwoSetsMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4885,7 +4885,7 @@ static int
 doTestMIMEInsertArrayWithOneArrayOneMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4936,7 +4936,7 @@ static int
 doTestMIMEExtractArrayWithOneArrayOneMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4987,7 +4987,7 @@ static int
 doTestMIMEInsertArrayWithOneMapOneSetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5038,7 +5038,7 @@ static int
 doTestMIMEExtractArrayWithOneMapOneSetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5089,7 +5089,7 @@ static int
 doTestMIMEInsertArrayWithOneSetOneArrayMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5140,7 +5140,7 @@ static int
 doTestMIMEExtractArrayWithOneSetOneArrayMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5191,7 +5191,7 @@ static int
 doTestMIMEInsertArrayWithManyDoublesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5252,7 +5252,7 @@ static int
 doTestMIMEExtractArrayWithManyDoublesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5313,7 +5313,7 @@ static int
 doTestMIMEInsertArrayWithTwoAddressesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5364,7 +5364,7 @@ static int
 doTestMIMEExtractArrayWithTwoAddressesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5415,7 +5415,7 @@ static int
 doTestMIMEInsertArrayWithTwoDatesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5468,7 +5468,7 @@ static int
 doTestMIMEExtractArrayWithTwoDatesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5521,7 +5521,7 @@ static int
 doTestMIMEInsertArrayWithTwoTimesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5574,7 +5574,7 @@ static int
 doTestMIMEExtractArrayWithTwoTimesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5627,7 +5627,7 @@ static int
 doTestMIMEInsertArrayWithOneDateOneTimeMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5680,7 +5680,7 @@ static int
 doTestMIMEExtractArrayWithOneDateOneTimeMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5733,7 +5733,7 @@ static int
 doTestMIMEInsertArrayWithTwoEmptyVectorsMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5784,7 +5784,7 @@ static int
 doTestMIMEExtractArrayWithTwoEmptyVectorsMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5835,7 +5835,7 @@ static int
 doTestMIMEInsertArrayWithEmptyVectorAndEmptyMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5886,7 +5886,7 @@ static int
 doTestMIMEExtractArrayWithEmptyVectorAndEmptyMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5937,7 +5937,7 @@ static int
 doTestMIMEInsertArrayWithEmptyMapAndEmptyVectorMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5988,7 +5988,7 @@ static int
 doTestMIMEExtractArrayWithEmptyMapAndEmptyVectorMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6039,7 +6039,7 @@ static int
 doTestMIMEInsertArrayWithEmptySetAndEmptyVectorMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6090,7 +6090,7 @@ static int
 doTestMIMEExtractArrayWithEmptySetAndEmptyVectorMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6141,7 +6141,7 @@ static int
 doTestMIMEInsertArrayWithEmptyVectorAndEmptySetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6192,7 +6192,7 @@ static int
 doTestMIMEExtractArrayWithEmptyVectorAndEmptySetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6243,7 +6243,7 @@ static int
 doTestMIMEInsertArrayWithEmptyArrayAndEmptyVectorMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6294,7 +6294,7 @@ static int
 doTestMIMEExtractArrayWithEmptyArrayAndEmptyVectorMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6345,7 +6345,7 @@ static int
 doTestMIMEInsertArrayWithEmptyMapAndEmptyArrayMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6396,7 +6396,7 @@ static int
 doTestMIMEExtractArrayWithEmptyMapAndEmptyArrayMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6447,7 +6447,7 @@ static int
 doTestMIMEInsertArrayWithEmptySetAndEmptyMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6498,7 +6498,7 @@ static int
 doTestMIMEExtractArrayWithEmptySetAndEmptyMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6549,7 +6549,7 @@ static int
 doTestMIMEInsertArrayWithEmptyArrayAndEmptySetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6600,7 +6600,7 @@ static int
 doTestMIMEExtractArrayWithEmptyArrayAndEmptySetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6651,7 +6651,7 @@ static int
 doTestMIMEInsertArrayWithEmptyVectorAndEmptyArrayMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6702,7 +6702,7 @@ static int
 doTestMIMEExtractArrayWithEmptyVectorAndEmptyArrayMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6753,7 +6753,7 @@ static int
 doTestMIMEInsertLogicalMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6803,7 +6803,7 @@ static int
 doTestMIMEExtractLogicalMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6853,7 +6853,7 @@ static int
 doTestMIMEInsertIntegerMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6903,7 +6903,7 @@ static int
 doTestMIMEExtractIntegerMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6953,7 +6953,7 @@ static int
 doTestMIMEInsertStringMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7003,7 +7003,7 @@ static int
 doTestMIMEExtractStringMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7053,7 +7053,7 @@ static int
 doTestMIMEInsertLogicalSetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7103,7 +7103,7 @@ static int
 doTestMIMEExtractLogicalSetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7153,7 +7153,7 @@ static int
 doTestMIMEInsertIntegerSetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7203,7 +7203,7 @@ static int
 doTestMIMEExtractIntegerSetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7253,7 +7253,7 @@ static int
 doTestMIMEInsertStdStringSetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7303,7 +7303,7 @@ static int
 doTestMIMEExtractStdStringSetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7353,7 +7353,7 @@ static int
 doTestMIMEInsertAddressMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7403,7 +7403,7 @@ static int
 doTestMIMEExtractAddressMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7453,7 +7453,7 @@ static int
 doTestMIMEInsertAddressSetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7503,7 +7503,7 @@ static int
 doTestMIMEExtractAddressSetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7553,7 +7553,7 @@ static int
 doTestMIMEInsertDateMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7604,7 +7604,7 @@ static int
 doTestMIMEExtractDateMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7655,7 +7655,7 @@ static int
 doTestMIMEInsertDateSetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7706,7 +7706,7 @@ static int
 doTestMIMEExtractDateSetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7757,7 +7757,7 @@ static int
 doTestMIMEInsertTimeMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7808,7 +7808,7 @@ static int
 doTestMIMEExtractTimeMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7859,7 +7859,7 @@ static int
 doTestMIMEInsertTimeSetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7910,7 +7910,7 @@ static int
 doTestMIMEExtractTimeSetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7961,7 +7961,7 @@ static int
 doTestMIMEInsertArrayWithRangeOfIntegers
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8051,7 +8051,7 @@ static int
 doTestMIMEExtractArrayWithRangeOfIntegers
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8141,7 +8141,7 @@ static int
 doTestMIMExtractWithBadNumberOfCharacters
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8190,7 +8190,7 @@ static int
 doTestMIMExtractWithBadCharacters
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8239,7 +8239,7 @@ static int
 doTestMIMEInsertVectorWithOneLogicalMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8289,7 +8289,7 @@ static int
 doTestMIMEExtractVectorWithOneLogicalMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8339,7 +8339,7 @@ static int
 doTestMIMEInsertVectorWithOneIntegerMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8389,7 +8389,7 @@ static int
 doTestMIMEExtractVectorWithOneIntegerMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8439,7 +8439,7 @@ static int
 doTestMIMEInsertVectorWithOneDoubleMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8489,7 +8489,7 @@ static int
 doTestMIMEExtractVectorWithOneDoubleMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8539,7 +8539,7 @@ static int
 doTestMIMEInsertVectorWithOneStringMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8589,7 +8589,7 @@ static int
 doTestMIMEExtractVectorWithOneStringMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8639,7 +8639,7 @@ static int
 doTestMIMEInsertVectorWithOneBlobMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8689,7 +8689,7 @@ static int
 doTestMIMEExtractVectorWithOneBlobMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8739,7 +8739,7 @@ static int
 doTestMIMEInsertVectorWithOneAddressMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8789,7 +8789,7 @@ static int
 doTestMIMEExtractVectorWithOneAddressMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8839,7 +8839,7 @@ static int
 doTestMIMEInsertVectorWithOneDateMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8890,7 +8890,7 @@ static int
 doTestMIMEExtractVectorWithOneDateMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8941,7 +8941,7 @@ static int
 doTestMIMEInsertVectorWithOneTimeMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8992,7 +8992,7 @@ static int
 doTestMIMEExtractVectorWithOneTimeMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9043,7 +9043,7 @@ static int
 doTestMIMEInsertVectorWithTwoLogicalsMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9094,7 +9094,7 @@ static int
 doTestMIMEExtractVectorWithTwoLogicalsMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9145,7 +9145,7 @@ static int
 doTestMIMEInsertVectorWithTwoIntegersMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9196,7 +9196,7 @@ static int
 doTestMIMEExtractVectorWithTwoIntegersMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9247,7 +9247,7 @@ static int
 doTestMIMEInsertVectorWithTwoDoublesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9298,7 +9298,7 @@ static int
 doTestMIMEExtractVectorWithTwoDoublesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9349,7 +9349,7 @@ static int
 doTestMIMEInsertVectorWithTwoStringsMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9400,7 +9400,7 @@ static int
 doTestMIMEExtractVectorWithTwoStringsMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9451,7 +9451,7 @@ static int
 doTestMIMEInsertVectorWithTwoBlobsMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9502,7 +9502,7 @@ static int
 doTestMIMEExtractVectorWithTwoBlobsMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9553,7 +9553,7 @@ static int
 doTestMIMEInsertVectorWithManyDoublesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9614,7 +9614,7 @@ static int
 doTestMIMEExtractVectorWithManyDoublesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9675,7 +9675,7 @@ static int
 doTestMIMEInsertVectorWithTwoAddressesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9726,7 +9726,7 @@ static int
 doTestMIMEExtractVectorWithTwoAddressesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9777,7 +9777,7 @@ static int
 doTestMIMEInsertVectorWithTwoDatesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9830,7 +9830,7 @@ static int
 doTestMIMEExtractVectorWithTwoDatesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9883,7 +9883,7 @@ static int
 doTestMIMEInsertVectorWithTwoTimesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9936,7 +9936,7 @@ static int
 doTestMIMEExtractVectorWithTwoTimesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9989,7 +9989,7 @@ static int
 doTestMIMEInsertVectorWithRangeOfIntegers
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -10079,7 +10079,7 @@ static int
 doTestMIMEExtractVectorWithRangeOfIntegers
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -10171,7 +10171,7 @@ doTestMIMEExtractVectorWithRangeOfIntegers
 int
 main
     (int            argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     std::string progName{*argv};
     int         result{1};
@@ -10958,7 +10958,7 @@ main
             ODL_LOG("! (0 < --argc)"); //####
         }
     }
-    catch (const std::string &  fault)
+    catch (CRef(std::string) fault)
     {
         std::cerr << "Exception: " << fault << "\n";
         result = -1;

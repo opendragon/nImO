@@ -339,7 +339,7 @@ nImO::Value::basicType
 
 bool
 nImO::Value::deeplyEqualTo
-    (const Value &  other,
+    (CRef(Value)    other,
      const bool     ignoreCase)
     const
 {
@@ -365,7 +365,7 @@ nImO::Value::enumerationType
 
 nImO::ComparisonStatus
 nImO::Value::equalTo
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -382,10 +382,10 @@ nImO::Value::equalTo
 
 int64_t
 nImO::Value::extractInt64FromMessage
-    (const Message &    theMessage,
-     const int          leadByte,
-     size_t &           position,
-     IntStatus &        status)
+    (CRef(Message)  theMessage,
+     const int      leadByte,
+     Ref(size_t)    position,
+     Ref(IntStatus) status)
 {
     ODL_ENTER(); //####
     ODL_P3(&theMessage, &position, &status); //####
@@ -478,10 +478,10 @@ nImO::Value::getTypeTag
 
 nImO::SpValue
 nImO::Value::getValueFromMessage
-    (const Message &    inMessage,
-     size_t &           position,
-     const int          leadByte,
-     SpValue            parent)
+    (CRef(Message)  inMessage,
+     Ref(size_t)    position,
+     const int      leadByte,
+     SpValue        parent)
 {
     ODL_ENTER(); //####
     ODL_P3(&inMessage, &position, parent.get()); //####
@@ -514,7 +514,7 @@ nImO::Value::getValueFromMessage
 
 nImO::ComparisonStatus
 nImO::Value::greaterThan
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     NIMO_UNUSED_VAR_(other);
@@ -528,7 +528,7 @@ nImO::Value::greaterThan
 
 nImO::ComparisonStatus
 nImO::Value::greaterThanOrEqual
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -627,7 +627,7 @@ nImO::Value::isLegalTerminator
 
 nImO::ComparisonStatus
 nImO::Value::lessThan
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     NIMO_UNUSED_VAR_(other);
@@ -641,7 +641,7 @@ nImO::Value::lessThan
 
 nImO::ComparisonStatus
 nImO::Value::lessThanOrEqual
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -658,7 +658,7 @@ nImO::Value::lessThanOrEqual
 
 std::ostream &
 nImO::Value::operator<<
-    (std::ostream & out)
+    (Ref(std::ostream)  out)
     const
 {
     ODL_OBJENTER(); //####
@@ -673,8 +673,8 @@ nImO::Value::operator<<
 
 void
 nImO::Value::printToStringBuffer
-    (StringBuffer & outBuffer,
-     const bool     squished)
+    (Ref(StringBuffer)  outBuffer,
+     const bool         squished)
     const
 {
     NIMO_UNUSED_VAR_(outBuffer);
@@ -687,9 +687,9 @@ nImO::Value::printToStringBuffer
 
 void
 nImO::Value::printToStringBufferAsJSON
-    (StringBuffer & outBuffer,
-     const bool     asKey,
-     const bool     squished)
+    (Ref(StringBuffer)  outBuffer,
+     const bool         asKey,
+     const bool         squished)
     const
 {
     NIMO_UNUSED_VAR_(outBuffer);
@@ -703,8 +703,8 @@ nImO::Value::printToStringBufferAsJSON
 
 nImO::SpValue
 nImO::Value::readFromStringBuffer
-    (const StringBuffer &   inBuffer,
-     size_t &               position)
+    (CRef(StringBuffer) inBuffer,
+     Ref(size_t)        position)
 {
     ODL_ENTER(); //####
     ODL_P2(&inBuffer, &position); //####
@@ -755,7 +755,7 @@ nImO::Value::readFromStringBuffer
 
 void
 nImO::Value::writeInt64ToMessage
-    (Message &      outMessage,
+    (Ref(Message)   outMessage,
      const int64_t  outValue)
 {
     ODL_ENTER(); //####
@@ -795,7 +795,7 @@ nImO::Value::writeInt64ToMessage
 
 void
 nImO::Value::writeToMessage
-    (Message &  outMessage)
+    (Ref(Message)   outMessage)
     const
 {
     NIMO_UNUSED_VAR_(outMessage);
@@ -810,8 +810,8 @@ nImO::Value::writeToMessage
 
 std::ostream &
 nImO::operator<<
-    (std::ostream &         out,
-     const nImO::Value &    aValue)
+    (Ref(std::ostream)  out,
+     CRef(nImO::Value)  aValue)
 {
     ODL_ENTER(); //###
     ODL_P2(&out, &aValue); //####

@@ -116,7 +116,7 @@ catchSignal
  the object representation as a string. */
 static int
 compareValueWithString
-    (const Value &  aValue,
+    (CRef(Value)    aValue,
      CPtr(char)     aString)
 {
     ODL_ENTER(); //####
@@ -141,7 +141,7 @@ compareValueWithString
  the object representation as JSON. */
 static int
 compareValueWithStringAsJSON
-    (const Value &  aValue,
+    (CRef(Value)    aValue,
      CPtr(char)     aString)
 {
     ODL_ENTER(); //####
@@ -165,8 +165,8 @@ compareValueWithStringAsJSON
  @return @c true on success and @c false on failure. */
 static bool
 getIPv4Bytes
-    (Address::IPv4Bytes &   asBytes,
-     CPtr(char)             inString)
+    (Ref(Address::IPv4Bytes)    asBytes,
+     CPtr(char)                 inString)
 {
     bool    okSoFar{true};
 
@@ -222,7 +222,7 @@ static int
 doTestEmptyBufferChunk
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -274,7 +274,7 @@ static int
 doTestBufferChunkWithSingleByte
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -338,7 +338,7 @@ static int
 doTestFilledBufferChunk
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -428,7 +428,7 @@ static int
 doTestOverfilledBufferChunk
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -518,7 +518,7 @@ static int
 doTestBufferChunkReset
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -581,7 +581,7 @@ static int
 doTestEmptyStringBuffer
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -643,7 +643,7 @@ static int
 doTestStringBufferWithCharacters
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -716,7 +716,7 @@ static int
 doTestStringBufferWithLogical
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -788,7 +788,7 @@ static int
 doTestStringBufferWithInteger
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -858,7 +858,7 @@ static int
 doTestStringBufferWithString
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -930,7 +930,7 @@ static int
 doTestStringBufferWithSpecialCharacters
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -998,7 +998,7 @@ static int
 doTestStringBufferWithDouble
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -1077,7 +1077,7 @@ static int
 doTestBigStringBuffer
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1149,7 +1149,7 @@ static int
 doTestStringBufferWithEmptyBlob
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1205,7 +1205,7 @@ static int
 doTestStringBufferWithSmallBlob
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1287,7 +1287,7 @@ static int
 doTestStringBufferWithBigBlob
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1369,7 +1369,7 @@ static int
 doTestStringBufferReset
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1434,7 +1434,7 @@ static int
 doTestDefaultLogicalValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1486,7 +1486,7 @@ static int
 doTestLogicalValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -1553,7 +1553,7 @@ static int
 doTestDefaultIntegerValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1606,7 +1606,7 @@ static int
 doTestNumberValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -1696,7 +1696,7 @@ static int
 doTestDefaultStringValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1748,7 +1748,7 @@ static int
 doTestStringValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -1805,7 +1805,7 @@ static int
 doTestStringValueWithEscapes
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1861,7 +1861,7 @@ static int
 doTestDefaultBlobValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1913,7 +1913,7 @@ static int
 doTestSmallBlobValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1993,7 +1993,7 @@ static int
 doTestBigBlobValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2073,7 +2073,7 @@ static int
 doTestLogicalCopyAndAssign
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2146,7 +2146,7 @@ static int
 doTestIntegerCopyAndAssign
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2240,7 +2240,7 @@ static int
 doTestDoubleCopyAndAssign
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2333,7 +2333,7 @@ static int
 doTestStringCopyAndAssign
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2406,7 +2406,7 @@ static int
 doTestBlobCopyAndAssign
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2524,7 +2524,7 @@ static int
 doTestDefaultAddressValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2577,7 +2577,7 @@ static int
 doTestAddressValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -2640,7 +2640,7 @@ static int
 doTestAddressCopyAndAssign
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2728,7 +2728,7 @@ static int
 doTestDefaultDateValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2781,7 +2781,7 @@ static int
 doTestDateValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -2844,7 +2844,7 @@ static int
 doTestDateCopyAndAssign
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2932,7 +2932,7 @@ static int
 doTestDefaultTimeValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2985,7 +2985,7 @@ static int
 doTestTimeValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -3048,7 +3048,7 @@ static int
 doTestTimeCopyAndAssign
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3136,7 +3136,7 @@ static int
 doTestValidLogicalCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3256,7 +3256,7 @@ static int
 doTestValidNumberCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3695,7 +3695,7 @@ static int
 doTestValidStringCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3840,7 +3840,7 @@ static int
 doTestValidBlobCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3930,8 +3930,8 @@ doTestValidBlobCompares
 
         for (size_t ii{0}; (0 == result) && (numTests > ii); ++ii)
         {
-            const Blob &    leftValue{*testSet[ii]._leftValue};
-            const Blob &    rightValue{*testSet[ii]._rightValue};
+            CRef(Blob)  leftValue{*testSet[ii]._leftValue};
+            CRef(Blob)  rightValue{*testSet[ii]._rightValue};
 
             if (testSet[ii]._lessThan != leftValue.lessThan(rightValue))
             {
@@ -3995,7 +3995,7 @@ static int
 doTestInvalidLogicalCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4021,7 +4021,7 @@ doTestInvalidLogicalCompares
 
         for (size_t ii{0}; (0 == result) && (numRightValues > ii); ++ii)
         {
-            const Value &   aRightValue{*rightValues[ii]};
+            CRef(Value) aRightValue{*rightValues[ii]};
 
             status = leftValue.lessThan(aRightValue);
             if (status.isValid())
@@ -4102,7 +4102,7 @@ static int
 doTestInvalidNumberCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4128,7 +4128,7 @@ doTestInvalidNumberCompares
 
         for (size_t ii{0}; (0 == result) && (numRightValues > ii); ++ii)
         {
-            const Value &   aRightValue{*rightValues[ii]};
+            CRef(Value) aRightValue{*rightValues[ii]};
 
             status = leftValue.lessThan(aRightValue);
             if (status.isValid())
@@ -4209,7 +4209,7 @@ static int
 doTestInvalidStringCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4235,7 +4235,7 @@ doTestInvalidStringCompares
 
         for (size_t ii{0}; (0 == result) && (numRightValues > ii); ++ii)
         {
-            const Value &   aRightValue{*rightValues[ii]};
+            CRef(Value) aRightValue{*rightValues[ii]};
 
             status = leftValue.lessThan(aRightValue);
             if (status.isValid())
@@ -4316,7 +4316,7 @@ static int
 doTestInvalidBlobCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4342,7 +4342,7 @@ doTestInvalidBlobCompares
 
         for (size_t ii{0}; (0 == result) && (numRightValues > ii); ++ii)
         {
-            const Value &   aRightValue{*rightValues[ii]};
+            CRef(Value) aRightValue{*rightValues[ii]};
 
             status = leftValue.lessThan(aRightValue);
             if (status.isValid())
@@ -4423,7 +4423,7 @@ static int
 doTestValidAddressCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4562,7 +4562,7 @@ static int
 doTestInvalidAddressCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4588,7 +4588,7 @@ doTestInvalidAddressCompares
 
         for (size_t ii{0}; (0 == result) && (numRightValues > ii); ++ii)
         {
-            const Value &   aRightValue{*rightValues[ii]};
+            CRef(Value) aRightValue{*rightValues[ii]};
 
             status = leftValue.lessThan(aRightValue);
             if (status.isValid())
@@ -4669,7 +4669,7 @@ static int
 doTestValidDateCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4808,7 +4808,7 @@ static int
 doTestInvalidDateCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4834,7 +4834,7 @@ doTestInvalidDateCompares
 
         for (size_t ii{0}; (0 == result) && (numRightValues > ii); ++ii)
         {
-            const Value &   aRightValue{*rightValues[ii]};
+            CRef(Value) aRightValue{*rightValues[ii]};
 
             status = leftValue.lessThan(aRightValue);
             if (status.isValid())
@@ -4915,7 +4915,7 @@ static int
 doTestValidTimeCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5054,7 +5054,7 @@ static int
 doTestInvalidTimeCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5080,7 +5080,7 @@ doTestInvalidTimeCompares
 
         for (size_t ii{0}; (0 == result) && (numRightValues > ii); ++ii)
         {
-            const Value &   aRightValue{*rightValues[ii]};
+            CRef(Value) aRightValue{*rightValues[ii]};
 
             status = leftValue.lessThan(aRightValue);
             if (status.isValid())
@@ -5161,7 +5161,7 @@ static int
 doTestDefaultLogicalValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5213,7 +5213,7 @@ static int
 doTestLogicalValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -5280,7 +5280,7 @@ static int
 doTestDefaultIntegerValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5333,7 +5333,7 @@ static int
 doTestNumberValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -5423,7 +5423,7 @@ static int
 doTestDefaultStringValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5475,7 +5475,7 @@ static int
 doTestStringValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -5532,7 +5532,7 @@ static int
 doTestDefaultAddressValueJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5585,7 +5585,7 @@ static int
 doTestAddressValueJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -5648,7 +5648,7 @@ static int
 doTestDefaultDateValueJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5701,7 +5701,7 @@ static int
 doTestDateValueJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -5764,7 +5764,7 @@ static int
 doTestDefaultTimeValueJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5817,7 +5817,7 @@ static int
 doTestTimeValueJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -5882,7 +5882,7 @@ doTestTimeValueJSON
 int
 main
     (int            argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     std::string progName{*argv};
     int         result{1};
@@ -6198,7 +6198,7 @@ main
             ODL_LOG("! (0 < --argc)"); //####
         }
     }
-    catch (const std::string &  fault)
+    catch (CRef(std::string) fault)
     {
         std::cerr << "Exception: " << fault << "\n";
         result = -1;

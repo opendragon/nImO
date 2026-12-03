@@ -93,9 +93,9 @@
 static bool
 handleResponse
     (Ptr(nImO::ResponseHandler) handler,
-     const std::string &        incoming,
-     const std::string &        expectedKey,
-     std::string &              failureReason)
+     CRef(std::string)          incoming,
+     CRef(std::string)          expectedKey,
+     Ref(std::string)           failureReason)
 {
     ODL_ENTER(); //####
     ODL_P2(handler, &failureReason); //####
@@ -188,7 +188,7 @@ handleWriteCompletion
      nImO::SpSocketTCP          socket,
      Ptr(nImO::ResponseHandler) handler,
      nImO::SpBool               keepGoing,
-     const std::string &        responseKey,
+     CRef(std::string)          responseKey,
      nImO::SpSuccessOrFailure   status)
 {
     ODL_ENTER(); //####
@@ -202,7 +202,7 @@ handleWriteCompletion
 
     BA::async_read_until(*socket, *rB, nImO::MatchMessageSeparator,
                                 [context, rB, handler, keepGoing, &responseKey, status]
-                                (const BSErr &      ec3,
+                                (CRef(BSErr)        ec3,
                                  const std::size_t  size)
                                 {
                                     NIMO_UNUSED_VAR_(size);
@@ -253,7 +253,7 @@ handleConnectCompletion
      nImO::SpStdString          outString,
      Ptr(nImO::ResponseHandler) handler,
      nImO::SpBool               keepGoing,
-     const std::string &        responseKey,
+     CRef(std::string)          responseKey,
      nImO::SpSuccessOrFailure   status)
 {
     ODL_ENTER(); //####
@@ -265,7 +265,7 @@ handleConnectCompletion
 #endif /* defined(nImO_ChattyTcpUdpLogging) */
     BA::async_write(*socket, BA::buffer(outString->c_str(), outString->length()),
                               [socket, context, handler, keepGoing, &responseKey, status]
-                              (const BSErr &        ec2,
+                              (CRef(BSErr)          ec2,
                                const std::size_t    bytes_transferred)
                               {
                                 NIMO_UNUSED_VAR_(bytes_transferred);
@@ -315,11 +315,11 @@ handleConnectCompletion
 nImO::SuccessOrFailure
 nImO::SendRequestWithArgumentsAndNonEmptyResponse
     (SpNetworkingContext    context,
-     const Connection &     connection,
+     CRef(Connection)       connection,
      Ptr(ResponseHandler)   handler,
      CPtr(Array)            arguments,
-     const std::string &    requestKey,
-     const std::string &    responseKey)
+     CRef(std::string)      requestKey,
+     CRef(std::string)      responseKey)
 {
     ODL_ENTER(); //####
     ODL_P4(context.get(), &connection, handler, arguments); //####
@@ -358,7 +358,7 @@ nImO::SendRequestWithArgumentsAndNonEmptyResponse
 
             socket->async_connect(endpoint,
                                  [context, handler, socket, &outString, keepGoing, &responseKey, status]
-                                 (const BSErr & ec1)
+                                 (CRef(BSErr)   ec1)
                                  {
                                     if (ec1)
                                     {

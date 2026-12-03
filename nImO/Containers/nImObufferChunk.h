@@ -79,7 +79,7 @@ namespace nImO
             /*! @brief The copy constructor.
              @param[in] other The object to be copied. */
             BufferChunk
-                (const BufferChunk &    other) = delete;
+                (CRef(BufferChunk)  other) = delete;
 
             /*! @brief The move constructor.
              @param[in] other The object to be moved. */
@@ -133,7 +133,7 @@ namespace nImO
              @return The updated object. */
             BufferChunk &
             operator=
-                (const BufferChunk &    other) = delete;
+                (CRef(BufferChunk)  other) = delete;
 
             /*! @brief The move assignment operator.
              @param[in] other The object to be moved.

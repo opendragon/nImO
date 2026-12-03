@@ -79,9 +79,9 @@
 #endif // defined(__APPLE__)
 
 nImO::BaseChannel::BaseChannel
-    (InputOutputContext &   context,
-     const std::string &    path,
-     const int              index) :
+    (Ref(InputOutputContext)    context,
+     CRef(std::string)          path,
+     const int                  index) :
         _context{context}, _index{index}, _name{path}
 {
     ODL_ENTER(); //####

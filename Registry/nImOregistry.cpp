@@ -208,10 +208,10 @@ struct ApplicationInsertData
      @param[in] appCategory The application category.
      @param[in] appDescription The application description. */
     inline ApplicationInsertData
-        (const std::string &    launcherName,
-         const std::string &    appName,
-         const std::string &    appCategory,
-         const std::string &    appDescription) :
+        (CRef(std::string)  launcherName,
+         CRef(std::string)  appName,
+         CRef(std::string)  appCategory,
+         CRef(std::string)  appDescription) :
             _appCategory(appCategory), _appDescription(appDescription), _appName(appName),
             _launcherName(launcherName)
     {
@@ -244,10 +244,10 @@ struct ChannelInsertData
      @param[in] dataType The format for the data to be transferred over the channel.
      @param[in] modes The allowed transport types for the channel. */
     inline ChannelInsertData
-        (const std::string &        node,
-         const std::string &        path,
+        (CRef(std::string)          node,
+         CRef(std::string)          path,
          const bool                 isOutput,
-         const std::string &        dataType,
+         CRef(std::string)          dataType,
          const nImO::TransportType  modes) :
             _dataType(dataType), _isOutput(isOutput), _modes(modes), _node(node), _path(path)
     {
@@ -268,8 +268,8 @@ struct ChannelSearchData
      @param[in] node The name of the node for the channel.
      @param[in] path The path for the channel. */
     inline ChannelSearchData
-        (const std::string &    node,
-         const std::string &    path) :
+        (CRef(std::string)  node,
+         CRef(std::string)  path) :
             _node(node), _path(path)
     {
     }
@@ -305,11 +305,11 @@ struct ConnectionInsertData
      @param[in] dataType The format for the data to be transferred over the connection.
      @param[in] mode The transport type for the connection. */
     inline ConnectionInsertData
-        (const std::string &        fromNode,
-         const std::string &        fromPath,
-         const std::string &        toNode,
-         const std::string &        toPath,
-         const std::string &        dataType,
+        (CRef(std::string)          fromNode,
+         CRef(std::string)          fromPath,
+         CRef(std::string)          toNode,
+         CRef(std::string)          toPath,
+         CRef(std::string)          dataType,
          const nImO::TransportType  mode) :
             _dataType(dataType), _fromNode(fromNode), _fromPath(fromPath), _mode(mode), _toNode(toNode), _toPath(toPath)
     {
@@ -330,8 +330,8 @@ struct ConnectionSearchData
      @param[in] node The name of the input or output node for the connection.
      @param[in] path The input or output path for the connection. */
     inline ConnectionSearchData
-        (const std::string &    node,
-         const std::string &    path) :
+        (CRef(std::string)  node,
+         CRef(std::string)  path) :
             _node(node), _path(path)
     {
     }
@@ -352,7 +352,7 @@ struct MachineInsertData
      @param[in] connection The command IP address and port for this node.
      @param[in] serviceType The type of service provided by this node. */
     inline MachineInsertData
-        (const std::string &        name,
+        (CRef(std::string)          name,
          const nImO::IPv4Address    address) :
             _address(address), _name(name)
     {
@@ -386,12 +386,12 @@ struct NodeInsertData
      @param[in] connection The command IP address and port for this node.
      @param[in] serviceType The type of service provided by this node. */
     inline NodeInsertData
-        (const std::string &        name,
-         const nImO::Connection &   connection,
+        (CRef(std::string)          name,
+         CRef(nImO::Connection)     connection,
          const nImO::ServiceType    serviceType,
-         const std::string &        execPath,
-         const std::string &        launchDirectory,
-         const std::string &        commandLine) :
+         CRef(std::string)          execPath,
+         CRef(std::string)          launchDirectory,
+         CRef(std::string)          commandLine) :
             _commandLine(commandLine), _connection(connection), _execPath(execPath), _launchDirectory(launchDirectory), _name(name), _serviceType(serviceType)
     {
     }
@@ -415,12 +415,12 @@ struct NodeInsertData
  @return @c true and an empty error message if the operation was successfully performed and @c false and an error string otherwise. */
 static nImO::SuccessOrFailure
 performSQLstatementWithMultipleColumnResults
-    (nImO::SpNetworkingContext      owner,
-     Ptr(sqlite3)                   dbHandle,
-     nImO::StdStringVectorVector &  results,
-     CPtr(char)                     sqlStatement,
-     BindFunction                   doBinds = nullptr,
-     CPtr(void)                     data = nullptr)
+    (nImO::SpNetworkingContext          owner,
+     Ptr(sqlite3)                       dbHandle,
+     Ref(nImO::StdStringVectorVector)   results,
+     CPtr(char)                         sqlStatement,
+     BindFunction                       doBinds = nullptr,
+     CPtr(void)                         data = nullptr)
 {
     ODL_ENTER(); //####
     ODL_P4(owner.get(), dbHandle, &results, data); //####
@@ -676,7 +676,7 @@ static nImO::SuccessOrFailure
 performSQLstatementWithSingleColumnResults
     (nImO::SpNetworkingContext  owner,
      Ptr(sqlite3)               dbHandle,
-     nImO::StdStringVector &    resultList,
+     Ref(nImO::StdStringVector) resultList,
      CPtr(char)                 sqlStatement,
      BindFunction               doBinds = nullptr,
      CPtr(void)                 data = nullptr)
@@ -1810,8 +1810,8 @@ setupSearchNodesForApplication
  @param[in] values The retrieved strings. */
 static void
 extractApplicationInfoFromVector
-    (nImO::ApplicationInfo &        info,
-     const nImO::StdStringVector &  values)
+    (Ref(nImO::ApplicationInfo)     info,
+     CRef(nImO::StdStringVector)    values)
 {
     ODL_ENTER(); //####
     ODL_P1(&info); //####
@@ -1836,8 +1836,8 @@ extractApplicationInfoFromVector
  @param[in] values The retrieved strings. */
 static void
 extractChannelInfoFromVector
-    (nImO::ChannelInfo &            info,
-     const nImO::StdStringVector &  values)
+    (Ref(nImO::ChannelInfo)         info,
+     CRef(nImO::StdStringVector)    values)
 {
     ODL_ENTER(); //####
     ODL_P1(&info); //####
@@ -1891,8 +1891,8 @@ extractChannelInfoFromVector
  @param[in] values The retrieved strings. */
 static void
 extractChannelKeysFromVector
-    (nImO::ChannelKeys &            info,
-     const nImO::StdStringVector &  values)
+    (Ref(nImO::ChannelKeys)         info,
+     CRef(nImO::StdStringVector)    values)
 {
     ODL_ENTER(); //####
     ODL_P1(&info); //####
@@ -1915,8 +1915,8 @@ extractChannelKeysFromVector
  @param[in] values The retrieved strings. */
 static void
 extractNodeInfoFromVector
-    (nImO::NodeInfo &               info,
-     const nImO::StdStringVector &  values)
+    (Ref(nImO::NodeInfo)            info,
+     CRef(nImO::StdStringVector)    values)
 {
     ODL_ENTER(); //####
     ODL_P1(&info); //####
@@ -2018,10 +2018,10 @@ nImO::Registry::~Registry
 
 nImO::SuccessOrFailure
 nImO::Registry::addAppToList
-    (const std::string &    nodeName,
-     const std::string &    applicationName,
-     const std::string &    applicationCategory,
-     const std::string &    applicationDescription)
+    (CRef(std::string)  nodeName,
+     CRef(std::string)  applicationName,
+     CRef(std::string)  applicationCategory,
+     CRef(std::string)  applicationDescription)
     const
 {
     ODL_OBJENTER(); //####
@@ -2087,10 +2087,10 @@ nImO::Registry::addAppToList
 
 nImO::SuccessOrFailure
 nImO::Registry::addChannel
-    (const std::string &    nodeName,
-     const std::string &    path,
+    (CRef(std::string)      nodeName,
+     CRef(std::string)      path,
      const bool             isOutput,
-     const std::string &    dataType,
+     CRef(std::string)      dataType,
      const TransportType    modes)
     const
 {
@@ -2143,11 +2143,11 @@ nImO::Registry::addChannel
 
 nImO::SuccessOrFailure
 nImO::Registry::addConnection
-    (const std::string &    fromNodeName,
-     const std::string &    fromPath,
-     const std::string &    toNodeName,
-     const std::string &    toPath,
-     const std::string &    dataType,
+    (CRef(std::string)      fromNodeName,
+     CRef(std::string)      fromPath,
+     CRef(std::string)      toNodeName,
+     CRef(std::string)      toPath,
+     CRef(std::string)      dataType,
      const TransportType    mode)
     const
 {
@@ -2217,8 +2217,8 @@ nImO::Registry::addConnection
 
 nImO::SuccessOrFailure
 nImO::Registry::addMachine
-    (const std::string &    machineName,
-     const IPv4Address      address)
+    (CRef(std::string)  machineName,
+     const IPv4Address  address)
     const
 {
     ODL_OBJENTER(); //####
@@ -2245,12 +2245,12 @@ nImO::Registry::addMachine
 
 nImO::SuccessOrFailure
 nImO::Registry::addNode
-    (const std::string &    nodeName,
-     const std::string &    execPath,
-     const std::string &    launchDirectory,
-     const std::string &    commandLine,
-     const ServiceType      serviceClass,
-     const Connection &     nodeConnection)
+    (CRef(std::string)  nodeName,
+     CRef(std::string)  execPath,
+     CRef(std::string)  launchDirectory,
+     CRef(std::string)  commandLine,
+     const ServiceType  serviceClass,
+     CRef(Connection)   nodeConnection)
     const
 {
     ODL_OBJENTER(); //####
@@ -2289,7 +2289,7 @@ nImO::Registry::addNode
 
 nImO::SuccessOrFailure
 nImO::Registry::clearAppListForLauncher
-    (const std::string &    nodeName)
+    (CRef(std::string)  nodeName)
     const
 {
     ODL_OBJENTER(); //####
@@ -2322,8 +2322,8 @@ nImO::Registry::clearAppListForLauncher
 
 nImO::SuccessOrFailure
 nImO::Registry::clearChannelInUse
-    (const std::string &    nodeName,
-     const std::string &    path)
+    (CRef(std::string)  nodeName,
+     CRef(std::string)  path)
     const
 {
     ODL_OBJENTER(); //####
@@ -2364,8 +2364,8 @@ nImO::Registry::clearChannelInUse
 
 nImO::ChannelInfoOrFailure
 nImO::Registry::getChannelInformation
-    (const std::string &    nodeName,
-     const std::string &    path)
+    (CRef(std::string)  nodeName,
+     CRef(std::string)  path)
     const
 {
     ODL_OBJENTER(); //####
@@ -2419,8 +2419,8 @@ nImO::Registry::getChannelInformation
 
 nImO::BoolOrFailure
 nImO::Registry::getChannelInUseAndSet
-    (const std::string &    nodeName,
-     const std::string &    path)
+    (CRef(std::string)  nodeName,
+     CRef(std::string)  path)
     const
 {
     ODL_OBJENTER(); //####
@@ -2493,8 +2493,8 @@ nImO::Registry::getChannelInUseAndSet
 
 nImO::BoolOrFailure
 nImO::Registry::getChannelInUse
-    (const std::string &    nodeName,
-     const std::string &    path)
+    (CRef(std::string)  nodeName,
+     CRef(std::string)  path)
     const
 {
     ODL_OBJENTER(); //####
@@ -2557,8 +2557,8 @@ nImO::Registry::getChannelInUse
 
 nImO::ConnectionInfoOrFailure
 nImO::Registry::getConnectionInformation
-    (const std::string &    nodeName,
-     const std::string &    path,
+    (CRef(std::string)  nodeName,
+     CRef(std::string)  path,
      const bool             fromIsSpecified)
     const
 {
@@ -2601,7 +2601,7 @@ nImO::Registry::getConnectionInformation
             {
                 if (0 < results.size())
                 {
-                    StdStringVector &   values{results[0]};
+                    Ref(StdStringVector)    values{results[0]};
 
                     if (5 < values.size())
                     {
@@ -2697,7 +2697,7 @@ nImO::Registry::getInformationForAllApplications
 
 nImO::ApplicationInfoVectorOrFailure
 nImO::Registry::getInformationForAllApplicationsOnNode
-    (const std::string &    nodeName)
+    (CRef(std::string)  nodeName)
     const
 {
     ODL_OBJENTER(); //####
@@ -2787,7 +2787,7 @@ nImO::Registry::getInformationForAllChannels
 
 nImO::ChannelInfoVectorOrFailure
 nImO::Registry::getInformationForAllChannelsOnMachine
-    (const std::string &    machineName)
+    (CRef(std::string)  machineName)
     const
 {
     ODL_OBJENTER(); //####
@@ -2839,7 +2839,7 @@ nImO::Registry::getInformationForAllChannelsOnMachine
 
 nImO::ChannelInfoVectorOrFailure
 nImO::Registry::getInformationForAllChannelsOnNode
-    (const std::string &    nodeName)
+    (CRef(std::string)  nodeName)
     const
 {
     ODL_OBJENTER(); //####
@@ -2950,7 +2950,7 @@ nImO::Registry::getInformationForAllConnections
 
 nImO::ConnectionInfoVectorOrFailure
 nImO::Registry::getInformationForAllConnectionsOnMachine
-    (const std::string &    machineName)
+    (CRef(std::string)  machineName)
     const
 {
     ODL_OBJENTER(); //####
@@ -3017,7 +3017,7 @@ nImO::Registry::getInformationForAllConnectionsOnMachine
 
 nImO::ConnectionInfoVectorOrFailure
 nImO::Registry::getInformationForAllConnectionsOnNode
-    (const std::string &    nodeName)
+    (CRef(std::string)  nodeName)
     const
 {
     ODL_OBJENTER(); //####
@@ -3180,7 +3180,7 @@ nImO::Registry::getInformationForAllNodes
 
 nImO::NodeInfoVectorOrFailure
 nImO::Registry::getInformationForAllNodesOnMachine
-    (const std::string &    machineName)
+    (CRef(std::string)  machineName)
     const
 {
     ODL_OBJENTER(); //####
@@ -3269,7 +3269,7 @@ nImO::Registry::getKeysForAllUnconnectedChannels
 
 nImO::ChannelKeysVectorOrFailure
 nImO::Registry::getKeysForAllUnconnectedChannelsOnMachine
-    (const std::string &    machineName)
+    (CRef(std::string)  machineName)
     const
 {
     ODL_OBJENTER(); //####
@@ -3320,7 +3320,7 @@ nImO::Registry::getKeysForAllUnconnectedChannelsOnMachine
 
 nImO::ChannelKeysVectorOrFailure
 nImO::Registry::getKeysForAllUnconnectedChannelsOnNode
-    (const std::string &    nodeName)
+    (CRef(std::string)  nodeName)
     const
 {
     ODL_OBJENTER(); //####
@@ -3368,7 +3368,7 @@ nImO::Registry::getKeysForAllUnconnectedChannelsOnNode
 
 nImO::LaunchDetailsOrFailure
 nImO::Registry::getLaunchDetails
-    (const std::string &    nodeName)
+    (CRef(std::string)  nodeName)
     const
 {
     ODL_OBJENTER(); //####
@@ -3432,7 +3432,7 @@ nImO::Registry::getLaunchDetails
 
 nImO::MachineInfoOrFailure
 nImO::Registry::getMachineInformation
-    (const std::string &    machineName)
+    (CRef(std::string)  machineName)
     const
 {
     ODL_OBJENTER(); //####
@@ -3566,7 +3566,7 @@ nImO::Registry::getNamesOfNodes
 
 nImO::StdStringSetOrFailure
 nImO::Registry::getNamesOfNodesOnMachine
-    (const std::string &    machineName)
+    (CRef(std::string)  machineName)
     const
 {
     ODL_OBJENTER(); //####
@@ -3608,7 +3608,7 @@ nImO::Registry::getNamesOfNodesOnMachine
 
 nImO::NodeInfoOrFailure
 nImO::Registry::getNodeInformation
-    (const std::string &    nodeName)
+    (CRef(std::string)  nodeName)
     const
 {
     ODL_OBJENTER(); //####
@@ -3630,7 +3630,7 @@ nImO::Registry::getNodeInformation
             {
                 if (0 < results.size())
                 {
-                    StdStringVector &   values{results[0]};
+                    Ref(StdStringVector)    values{results[0]};
 
                     info._name = nodeName;
                     if (2 < values.size())
@@ -3687,7 +3687,7 @@ nImO::Registry::getNodeInformation
 
 nImO::StdStringSetOrFailure
 nImO::Registry::getNodesWithApplication
-    (const std::string &    applicationName)
+    (CRef(std::string)  applicationName)
     const
 {
     ODL_OBJENTER(); //####
@@ -3761,7 +3761,7 @@ nImO::Registry::getNumberOfApplications
 
 nImO::IntOrFailure
 nImO::Registry::getNumberOfApplicationsOnNode
-    (const std::string &    nodeName)
+    (CRef(std::string)  nodeName)
     const
 {
     ODL_OBJENTER(); //####
@@ -3840,7 +3840,7 @@ nImO::Registry::getNumberOfChannels
 
 nImO::IntOrFailure
 nImO::Registry::getNumberOfChannelsOnNode
-    (const std::string &    nodeName)
+    (CRef(std::string)  nodeName)
     const
 {
     ODL_OBJENTER(); //####
@@ -3918,7 +3918,7 @@ nImO::Registry::getNumberOfConnections
 
 nImO::IntOrFailure
 nImO::Registry::getNumberOfInputChannelsOnNode
-    (const std::string &    nodeName)
+    (CRef(std::string)  nodeName)
     const
 {
     ODL_OBJENTER(); //####
@@ -4036,7 +4036,7 @@ nImO::Registry::getNumberOfNodes
 
 nImO::IntOrFailure
 nImO::Registry::getNumberOfNodesOnMachine
-    (const std::string &    machineName)
+    (CRef(std::string)  machineName)
     const
 {
     ODL_OBJENTER(); //####
@@ -4076,7 +4076,7 @@ nImO::Registry::getNumberOfNodesOnMachine
 
 nImO::IntOrFailure
 nImO::Registry::getNumberOfOutputChannelsOnNode
-    (const std::string &    nodeName)
+    (CRef(std::string)  nodeName)
     const
 {
     ODL_OBJENTER(); //####
@@ -4116,8 +4116,8 @@ nImO::Registry::getNumberOfOutputChannelsOnNode
 
 nImO::BoolOrFailure
 nImO::Registry::isChannelPresent
-    (const std::string &    nodeName,
-     const std::string &    path)
+    (CRef(std::string)  nodeName,
+     CRef(std::string)  path)
     const
 {
     ODL_OBJENTER(); //####
@@ -4172,7 +4172,7 @@ nImO::Registry::isChannelPresent
 
 nImO::BoolOrFailure
 nImO::Registry::isMachinePresent
-    (const std::string &    machineName)
+    (CRef(std::string)  machineName)
     const
 {
     ODL_OBJENTER(); //####
@@ -4216,7 +4216,7 @@ nImO::Registry::isMachinePresent
 
 nImO::BoolOrFailure
 nImO::Registry::isNodePresent
-    (const std::string &    nodeName)
+    (CRef(std::string)  nodeName)
     const
 {
     ODL_OBJENTER(); //####
@@ -4269,8 +4269,8 @@ nImO::Registry::isNodePresent
 
 nImO::SuccessOrFailure
 nImO::Registry::removeChannel
-    (const std::string &    nodeName,
-     const std::string &    path)
+    (CRef(std::string)  nodeName,
+     CRef(std::string)  path)
     const
 {
     ODL_OBJENTER(); //####
@@ -4305,7 +4305,7 @@ nImO::Registry::removeChannel
 
 nImO::SuccessOrFailure
 nImO::Registry::removeChannelsForNode
-    (const std::string &    nodeName)
+    (CRef(std::string)  nodeName)
     const
 {
     ODL_OBJENTER(); //####
@@ -4338,8 +4338,8 @@ nImO::Registry::removeChannelsForNode
 
 nImO::SuccessOrFailure
 nImO::Registry::removeConnection
-    (const std::string &    nodeName,
-     const std::string &    path,
+    (CRef(std::string)  nodeName,
+     CRef(std::string)  path,
      const bool             fromIsSpecified)
     const
 {
@@ -4401,7 +4401,7 @@ nImO::Registry::removeConnection
 
 nImO::SuccessOrFailure
 nImO::Registry::removeNode
-    (const std::string &    nodeName)
+    (CRef(std::string)  nodeName)
     const
 {
     ODL_OBJENTER(); //####
@@ -4434,8 +4434,8 @@ nImO::Registry::removeNode
 
 nImO::SuccessOrFailure
 nImO::Registry::setChannelInUse
-    (const std::string &    nodeName,
-     const std::string &    path)
+    (CRef(std::string)  nodeName,
+     CRef(std::string)  path)
     const
 {
     ODL_OBJENTER(); //####

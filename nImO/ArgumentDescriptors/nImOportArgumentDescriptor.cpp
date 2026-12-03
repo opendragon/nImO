@@ -86,11 +86,11 @@ using namespace nImO;
 #endif // defined(__APPLE__)
 
 PortArgumentDescriptor::PortArgumentDescriptor
-    (const std::string &    argName,
-     const std::string &    argDescription,
-     const ArgumentMode     argMode,
-     const int              defaultValue,
-     const bool             isSystemPort) :
+    (CRef(std::string)  argName,
+     CRef(std::string)  argDescription,
+     const ArgumentMode argMode,
+     const int          defaultValue,
+     const bool         isSystemPort) :
         inherited{argName, argDescription, argMode, defaultValue, true,
                     isSystemPort ? 0 : kMinimumPortAllowed, true, kMaximumPortAllowed},
         _isSystemPort{isSystemPort}
@@ -103,7 +103,7 @@ PortArgumentDescriptor::PortArgumentDescriptor
 } // PortArgumentDescriptor::PortArgumentDescriptor
 
 PortArgumentDescriptor::PortArgumentDescriptor
-    (const PortArgumentDescriptor & other) :
+    (CRef(PortArgumentDescriptor)   other) :
         inherited{other}, _isSystemPort{other._isSystemPort}
 {
     ODL_ENTER(); //####
@@ -170,7 +170,7 @@ PortArgumentDescriptor::getType
 
 PortArgumentDescriptor &
 PortArgumentDescriptor::operator=
-    (const PortArgumentDescriptor & other)
+    (CRef(PortArgumentDescriptor)   other)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&other); //####
@@ -202,7 +202,7 @@ PortArgumentDescriptor::operator=
 
 SpBaseArgumentDescriptor
 PortArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
-    (const std::string &    inString)
+    (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
     ODL_S1s(inString); //####
@@ -257,7 +257,7 @@ PortArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
 
 void
 PortArgumentDescriptor::swap
-    (PortArgumentDescriptor &   other)
+    (Ref(PortArgumentDescriptor)    other)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&other); //####

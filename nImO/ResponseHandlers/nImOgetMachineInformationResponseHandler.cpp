@@ -94,7 +94,7 @@ nImO::GetMachineInformationResponseHandler::GetMachineInformationResponseHandler
 
 bool
 nImO::GetMachineInformationResponseHandler::doIt
-    (const Array &  stuff)
+    (CRef(Array)    stuff)
 {
     ODL_OBJENTER(); //####
     bool    okSoFar{false};

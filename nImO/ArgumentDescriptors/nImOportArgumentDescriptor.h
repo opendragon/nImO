@@ -89,16 +89,16 @@ namespace nImO
             @param[in] isSystemPort @c true if the value can be a system port and @c false
             otherwise. */
             PortArgumentDescriptor
-                (const std::string &    argName,
-                 const std::string &    argDescription,
-                 const ArgumentMode     argMode,
-                 const int              defaultValue,
-                 const bool             isSystemPort = false);
+                (CRef(std::string)  argName,
+                 CRef(std::string)  argDescription,
+                 const ArgumentMode argMode,
+                 const int          defaultValue,
+                 const bool         isSystemPort = false);
 
             /*! @brief The copy constructor.
             @param[in] other The object to be copied. */
             PortArgumentDescriptor
-                (const PortArgumentDescriptor & other);
+                (CRef(PortArgumentDescriptor)   other);
 
             /*! @brief The move constructor.
             @param[in] other The object to be moved. */
@@ -133,7 +133,7 @@ namespace nImO
              @return The updated object. */
             PortArgumentDescriptor &
             operator=
-                (const PortArgumentDescriptor & other);
+                (CRef(PortArgumentDescriptor)   other);
 
             /*! @brief The move assignment operator.
              @param[in] other The object to be moved.
@@ -148,13 +148,13 @@ namespace nImO
             @return A valid descriptor or @c nullptr if the input is not recognized. */
             static SpBaseArgumentDescriptor
             parseArgString // cppcheck-suppress duplInheritedMember
-                (const std::string &    inString);
+                (CRef(std::string)  inString);
 
             /*! @brief Exchanges the contents of the object with those of other.
             @param[in,out] other The object to be swapped with. */
             void
             swap
-                (PortArgumentDescriptor &   other);
+                (Ref(PortArgumentDescriptor)    other);
 
         protected :
             // Protected methods.

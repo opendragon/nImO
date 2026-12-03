@@ -99,9 +99,9 @@ nImO::GetLaunchDetailsCommandHandler::GetLaunchDetailsCommandHandler
 
 bool
 nImO::GetLaunchDetailsCommandHandler::doIt
-    (BTCP::socket & socket,
-     const Array &  arguments,
-     std::string &  reason)
+    (Ref(BTCP::socket)  socket,
+     CRef(Array)        arguments,
+     Ref(std::string)   reason)
     const
 {
     NIMO_UNUSED_VAR_(arguments);
@@ -123,7 +123,7 @@ nImO::GetLaunchDetailsCommandHandler::doIt
 
             if (statusWithDetails.first.first)
             {
-                LaunchDetails & theDetails{statusWithDetails.second};
+                Ref(LaunchDetails) theDetails{statusWithDetails.second};
                 auto            detailsArray{std::make_shared<Array>()};
 
                 detailsArray->addValue(std::make_shared<Logical>(theDetails._found));

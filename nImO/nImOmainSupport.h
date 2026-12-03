@@ -73,11 +73,11 @@ namespace nImO
     bool
     CloseConnection
         (SpNetworkingContext    context,
-         const std::string &    nodeName,
+         CRef(std::string)      nodeName,
          SpRegistryProxy        proxy,
-         const std::string &    path,
+         CRef(std::string)      path,
          const bool             isFrom,
-         bool &                 reported);
+         Ref(bool)              reported);
 
     /* @brief Return the path to the executable.
      @return The path to the executable. */
@@ -91,14 +91,14 @@ namespace nImO
      @return A platform-specific representation of the command-line option. */
     std::string
     MakeOption
-        (const std::string &    shortForm,
-         const std::string &    longForm = ""s);
+        (CRef(std::string)  shortForm,
+         CRef(std::string)  longForm = ""s);
 
     /*! @brief Set the function object to be invoked when a system break signal is received.
      @param[in] sigFunctor The function lambda to be invoked. */
     void
     SetBreakHandler
-        (const SimpleLambda &   sigFunctor = kDoNothingCallback);
+        (CRef(SimpleLambda) sigFunctor = kDoNothingCallback);
 
     /*! @brief Remove a connection between two channels.
      @param[in] ourContext A context to use for requests.
@@ -111,12 +111,12 @@ namespace nImO
     void
     StopConnection
         (SpNetworkingContext    ourContext,
-         Connection &           fromConnection,
-         const std::string &    fromNode,
-         const std::string &    fromPath,
-         Connection &           toConnection,
-         const std::string &    toNode,
-         const std::string &    toPath);
+         Ref(Connection)        fromConnection,
+         CRef(std::string)      fromNode,
+         CRef(std::string)      fromPath,
+         Ref(Connection)        toConnection,
+         CRef(std::string)      toNode,
+         CRef(std::string)      toPath);
 
     /*! @brief Set to @c false when a SIGINT occurs. */
     extern std::atomic_bool gKeepRunning;

@@ -104,7 +104,7 @@ nImO::Logical::Logical
 } // nImO::Logical::Logical
 
 nImO::Logical::Logical
-    (const Logical &    other) :
+    (CRef(Logical)  other) :
         inherited{}, _value{other._value}
 {
     ODL_ENTER(); //####
@@ -150,7 +150,7 @@ nImO::Logical::basicType
 
 bool
 nImO::Logical::deeplyEqualTo
-    (const Value &  other,
+    (CRef(Value)    other,
      const bool     ignoreCase)
     const
 {
@@ -173,7 +173,7 @@ nImO::Logical::deeplyEqualTo
 
 std::ostream &
 nImO::Logical::describe
-    (std::ostream & output)
+    (Ref(std::ostream)  output)
     const
 {
     ODL_OBJENTER(); //####
@@ -197,7 +197,7 @@ nImO::Logical::enumerationType
 
 nImO::ComparisonStatus
 nImO::Logical::equalTo
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -228,10 +228,10 @@ nImO::Logical::equalTo
 
 nImO::SpValue
 nImO::Logical::extractValue
-    (const Message &    theMessage,
-     const int          leadByte,
-     size_t &           position,
-     SpValue            parentValue)
+    (CRef(Message)  theMessage,
+     const int      leadByte,
+     Ref(size_t)    position,
+     SpValue        parentValue)
 {
     NIMO_UNUSED_VAR_(theMessage);
     ODL_ENTER(); //####
@@ -247,13 +247,13 @@ nImO::Logical::extractValue
     return result;
 } // nImO::Logical::extractValue
 
-const std::string &
+CRef(std::string)
 nImO::Logical::getCanonicalRepresentation
     (const bool aValue)
 {
     ODL_ENTER(); //####
     ODL_B1(aValue); //####
-    const std::string & result{aValue ? kCanonicalTrue : kCanonicalFalse};
+    CRef(std::string)   result{aValue ? kCanonicalTrue : kCanonicalFalse};
 
     ODL_EXIT_P(&result); //####
     return result;
@@ -261,8 +261,8 @@ nImO::Logical::getCanonicalRepresentation
 
 nImO::Value::Extractor
 nImO::Logical::getExtractionInfo
-    (DataKind & aByte,
-     DataKind & aMask)
+    (Ref(DataKind)  aByte,
+     Ref(DataKind)  aMask)
 {
     ODL_ENTER(); //####
     ODL_P2(&aByte, &aMask); //####
@@ -297,7 +297,7 @@ nImO::Logical::getTypeTag
 
 nImO::ComparisonStatus
 nImO::Logical::greaterThan
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -332,7 +332,7 @@ nImO::Logical::greaterThan
 
 nImO::ComparisonStatus
 nImO::Logical::greaterThanOrEqual
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -363,7 +363,7 @@ nImO::Logical::greaterThanOrEqual
 
 nImO::ComparisonStatus
 nImO::Logical::lessThan
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -398,7 +398,7 @@ nImO::Logical::lessThan
 
 nImO::ComparisonStatus
 nImO::Logical::lessThanOrEqual
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -429,7 +429,7 @@ nImO::Logical::lessThanOrEqual
 
 nImO::Logical &
 nImO::Logical::operator=
-    (const Logical &    other)
+    (CRef(Logical)  other)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&other); //####
@@ -470,7 +470,7 @@ nImO::Logical::operator=
 
 std::ostream &
 nImO::Logical::operator<<
-    (std::ostream & out)
+    (Ref(std::ostream)  out)
     const
 {
     ODL_OBJENTER(); //####
@@ -485,8 +485,8 @@ nImO::Logical::operator<<
 
 void
 nImO::Logical::printToStringBuffer
-    (StringBuffer & outBuffer,
-     const bool     squished)
+    (Ref(StringBuffer)  outBuffer,
+     const bool         squished)
     const
 {
     NIMO_UNUSED_VAR_(squished);
@@ -499,9 +499,9 @@ nImO::Logical::printToStringBuffer
 
 void
 nImO::Logical::printToStringBufferAsJSON
-    (StringBuffer & outBuffer,
-     const bool     asKey,
-     const bool     squished)
+    (Ref(StringBuffer)  outBuffer,
+     const bool         asKey,
+     const bool         squished)
     const
 {
     NIMO_UNUSED_VAR_(squished);
@@ -523,8 +523,8 @@ nImO::Logical::printToStringBufferAsJSON
 
 nImO::SpValue
 nImO::Logical::readFromStringBuffer // cppcheck-suppress duplInheritedMember
-    (const StringBuffer &   inBuffer,
-     size_t &               position)
+    (CRef(StringBuffer) inBuffer,
+     Ref(size_t)        position)
 {
     ODL_ENTER(); //####
     ODL_P2(&inBuffer, &position); //####
@@ -601,7 +601,7 @@ nImO::Logical::readFromStringBuffer // cppcheck-suppress duplInheritedMember
 
 void
 nImO::Logical::writeToMessage
-    (Message &  outMessage)
+    (Ref(Message)   outMessage)
     const
 {
     ODL_ENTER(); //####

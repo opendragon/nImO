@@ -117,8 +117,8 @@ isValidMIMEChar
 
 bool
 nImO::DecodeMIMEToBytes
-    (const StdStringVector &    inValue,
-     ByteVector &               outBytes)
+    (CRef(StdStringVector)  inValue,
+     Ref(ByteVector)        outBytes)
 {
     bool        okSoFar{true};
     uint8_t     group6[4];
@@ -217,8 +217,8 @@ nImO::DecodeMIMEToBytes
 
 bool
 nImO::DecodeMIMEToBytes
-    (const std::string &    inValue,
-     ByteVector &           outBytes)
+    (CRef(std::string)  inValue,
+     Ref(ByteVector)    outBytes)
 {
     StdStringVector tempValues;
 
@@ -228,9 +228,9 @@ nImO::DecodeMIMEToBytes
 
 void
 nImO::EncodeBytesAsMIME
-    (StdStringVector &  outValue,
-     CPtr(void)         inBytes,
-     const size_t       numBytes)
+    (Ref(StdStringVector)   outValue,
+     CPtr(void)             inBytes,
+     const size_t           numBytes)
 {
     auto        rawBytes{StaticCast(CPtr(uint8_t), inBytes)};
     uint8_t     group8[3];

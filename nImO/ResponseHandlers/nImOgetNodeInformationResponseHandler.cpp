@@ -94,7 +94,7 @@ nImO::GetNodeInformationResponseHandler::GetNodeInformationResponseHandler
 
 bool
 nImO::GetNodeInformationResponseHandler::doIt
-    (const Array &  stuff)
+    (CRef(Array)    stuff)
 {
     ODL_OBJENTER(); //####
     bool    okSoFar{false};

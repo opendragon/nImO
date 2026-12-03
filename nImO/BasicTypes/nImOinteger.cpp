@@ -99,7 +99,7 @@ nImO::Integer::Integer
 } // nImO::Integer::Integer
 
 nImO::Integer::Integer
-    (const Integer &    other) :
+    (CRef(Integer)  other) :
         inherited{}, _intValue{other._intValue}
 {
     ODL_ENTER(); //####
@@ -145,7 +145,7 @@ nImO::Integer::basicType
 
 bool
 nImO::Integer::deeplyEqualTo
-    (const Value &  other,
+    (CRef(Value)    other,
      const bool     ignoreCase)
     const
 {
@@ -168,7 +168,7 @@ nImO::Integer::deeplyEqualTo
 
 std::ostream &
 nImO::Integer::describe
-    (std::ostream & output)
+    (Ref(std::ostream)  output)
     const
 {
     ODL_OBJENTER(); //####
@@ -192,7 +192,7 @@ nImO::Integer::enumerationType
 
 nImO::ComparisonStatus
 nImO::Integer::equalTo
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -230,10 +230,10 @@ nImO::Integer::equalTo
 
 nImO::SpValue
 nImO::Integer::extractValue
-    (const Message &    theMessage,
-     const int          leadByte,
-     size_t &           position,
-     SpValue            parentValue)
+    (CRef(Message)  theMessage,
+     const int      leadByte,
+     Ref(size_t)    position,
+     SpValue        parentValue)
 {
     ODL_ENTER(); //####
     ODL_P3(&theMessage, &position, parentValue.get()); //####
@@ -258,8 +258,8 @@ nImO::Integer::extractValue
 
 nImO::Value::Extractor
 nImO::Integer::getExtractionInfo
-    (DataKind & aByte,
-     DataKind & aMask)
+    (Ref(DataKind)  aByte,
+     Ref(DataKind)  aMask)
 {
     ODL_ENTER(); //####
     ODL_P2(&aByte, &aMask); //####
@@ -283,7 +283,7 @@ nImO::Integer::getTypeTag
 
 nImO::ComparisonStatus
 nImO::Integer::greaterThan
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -325,7 +325,7 @@ nImO::Integer::greaterThan
 
 nImO::ComparisonStatus
 nImO::Integer::greaterThanOrEqual
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -363,7 +363,7 @@ nImO::Integer::greaterThanOrEqual
 
 nImO::ComparisonStatus
 nImO::Integer::lessThan
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -405,7 +405,7 @@ nImO::Integer::lessThan
 
 nImO::ComparisonStatus
 nImO::Integer::lessThanOrEqual
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -459,7 +459,7 @@ nImO::Integer::operator=
 
 std::ostream &
 nImO::Integer::operator<<
-    (std::ostream & out)
+    (Ref(std::ostream)  out)
     const
 {
     ODL_OBJENTER(); //####
@@ -471,8 +471,8 @@ nImO::Integer::operator<<
 
 void
 nImO::Integer::printToStringBuffer
-    (StringBuffer & outBuffer,
-     const bool     squished)
+    (Ref(StringBuffer)  outBuffer,
+     const bool         squished)
     const
 {
     NIMO_UNUSED_VAR_(squished);
@@ -485,9 +485,9 @@ nImO::Integer::printToStringBuffer
 
 void
 nImO::Integer::printToStringBufferAsJSON
-    (StringBuffer & outBuffer,
-     const bool     asKey,
-     const bool     squished)
+    (Ref(StringBuffer)  outBuffer,
+     const bool         asKey,
+     const bool         squished)
     const
 {
     NIMO_UNUSED_VAR_(squished);
@@ -509,7 +509,7 @@ nImO::Integer::printToStringBufferAsJSON
 
 void
 nImO::Integer::writeToMessage
-    (Message &  outMessage)
+    (Ref(Message)   outMessage)
     const
 {
     ODL_OBJENTER(); //####

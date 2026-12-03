@@ -92,7 +92,7 @@ nImO::AddConnectionResponseHandler::AddConnectionResponseHandler
 
 bool
 nImO::AddConnectionResponseHandler::doIt
-    (const Array &  stuff)
+    (CRef(Array)    stuff)
 {
     ODL_OBJENTER(); //####
     bool    okSoFar{false};

@@ -94,7 +94,7 @@ nImO::GetLaunchDetailsResponseHandler::GetLaunchDetailsResponseHandler
 
 bool
 nImO::GetLaunchDetailsResponseHandler::doIt
-    (const Array &  stuff)
+    (CRef(Array)    stuff)
 {
     ODL_OBJENTER(); //####
     bool    okSoFar{false};

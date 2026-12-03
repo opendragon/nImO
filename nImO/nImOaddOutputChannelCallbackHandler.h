@@ -88,7 +88,7 @@ namespace nImO
              @param[in] secondaryFunction A function object to be invoked if the channel was added. */
             inline AddOutputChannelCallbackHandler
                 (Ptr(nImO::InputOutputContext)  theContext,
-                 const std::string &            basePath,
+                 CRef(std::string)              basePath,
                  Ptr(CallbackFunction)          secondaryFunction = nullptr) :
                     inherited{}, _basePath{basePath}, _context{theContext}, _secondaryFunction{secondaryFunction}
             {
@@ -108,9 +108,9 @@ namespace nImO
              @param[in] dataType The expected data format. */
             inline void
             enable
-                (const std::string &    nodeName,
+                (CRef(std::string)      nodeName,
                  nImO::SpRegistryProxy  proxy,
-                 const std::string &    dataType)
+                 CRef(std::string)      dataType)
             {
                 _dataType = dataType;
                 _nodeName = nodeName;

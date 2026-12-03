@@ -82,7 +82,7 @@ namespace nImO
              @return @c true if the response was correctly structured. */
             bool
             doIt
-                (const Array &  stuff)
+                (CRef(Array)    stuff)
                 override;
 
             /*! @brief Return the received values.
@@ -90,8 +90,8 @@ namespace nImO
              @param[out] messageCount The number of messages transferred. */
             inline void
             result
-                (int64_t &  byteCount,
-                 int64_t &  messageCount)
+                (Ref(int64_t)   byteCount,
+                 Ref(int64_t)   messageCount)
                 const
             {
                 byteCount = _byteCount;

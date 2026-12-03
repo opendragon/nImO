@@ -79,8 +79,8 @@
 #endif // defined(__APPLE__)
 
 nImO::AnnounceServiceData::AnnounceServiceData // cppcheck-suppress uninitMemberVar
-    (const struct sockaddr_in &     addressIpv4,
-     const struct sockaddr_in6 &    addressIpv6) :
+    (CRef(struct sockaddr_in)   addressIpv4,
+     CRef(struct sockaddr_in6)  addressIpv6) :
         _addressIpv4{addressIpv4}, _addressIpv6{addressIpv6}
 {
     ODL_ENTER(); //####
@@ -130,11 +130,11 @@ nImO::AnnounceServiceData::~AnnounceServiceData
 
 bool
 nImO::AnnounceServiceData::setServiceData
-    (const IPv4Port         port,
-     const std::string &    serviceName,
-     const std::string &    hostName,
-     const std::string &    dataKey,
-     const std::string &    hostAddress)
+    (const IPv4Port     port,
+     CRef(std::string)  serviceName,
+     CRef(std::string)  hostName,
+     CRef(std::string)  dataKey,
+     CRef(std::string)  hostAddress)
 {
     ODL_OBJENTER(); //####
     ODL_I1(port); //####

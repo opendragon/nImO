@@ -84,8 +84,8 @@ using namespace nImO;
  @return The status of the option - whether it's legal or OK. */
 static Option_::ArgStatus
 checkMissingMode
-    (const Option_::Option &    option,
-     const bool                 msg)
+    (CRef(Option_::Option)  option,
+     const bool             msg)
 {
     Option_::ArgStatus  result;
 
@@ -127,8 +127,8 @@ checkMissingMode
  @return The status of the option - whether it's legal or OK. */
 static Option_::ArgStatus
 checkRequiredName
-    (const Option_::Option &    option,
-     const bool                 msg)
+    (CRef(Option_::Option)  option,
+     const bool             msg)
 {
     Option_::ArgStatus  result;
 
@@ -169,13 +169,13 @@ checkRequiredName
 bool
 nImO::ProcessServiceOptions
     (const int              argc,
-     Ptr(Ptr(char))         argv,
-     DescriptorVector &     argumentDescriptions,
-     const std::string &    serviceDescription,
-     const std::string &    serviceExample,
+     Handle(char)           argv,
+     Ref(DescriptorVector)  argumentDescriptions,
+     CRef(std::string)      serviceDescription,
+     CRef(std::string)      serviceExample,
      const int              year,
-     const std::string &    copyrightHolder,
-     ServiceOptions &       optionValues,
+     CRef(std::string)      copyrightHolder,
+     Ref(ServiceOptions)    optionValues,
      const OptionsMask      skipOptions,
      const bool             multipleInputs,
      const bool             multipleOutputs,
@@ -274,7 +274,7 @@ nImO::ProcessServiceOptions
                                         waitHelpString.c_str()};
     Option_::Descriptor lastDescriptor{0, 0, nullptr, nullptr, nullptr, nullptr};
     int                 argcWork{argc};
-    Ptr(Ptr(char))      argvWork{argv};
+    Handle(char)        argvWork{argv};
     auto                usageString{"USAGE: "s};
     auto                argList{ArgumentsToArgString(argumentDescriptions)};
 

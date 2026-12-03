@@ -105,7 +105,7 @@ namespace nImO
             /*! @brief The copy constructor.
              @param[in] other The object to be copied. */
             Vector
-                (const Vector & other);
+                (CRef(Vector)   other);
 
             /*! @brief The move constructor.
              @param[in] other The object to be moved. */
@@ -122,7 +122,7 @@ namespace nImO
               @param[in] other The object to be copied from. */
             Vector &
             addEntries
-                (const Vector & other);
+                (CRef(Vector)   other);
 
             /*! @brief Add a Value to the end of the Vector.
              @param[in] newElement The Value to be added.
@@ -180,7 +180,7 @@ namespace nImO
              @return @c true if the two Values are structurally identical. */
             bool
             deeplyEqualTo
-                (const Value &  other,
+                (CRef(Value)    other,
                  const bool     ignoreCase = false)
                 const
                 override;
@@ -190,7 +190,7 @@ namespace nImO
              @return The modified stream. */
             std::ostream &
             describe
-                (std::ostream & output)
+                (Ref(std::ostream)  output)
                 const
                 override;
 
@@ -206,7 +206,7 @@ namespace nImO
              @return The relative ordering of the two Values. */
             ComparisonStatus
             equalTo
-                (const Value &  other)
+                (CRef(Value)    other)
                 const
                 override;
 
@@ -226,8 +226,8 @@ namespace nImO
              @return The function to perform when the lead byte is seen. */
             static Extractor
             getExtractionInfo
-                (DataKind & aByte,
-                 DataKind & aMask);
+                (Ref(DataKind)  aByte,
+                 Ref(DataKind)  aMask);
 
             /*! @brief Return the characters that can appear as the start of a Vector.
              @return The characters that can appear as the start of a Vector. */
@@ -254,7 +254,7 @@ namespace nImO
              @return The relative ordering of the two Values. */
             ComparisonStatus
             greaterThan
-                (const Value &  other)
+                (CRef(Value)    other)
                 const
                 override;
 
@@ -263,7 +263,7 @@ namespace nImO
              @return The relative ordering of the two Values. */
             ComparisonStatus
             greaterThanOrEqual
-                (const Value &  other)
+                (CRef(Value)    other)
                 const
                 override;
 
@@ -272,7 +272,7 @@ namespace nImO
              @return The relative ordering of the two Values. */
             ComparisonStatus
             lessThan
-                (const Value &  other)
+                (CRef(Value)    other)
                 const
                 override;
 
@@ -281,7 +281,7 @@ namespace nImO
              @return The relative ordering of the two Values. */
             ComparisonStatus
             lessThanOrEqual
-                (const Value &  other)
+                (CRef(Value)    other)
                 const
                 override;
 
@@ -290,7 +290,7 @@ namespace nImO
              @return The updated object. */
             inline Vector &
             operator=
-                (const Vector & other)
+                (CRef(Vector)   other)
             {
                 if (this != &other)
                 {
@@ -314,8 +314,8 @@ namespace nImO
              is as readable as possible. */
             void
             printToStringBuffer
-                (StringBuffer & outBuffer,
-                 const bool     squished = false)
+                (Ref(StringBuffer)  outBuffer,
+                 const bool         squished = false)
                 const
                 override;
 
@@ -326,9 +326,9 @@ namespace nImO
              is as readable as possible. */
             void
             printToStringBufferAsJSON
-                (StringBuffer & outBuffer,
-                 const bool     asKey = false,
-                 const bool     squished = false)
+                (Ref(StringBuffer)  outBuffer,
+                 const bool         asKey = false,
+                 const bool         squished = false)
                 const
                 override;
 
@@ -349,8 +349,8 @@ namespace nImO
              @return A new object if there is a valid object in the buffer and @c nullptr otherwise. */
             static SpValue
             readFromStringBuffer // cppcheck-suppress duplInheritedMember
-                (const StringBuffer &   inBuffer,
-                 size_t &               position);
+                (CRef(StringBuffer) inBuffer,
+                 Ref(size_t)        position);
 
             /*! @brief Returns the number of elements in the Vector. */
             size_t
@@ -363,7 +363,7 @@ namespace nImO
              @param[in] outMessage The Message to be appended to. */
             void
             writeToMessage
-                (Message &  outMessage)
+                (Ref(Message)   outMessage)
                 const
                 override;
 
@@ -376,7 +376,7 @@ namespace nImO
              @return The modified stream. */
             std::ostream &
             operator<<
-                (std::ostream & out)
+                (Ref(std::ostream)  out)
                 const
                 override;
 
@@ -398,10 +398,10 @@ namespace nImO
              a non-Flaw Value if extraction was successful. */
             static SpValue
             extractValue
-                (const Message &    theMessage,
-                 const int          leadByte,
-                 size_t &           position,
-                 SpValue            parentValue);
+                (CRef(Message)  theMessage,
+                 const int      leadByte,
+                 Ref(size_t)    position,
+                 SpValue        parentValue);
 
         public :
             // Public fields.

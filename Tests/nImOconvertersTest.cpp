@@ -109,7 +109,7 @@ static int
 doTestInvalidArgs
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -193,7 +193,7 @@ static int
 doTestIntegerSize
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -255,7 +255,7 @@ static int
 doTestDoubleSize
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -304,7 +304,7 @@ static int
 doTestIntegerConversion
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -377,7 +377,7 @@ static int
 doTestDoubleConversion
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -448,7 +448,7 @@ doTestDoubleConversion
 int
 main
     (int            argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     std::string progName{*argv};
     int         result{1};
@@ -516,7 +516,7 @@ main
             ODL_LOG("! (0 < --argc)"); //####
         }
     }
-    catch (const std::string &  fault)
+    catch (CRef(std::string) fault)
     {
         std::cerr << "Exception: " << fault << "\n";
         result = -1;

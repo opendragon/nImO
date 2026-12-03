@@ -105,7 +105,7 @@ catchSignal
  @return The input string with the two character sequence '\t' replaced with tabs. */
 static std::string
 fixDescriptorString
-    (const std::string &    inString)
+    (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
     ODL_S1s(inString); //####
@@ -135,7 +135,7 @@ doTestAddressArgumentDescriptors
      const int      subSelector,
      const bool     expected,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -270,7 +270,7 @@ doTestBooleanArgumentDescriptors
      const int      subSelector,
      const bool     expected,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -392,7 +392,7 @@ doTestChannelArgumentDescriptors
      const int      subSelector,
      const bool     expected,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -525,7 +525,7 @@ doTestDoubleArgumentDescriptors
      const int      subSelector,
      const bool     expected,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -662,7 +662,7 @@ doTestFilePathArgumentDescriptors
      const int      subSelector,
      const bool     expected,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -799,7 +799,7 @@ doTestIntegerArgumentDescriptors
      const int      subSelector,
      const bool     expected,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -939,7 +939,7 @@ doTestPortArgumentDescriptors
      const int      subSelector,
      const bool     expected,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -1073,7 +1073,7 @@ doTestStringArgumentDescriptors
      const int      subSelector,
      const bool     expected,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -1164,7 +1164,7 @@ doTestStringsArgumentDescriptors
      const int      subSelector,
      const bool     expected,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -1351,7 +1351,7 @@ doTestDateArgumentDescriptors
      const int      subSelector,
      const bool     expected,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -1484,7 +1484,7 @@ doTestTimeArgumentDescriptors
      const int      subSelector,
      const bool     expected,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     ODL_ENTER(); //####
@@ -1615,7 +1615,7 @@ doTestTimeArgumentDescriptors
 int
 main
     (int            argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     std::string progName{*argv};
     int         result{1};
@@ -1718,7 +1718,7 @@ main
             ODL_LOG("! (2 < --argc)"); //####
         }
     }
-    catch (const std::string &  fault)
+    catch (CRef(std::string) fault)
     {
         std::cerr << "Exception: " << fault << "\n";
         result = -1;

@@ -79,8 +79,8 @@ namespace nImO
              @param[in] theTag A value used to distinguish the messages on a shared queue. */
             ReceiveFromMulticast
                 (nImO::SPservice            service,
-                 const nImO::Connection &   theConnection,
-                 nImO::ReceiveQueue &       theQueue,
+                 CRef(nImO::Connection)     theConnection,
+                 Ref(nImO::ReceiveQueue)    theQueue,
                  const int                  theTag = 0);
 
             /*! @brief The destructor. */
@@ -116,7 +116,7 @@ namespace nImO
             std::array<char, 2048>  _data;
 
             /*! @brief Where to store received messages. */
-            nImO::ReceiveQueue &  _queue;
+            Ref(nImO::ReceiveQueue) _queue;
 
             /*! @brief The sender's endpoint. */
             BUDP::endpoint  _senderEndpoint;

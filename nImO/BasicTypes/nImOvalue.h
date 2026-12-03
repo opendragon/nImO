@@ -100,10 +100,10 @@ namespace nImO
              @return @c nullptr if there is a problem with the extraction and non-@c nullptr if
              a Value was found and processed. */
             using Extractor = SpValue (*)
-                (const Message &    theMessage,
-                 const int          leadByte,
-                 size_t &           position,
-                 SpValue            parentValue);
+                (CRef(Message)  theMessage,
+                 const int      leadByte,
+                 Ref(size_t)    position,
+                 SpValue        parentValue);
 
         private :
             // Private type definitions.
@@ -113,8 +113,8 @@ namespace nImO
              @param[in,out] position The position for the next read.
              @return The next Value in the StringBuffer. */
             using BufferReader = SpValue (*)
-                    (const StringBuffer &   inBuffer,
-                     size_t &               position);
+                    (CRef(StringBuffer) inBuffer,
+                     Ref(size_t)        position);
 
             /*! @brief The map from characters to BufferReaders. */
             using BufferReaderMap = std::map<char, BufferReader>;
@@ -272,7 +272,7 @@ namespace nImO
              @return @c true if the two Values are structurally identical. */
             virtual bool
             deeplyEqualTo
-                (const Value &  other,
+                (CRef(Value)    other,
                  const bool     ignoreCase = false)
                 const;
 
@@ -281,7 +281,7 @@ namespace nImO
              @return The modified stream. */
             virtual std::ostream &
             describe
-                (std::ostream & output)
+                (Ref(std::ostream)  output)
                 const = 0;
 
             /*! @brief Return the enumeration type of an object.
@@ -296,7 +296,7 @@ namespace nImO
              @return The relative ordering of the two Values. */
             virtual ComparisonStatus
             equalTo
-                (const Value &  other)
+                (CRef(Value)    other)
                 const;
 
             /*! @brief Return the type tag for the Value for use with Messages.
@@ -315,17 +315,17 @@ namespace nImO
              success. */
             static SpValue
             getValueFromMessage
-                (const Message &    inMessage,
-                 size_t &           position,
-                 const int          leadByte,
-                 SpValue            parent);
+                (CRef(Message)  inMessage,
+                 Ref(size_t)    position,
+                 const int      leadByte,
+                 SpValue        parent);
 
             /*! @brief Return the relative ordering of two Values.
              @param[in] other The Value to be compared with.
              @return The relative ordering of the two Values. */
             virtual ComparisonStatus
             greaterThan
-                (const Value &  other)
+                (CRef(Value)    other)
                 const;
 
             /*! @brief Return the relative ordering of two Values.
@@ -333,7 +333,7 @@ namespace nImO
              @return The relative ordering of the two Values. */
             virtual ComparisonStatus
             greaterThanOrEqual
-                (const Value &  other)
+                (CRef(Value)    other)
                 const;
 
             /*! @brief Set up the global structures used. */
@@ -354,7 +354,7 @@ namespace nImO
              @return The relative ordering of the two Values. */
             virtual ComparisonStatus
             lessThan
-                (const Value &  other)
+                (CRef(Value)    other)
                 const;
 
             /*! @brief Return the relative ordering of two Values.
@@ -362,7 +362,7 @@ namespace nImO
              @return The relative ordering of the two Values. */
             virtual ComparisonStatus
             lessThanOrEqual
-                (const Value &  other)
+                (CRef(Value)    other)
                 const;
 
             /*! @brief Return the relative ordering of two Values.
@@ -370,7 +370,7 @@ namespace nImO
              @return The relative ordering of the two Values. */
             inline bool
             operator<
-                (const Value &  other)
+                (CRef(Value)    other)
                 const
             {
                 ComparisonStatus    result{lessThan(other)};
@@ -383,7 +383,7 @@ namespace nImO
              @return The relative ordering of the two Values. */
             inline bool
             operator>
-                (const Value &  other)
+                (CRef(Value)    other)
                 const
             {
                 ComparisonStatus    result{greaterThan(other)};
@@ -396,7 +396,7 @@ namespace nImO
              @return The relative ordering of the two Values. */
             inline bool
             operator<=
-                (const Value &  other)
+                (CRef(Value)    other)
                 const
             {
                 ComparisonStatus    result{lessThanOrEqual(other)};
@@ -409,7 +409,7 @@ namespace nImO
              @return The relative ordering of the two Values. */
             inline bool
             operator>=
-                (const Value &  other)
+                (CRef(Value)    other)
                 const
             {
                 ComparisonStatus    result{greaterThanOrEqual(other)};
@@ -422,7 +422,7 @@ namespace nImO
              @return @c true if the two Values are comparable and equal. */
             inline bool
             operator==
-                (const Value &  other)
+                (CRef(Value)    other)
                 const
             {
                 ComparisonStatus    result{equalTo(other)};
@@ -435,7 +435,7 @@ namespace nImO
              @return @c false if the two Values are comparable and equal and @c true otherwise. */
             inline bool
             operator!=
-                (const Value &  other)
+                (CRef(Value)    other)
                 const
             {
                 ComparisonStatus    result{equalTo(other)};
@@ -449,8 +449,8 @@ namespace nImO
             is as readable as possible. */
             virtual void
             printToStringBuffer
-                (StringBuffer & outBuffer,
-                 const bool     squished = false)
+                (Ref(StringBuffer)  outBuffer,
+                 const bool         squished = false)
                 const;
 
             /*! @brief Add a JSON representation of the object to the buffer.
@@ -460,9 +460,9 @@ namespace nImO
              is as readable as possible. */
             virtual void
             printToStringBufferAsJSON
-                (StringBuffer & outBuffer,
-                 const bool     asKey = false,
-                 const bool     squished = false)
+                (Ref(StringBuffer)  outBuffer,
+                 const bool         asKey = false,
+                 const bool         squished = false)
                 const;
 
             /*! @brief Convert a readable representation of the object in a buffer into an object.
@@ -471,20 +471,20 @@ namespace nImO
              @return A new object if there is a valid object in the buffer and @c nullptr otherwise. */
             static SpValue
             readFromStringBuffer
-                (const StringBuffer &   inBuffer,
-                 size_t &               position);
+                (CRef(StringBuffer) inBuffer,
+                 Ref(size_t)        position);
 
             /*! @brief Add a binary representation of the object to the Message.
              @param[in,out] outMessage The Message to be appended to. */
             virtual void
             writeToMessage
-                (Message &  outMessage)
+                (Ref(Message)   outMessage)
                 const;
 
             friend std::ostream &
             operator<<
-                (std::ostream & out,
-                 const Value &  aValue);
+                (Ref(std::ostream)  out,
+                 CRef(Value)        aValue);
 
         protected :
             // Protected methods.
@@ -515,7 +515,7 @@ namespace nImO
              @return The modified stream. */
             virtual std::ostream &
             operator<<
-                (std::ostream & out)
+                (Ref(std::ostream) out)
                 const;
 
             /*! @brief Extracts an integer value from a Message.
@@ -526,17 +526,17 @@ namespace nImO
              @return Zero if there is a problem with the extraction. */
             static int64_t
             extractInt64FromMessage
-                (const Message &    theMessage,
-                 const int          leadByte,
-                 size_t &           position,
-                 IntStatus &        status);
+                (CRef(Message)  theMessage,
+                 const int      leadByte,
+                 Ref(size_t)    position,
+                 Ref(IntStatus) status);
 
             /*! @brief Add a binary representation of an integer to the Message.
              @param[in,out] outMessage The Message to be appended to.
              @param[in] outValue The integer to be appended. */
             static void
             writeInt64ToMessage
-                (Message &      outMessage,
+                (Ref(Message)   outMessage,
                  const int64_t  outValue);
 
         private :
@@ -586,8 +586,8 @@ namespace nImO
      @return The modified stream. */
     std::ostream &
     operator<<
-        (std::ostream & out,
-         const Value &  aValue);
+        (Ref(std::ostream)  out,
+         CRef(Value)        aValue);
 
 } // nImO
 

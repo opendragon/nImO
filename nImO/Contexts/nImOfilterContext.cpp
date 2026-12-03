@@ -78,11 +78,11 @@
 
 nImO::FilterContext::FilterContext
     (const int              argc,
-     Ptr(Ptr(char))         argv,
+     Handle(char)           argv,
      const MissingModeType  missingMode,
-     const std::string &    tagForLogging,
+     CRef(std::string)      tagForLogging,
      const bool             logging,
-     const std::string &    nodeName) :
+     CRef(std::string)      nodeName) :
         inherited{argc, argv, missingMode, tagForLogging, logging, nodeName}
 {
     ODL_ENTER(); //####

@@ -109,7 +109,7 @@ namespace nImO
             @return The modified status. */
             inline ComparisonStatus &
             operator&=
-                (const ComparisonStatus &   other)
+                (CRef(ComparisonStatus) other)
             {
                 _result &= other._result;
                 _valid &= other._valid;
@@ -121,7 +121,7 @@ namespace nImO
             @return The modified status. */
             inline ComparisonStatus &
             operator=
-                (const ComparisonStatus &   other)
+                (CRef(ComparisonStatus) other)
             {
                 _result = other._result;
                 _valid = other._valid;
@@ -133,7 +133,7 @@ namespace nImO
              @return @c true if the two statuses are comparable and equal. */
             inline bool
             operator==
-                (const ComparisonStatus &   other)
+                (CRef(ComparisonStatus) other)
                 const
             {
                 return ((_result == other._result) && (_valid == other._valid));
@@ -144,7 +144,7 @@ namespace nImO
              @return @c false if the two statuses are comparable and equal and @c true otherwise. */
             inline bool
             operator!=
-                (const ComparisonStatus &   other)
+                (CRef(ComparisonStatus) other)
                 const
             {
                 return ((_result != other._result) || (_valid != other._valid));
@@ -164,8 +164,8 @@ namespace nImO
 
             friend std::ostream &
             operator<<
-                (std::ostream &             out,
-                 const ComparisonStatus &   aValue);
+                (Ref(std::ostream)      out,
+                 CRef(ComparisonStatus) aValue);
 
             /*! @brief Return the result of the status.
             @return The result of the comparison. */
@@ -206,8 +206,8 @@ namespace nImO
      @return The modified stream. */
     std::ostream &
     operator<<
-        (std::ostream &             out,
-         const ComparisonStatus &   aValue);
+        (Ref(std::ostream)      out,
+         CRef(ComparisonStatus) aValue);
 
 } // nImO
 

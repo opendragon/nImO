@@ -86,9 +86,9 @@ namespace nImO
              @param[in] tagForLogging The symbolic name for the current process.
              @param[in] logConnection The multicast connection to use. */
             Logger
-                (SPservice              service,
-                 const std::string &    tagForLogging,
-                 const Connection &     logConnection);
+                (SPservice          service,
+                 CRef(std::string)  tagForLogging,
+                 CRef(Connection)   logConnection);
 
             /*! @brief Log a simple message.
              @param[in] stringToSend The message to be logged.
@@ -102,7 +102,7 @@ namespace nImO
              @return @c true if the message was successfully logged. */
             bool
             report
-                (const std::string &    stringToSend);
+                (CRef(std::string)  stringToSend);
 
             /*! @brief Log a message.
              @param[in] valueToSend The message to be logged.
@@ -116,7 +116,7 @@ namespace nImO
              @return @c true if the message was successfully logged. */
             bool
             report
-                (const StdStringVector &    stringsToSend);
+                (CRef(StdStringVector)  stringsToSend);
 
             /*! @brief Set the command port for the next message.
              @param[in] port The command port number. */
@@ -128,7 +128,7 @@ namespace nImO
              @param[in] newTag The symbolic name for the current process. */
             void
             setTag
-                (const std::string &    newTag);
+                (CRef(std::string)  newTag);
 
         protected :
             // Protected methods.

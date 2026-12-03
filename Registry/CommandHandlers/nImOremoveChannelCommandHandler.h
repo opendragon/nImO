@@ -82,7 +82,7 @@ namespace nImO
             RemoveChannelCommandHandler
                 (SpServiceContext   owner,
                  SpRegistry         theRegistry,
-                 const Connection & statusConnection);
+                 CRef(Connection)   statusConnection);
 
             /*! @brief Handle the command, returning @c true if successful.
              @param[in] socket The socket where the response should be sent.
@@ -91,9 +91,9 @@ namespace nImO
              @return @c true if a response was sent. */
             bool
             doIt
-                (BTCP::socket & socket,
-                 const Array &  arguments,
-                 std::string &  reason)
+                (Ref(BTCP::socket)  socket,
+                 CRef(Array)        arguments,
+                 Ref(std::string)   reason)
                 const
                 override;
 

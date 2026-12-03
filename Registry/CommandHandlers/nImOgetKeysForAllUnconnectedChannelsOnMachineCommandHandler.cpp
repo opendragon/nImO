@@ -99,9 +99,9 @@ nImO::GetKeysForAllUnconnectedChannelsOnMachineCommandHandler::GetKeysForAllUnco
 
 bool
 nImO::GetKeysForAllUnconnectedChannelsOnMachineCommandHandler::doIt
-    (BTCP::socket & socket,
-     const Array &  arguments,
-     std::string &  reason)
+    (Ref(BTCP::socket)  socket,
+     CRef(Array)        arguments,
+     Ref(std::string)   reason)
     const
 {
     NIMO_UNUSED_VAR_(arguments);

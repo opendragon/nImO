@@ -194,14 +194,14 @@ namespace nImO
              @param[in] argDescription A description of the command-line argument.
              @param[in] argMode The mode of the command-line argument. */
             BaseArgumentDescriptor
-                (const std::string &    argName,
-                 const std::string &    argDescription,
-                 const ArgumentMode     argMode);
+                (CRef(std::string)  argName,
+                 CRef(std::string)  argDescription,
+                 const ArgumentMode argMode);
 
             /*! @brief The copy constructor.
              @param[in] other The object to be copied. */
             BaseArgumentDescriptor
-                (const BaseArgumentDescriptor & other);
+                (CRef(BaseArgumentDescriptor)   other);
 
             /*! @brief The move constructor.
              @param[in] other The object to be moved. */
@@ -222,7 +222,7 @@ namespace nImO
 
             /*! @brief Return the description of the command-line argument.
              @return The description of the command-line argument. */
-            inline const std::string &
+            inline CRef(std::string)
             argumentDescription
                 (void)
                 const
@@ -242,7 +242,7 @@ namespace nImO
 
             /*! @brief Return the name of the command-line argument.
              @return The name of the command-line argument. */
-            inline const std::string &
+            inline CRef(std::string)
             argumentName
                 (void)
                 const
@@ -303,7 +303,7 @@ namespace nImO
              @return @c true if the argument is for file paths and @c false otherwise. */
             virtual bool
             isForFiles
-                (bool & isForOutput)
+                (Ref(bool)  isForOutput)
                 const;
 
             /*! @brief Return @c true if the argument is for Logical arguments.
@@ -376,7 +376,7 @@ namespace nImO
              @return The updated object. */
             BaseArgumentDescriptor &
             operator=
-                (const BaseArgumentDescriptor & other);
+                (CRef(BaseArgumentDescriptor)   other);
 
             /*! @brief The move assignment operator.
              @param[in] other The object to be moved.
@@ -402,7 +402,7 @@ namespace nImO
              @return @c true if the value is within the domain of the descriptor and @c false otherwise. */
             virtual bool
             validate
-                (const std::string &    value) = 0;
+                (CRef(std::string)  value) = 0;
 
             /*! @brief Return @c true if the argument was present and @c false otherwise.
              @return @c true if the argument was present and @c false otherwise. */
@@ -423,7 +423,7 @@ namespace nImO
              the string. */
             static char
             identifyDelimiter
-                (const std::string &    valueToCheck);
+                (CRef(std::string)  valueToCheck);
 
             /*! @brief Partition a string that is in 'arguments' format into a sequence of strings.
              @param[in] inString The string to be partitioned.
@@ -439,12 +439,12 @@ namespace nImO
              @c false otherwise. */
             static bool
             partitionString
-                (const std::string &    inString,
+                (CRef(std::string)      inString,
                  const ArgumentTypeTag  expectedTag,
                  const size_t           indexOfDefaultValue,
-                 std::string &          name,
-                 ArgumentMode &         argMode,
-                 StdStringVector &      result,
+                 Ref(std::string)       name,
+                 Ref(ArgumentMode)      argMode,
+                 Ref(StdStringVector)   result,
                  const size_t           indexOfListValue = 0);
 
             /*! @brief Returns a string that contains a printable representation of the standard
@@ -471,13 +471,13 @@ namespace nImO
              a command-line argument. */
             std::string
             suffixFields
-                (const std::string &    defaultToUse);
+                (CRef(std::string)  defaultToUse);
 
             /*! @brief Exchanges the contents of the object with those of other.
              @param[in,out] other The object to be swapped with. */
             void
             swap
-                (BaseArgumentDescriptor &   other);
+                (Ref(BaseArgumentDescriptor)    other);
 
         private :
             // Private methods.
@@ -487,7 +487,7 @@ namespace nImO
              @return The mode corresponding to a string. */
             static ArgumentMode
             modeFromString
-                (const std::string &    modeString);
+                (CRef(std::string)  modeString);
 
         public :
             // Public fields.
@@ -535,7 +535,7 @@ namespace nImO
      sequence. */
     std::string
     ArgumentsToArgString
-        (const DescriptorVector &   arguments);
+        (CRef(DescriptorVector)   arguments);
 
     /*! @brief Generate the standard 'argument description' from an argument sequence.
      @param[in] arguments The argument sequence.
@@ -544,9 +544,9 @@ namespace nImO
      descriptions. */
     void
     ArgumentsToDescriptionArray
-        (const DescriptorVector &   arguments,
-         StdStringVector &          output,
-         const size_t               minSpace = 1);
+        (CRef(DescriptorVector) arguments,
+         Ref(StdStringVector)   output,
+         const size_t           minSpace = 1);
 
     /*! @brief Return the resulting argument values.
      @param[in] arguments The argument sequence.
@@ -554,15 +554,15 @@ namespace nImO
      @return The argument values, separated by 'sep'. */
     std::string
     CombineArguments
-        (const DescriptorVector &   arguments,
-         const std::string &        sep);
+        (CRef(DescriptorVector) arguments,
+         CRef(std::string)      sep);
 
     /*! @brief Convert a string in '--args' format into an argument description.
      @param[in] inString The string to be analyzed.
      @return A newly allocated argument descriptor or @c nullptr if the string is not valid. */
     SpBaseArgumentDescriptor
     ConvertStringToDescriptor
-        (const std::string &    inString);
+        (CRef(std::string)  inString);
 
     /*! @brief Update the arguments data for an argument from the parsed argument list.
      @param[in] anArg The argument to process.
@@ -571,7 +571,7 @@ namespace nImO
     bool
     ProcessAnArgument
         (SpBaseArgumentDescriptor   anArg,
-         const std::string &        argValue);
+         CRef(std::string)          argValue);
 
     /*! @brief Update the arguments data from the parsed argument list.
      @param[in] arguments The argument sequence.
@@ -581,21 +581,21 @@ namespace nImO
      otherwise. */
     bool
     ProcessArguments
-        (const DescriptorVector &   arguments,
-         Option_::Parser &          parseResult,
-         std::string &              badArgs);
+        (CRef(DescriptorVector) arguments,
+         Ref(Option_::Parser)   parseResult,
+         Ref(std::string)       badArgs);
 
     /*! @brief Prompt the user for the value of each of the arguments.
      @param[in] arguments The argument sequence.
      @return @c true if all arguments are valid and @c false otherwise. */
     bool
     PromptForValues
-        (const DescriptorVector &   arguments);
+        (CRef(DescriptorVector) arguments);
 
     std::string
     ReformatString
-        (const std::string &    inString,
-         const char             typeChar);
+        (CRef(std::string)  inString,
+         const char         typeChar);
 
 } // nImO
 

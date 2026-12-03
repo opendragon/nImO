@@ -99,19 +99,19 @@ namespace nImO
             maximum and @c false otherwise.
             @param[in] maximumValue The maximum value that is acceptable. */
             IntegerArgumentDescriptor
-                (const std::string &    argName,
-                 const std::string &    argDescription,
-                 const ArgumentMode     argMode,
-                 const int              defaultValue,
-                 const bool             hasMinimumValue,
-                 const int              minimumValue,
-                 const bool             hasMaximumValue,
-                 const int              maximumValue);
+                (CRef(std::string)  argName,
+                 CRef(std::string)  argDescription,
+                 const ArgumentMode argMode,
+                 const int          defaultValue,
+                 const bool         hasMinimumValue,
+                 const int          minimumValue,
+                 const bool         hasMaximumValue,
+                 const int          maximumValue);
 
             /*! @brief The copy constructor.
             @param[in] other The object to be copied. */
             IntegerArgumentDescriptor
-                (const IntegerArgumentDescriptor &  other);
+                (CRef(IntegerArgumentDescriptor)    other);
 
             /*! @brief The move constructor.
             @param[in] other The object to be moved. */
@@ -163,7 +163,7 @@ namespace nImO
              @return The updated object. */
             IntegerArgumentDescriptor &
             operator=
-                (const IntegerArgumentDescriptor &  other);
+                (CRef(IntegerArgumentDescriptor)    other);
 
             /*! @brief The move assignment operator.
              @param[in] other The object to be moved.
@@ -178,13 +178,13 @@ namespace nImO
             @return A valid descriptor or @c nullptr if the input is not recognized. */
             static SpBaseArgumentDescriptor
             parseArgString // cppcheck-suppress duplInheritedMember
-                (const std::string &    inString);
+                (CRef(std::string)  inString);
 
             /*! @brief Exchanges the contents of the object with those of other.
             @param[in,out] other The object to be swapped with. */
             void
             swap
-                (IntegerArgumentDescriptor &    other);
+                (Ref(IntegerArgumentDescriptor) other);
 
         protected :
             // Protected methods.
@@ -233,7 +233,7 @@ namespace nImO
             otherwise. */
             bool
             validate
-                (const std::string &    value)
+                (CRef(std::string)  value)
                 override;
 
         public :

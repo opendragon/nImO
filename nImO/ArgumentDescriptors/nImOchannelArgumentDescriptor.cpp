@@ -86,10 +86,10 @@ using namespace nImO;
 #endif // defined(__APPLE__)
 
 ChannelArgumentDescriptor::ChannelArgumentDescriptor
-    (const std::string &    argName,
-     const std::string &    argDescription,
-     const ArgumentMode     argMode,
-     const std::string &    defaultValue) :
+    (CRef(std::string)  argName,
+     CRef(std::string)  argDescription,
+     const ArgumentMode argMode,
+     CRef(std::string)  defaultValue) :
         inherited{argName, argDescription, argMode}, _defaultValue{defaultValue}
 {
     ODL_ENTER(); //####
@@ -99,7 +99,7 @@ ChannelArgumentDescriptor::ChannelArgumentDescriptor
 } // ChannelArgumentDescriptor::ChannelArgumentDescriptor
 
 ChannelArgumentDescriptor::ChannelArgumentDescriptor
-    (const ChannelArgumentDescriptor &  other) :
+    (CRef(ChannelArgumentDescriptor)    other) :
         inherited{other}, _currentValue{other._currentValue}, _defaultValue{other._defaultValue}
 {
     ODL_ENTER(); //####
@@ -204,7 +204,7 @@ ChannelArgumentDescriptor::getType
 
 ChannelArgumentDescriptor &
 ChannelArgumentDescriptor::operator=
-    (const ChannelArgumentDescriptor &   other)
+    (CRef(ChannelArgumentDescriptor)    other)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&other); //####
@@ -237,7 +237,7 @@ ChannelArgumentDescriptor::operator=
 
 SpBaseArgumentDescriptor
 ChannelArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
-    (const std::string &    inString)
+    (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
     ODL_S1s(inString); //####
@@ -282,7 +282,7 @@ ChannelArgumentDescriptor::setToDefaultValue
 
 void
 ChannelArgumentDescriptor::swap
-    (ChannelArgumentDescriptor &    other)
+    (Ref(ChannelArgumentDescriptor) other)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&other); //####
@@ -305,7 +305,7 @@ ChannelArgumentDescriptor::toString
 
 bool
 ChannelArgumentDescriptor::validate
-    (const std::string &    value)
+    (CRef(std::string)  value)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(value); //####

@@ -85,8 +85,8 @@
  @return @c 0. */
 int
 main
-    (int            argc,
-     Ptr(Ptr(char)) argv)
+    (const int      argc,
+     Handle(char)   argv)
 {
     std::string             progName{*argv};
     auto                    firstArg{std::make_shared<nImO::StringArgumentDescriptor>("name"s, "Application name"s,
@@ -127,7 +127,7 @@ std::cerr << "** Unimplemented **\n";
             }
             ourContext->report("Exiting."s, false);
         }
-        catch (const std::string &  fault)
+        catch (CRef(std::string) fault)
         {
             std::cerr << "Exception: " << fault << "\n";
             exitCode = -1;

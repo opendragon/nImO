@@ -166,11 +166,11 @@ static int
 doTestCreateRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -225,11 +225,11 @@ static int
 doTestEmptyRegistryForMachines
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -300,11 +300,11 @@ static int
 doTestMachineSetWithEmptyRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -377,11 +377,11 @@ static int
 doTestFindMachineWithEmptyRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -467,11 +467,11 @@ static int
 doTestAddMachineToRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -535,11 +535,11 @@ static int
 doTestCountMachinesWithRegistryWithOneMachine
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -619,11 +619,11 @@ static int
 doTestMachineSetWithRegistryWithOneMachine
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -705,11 +705,11 @@ static int
 doTestFindMachineWithRegistryWithOneMachine
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -804,11 +804,11 @@ static int
 doTestAddTwoDistinctMachinesToRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -880,11 +880,11 @@ static int
 doTestCountMachinesWithRegistryWithTwoMachines
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -972,11 +972,11 @@ static int
 doTestAddTwoIdenticalMachinesToRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1064,11 +1064,11 @@ static int
 doTestEmptyRegistryForNodes
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1139,11 +1139,11 @@ static int
 doTestNodeSetWithEmptyRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1216,11 +1216,11 @@ static int
 doTestFindNodeWithEmptyRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1306,11 +1306,11 @@ static int
 doTestAddNodeToRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1379,11 +1379,11 @@ static int
 doTestCountNodesWithRegistryWithOneNode
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1468,11 +1468,11 @@ static int
 doTestNodeSetWithRegistryWithOneNode
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1559,11 +1559,11 @@ static int
 doTestFindNodeWithRegistryWithOneNode
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1663,11 +1663,11 @@ static int
 doTestNodeDataAddedToRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1767,11 +1767,11 @@ static int
 doTestRemoveNodeFromRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1848,11 +1848,11 @@ static int
 doTestCountNodesWithRegistryWithNodeRemoved
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1945,11 +1945,11 @@ static int
 doTestNodeSetWithRegistryWithNodeRemoved
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2044,11 +2044,11 @@ static int
 doTestFindNodeWithRegistryNodeRemoved
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2141,11 +2141,11 @@ static int
 doTestAddTwoDistinctNodesToRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2222,11 +2222,11 @@ static int
 doTestCountNodesWithRegistryWithTwoNodes
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2319,11 +2319,11 @@ static int
 doTestNodeSetWithRegistryWithTwoNodes
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2425,11 +2425,11 @@ static int
 doTestFindNodeWithRegistryWithTwoNodes
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2537,11 +2537,11 @@ static int
 doTestRemoveNodesFromRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2634,11 +2634,11 @@ static int
 doTestCountNodesWithRegistryWithAllNodesRemoved
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2747,11 +2747,11 @@ static int
 doTestNodeSetWithRegistryWithAllNodesRemoved
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2862,11 +2862,11 @@ static int
 doTestFindNodeWithRegistryAllNodesRemoved
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2990,11 +2990,11 @@ static int
 doTestAddTwoIdenticalNodesToRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3089,11 +3089,11 @@ static int
 doTestNodeInfoWithRegistryWithNoNodes
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3166,11 +3166,11 @@ static int
 doTestNodeInfoWithRegistryWithOneNode
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3272,11 +3272,11 @@ static int
 doTestNodeInfoWithRegistryWithTwoNodes
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3451,11 +3451,11 @@ static int
 doTestLaunchDetailsWithRegistryWithNoNodes
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3528,11 +3528,11 @@ static int
 doTestLaunchDetailsWithRegistryWithOneNode
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3630,11 +3630,11 @@ static int
 doTestLaunchDetailsWithRegistryWithTwoNodes
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3782,11 +3782,11 @@ static int
 doTestNodeInfoWithEmptyRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3857,11 +3857,11 @@ static int
 doTestNodeSetWithEmptyRegistryViaMachineName
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3944,11 +3944,11 @@ static int
 doTestNodeSetWithRegistryWithOneNodeViaMachineName
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4036,11 +4036,11 @@ static int
 doTestNodeSetWithRegistryWithTwoNodesViaMachineName
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4143,11 +4143,11 @@ static int
 doTestNodeInfoWithRegistryWithEmptyRegistryViaMachineName
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4230,11 +4230,11 @@ static int
 doTestNodeInfoWithRegistryWithOneNodeViaMachineName
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4337,11 +4337,11 @@ static int
 doTestNodeInfoWithRegistryWithTwoNodesViaMachineName
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4472,11 +4472,11 @@ static int
 doTestCountNodesWithRegistryWithEmptyRegistryViaMachineName
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4557,11 +4557,11 @@ static int
 doTestCountNodesWithRegistryWithOneNodeViaMachineName
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4647,11 +4647,11 @@ static int
 doTestCountNodesWithRegistryWithTwoNodesViaMachineName
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4745,11 +4745,11 @@ static int
 doTestCountChannelsWithEmptyRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4820,11 +4820,11 @@ static int
 doTestFindChannelWithEmptyRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4910,11 +4910,11 @@ static int
 doTestAddChannelToRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4994,11 +4994,11 @@ static int
 doTestCountChannelsInRegistryWithOneChannel
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5094,11 +5094,11 @@ static int
 doTestFindChannelInRegistryWithOneChannel
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5209,11 +5209,11 @@ static int
 doTestAddTwoChannelsToRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5309,11 +5309,11 @@ static int
 doTestCountChannelsInRegistryWithTwoChannels
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5425,11 +5425,11 @@ static int
 doTestFindChannelsInRegistryWithTwoChannels
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5556,11 +5556,11 @@ static int
 doTestAddTwoIdenticalChannelsToRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5648,11 +5648,11 @@ static int
 doTestAddChannelWithBadNodeNameToRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5729,11 +5729,11 @@ static int
 doTestAddChannelWithBadChannelNameToRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5810,11 +5810,11 @@ static int
 doTestRemoveAllChannelsFromRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5910,11 +5910,11 @@ static int
 doTestCountChannelsWithRegistryWithAllChannelsRemoved
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6026,11 +6026,11 @@ static int
 doTestFindChannelWithRegistryAllChannelsRemoved
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6157,11 +6157,11 @@ static int
 doTestRemoveOneChannelFromRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6257,11 +6257,11 @@ static int
 doTestCountChannelsWithRegistryWithOneChannelRemoved
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6373,11 +6373,11 @@ static int
 doTestFindChannelWithRegistryOneChannelRemoved
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6504,11 +6504,11 @@ static int
 doTestRemoveNonexistentChannelFromRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6596,11 +6596,11 @@ static int
 doTestRemoveChannelFromNonexistentNodeFromRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6688,11 +6688,11 @@ static int
 doTestGetChannelInfoFromEmptyRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6763,11 +6763,11 @@ static int
 doTestGetChannelInfoFromRegistryWithOneChannel
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6876,11 +6876,11 @@ static int
 doTestGetChannelInfoFromRegistryWithTwoChannels
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7030,11 +7030,11 @@ static int
 doTestGetChannelInfoWithBadNodeNameFromRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7121,11 +7121,11 @@ static int
 doTestGetChannelInfoWithBadChannelNameFromRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7203,11 +7203,11 @@ static int
 doTestGetChannelSetFromEmptyRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7280,11 +7280,11 @@ static int
 doTestGetChannelSetForNodeFromRegistryWithOneChannel
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7316,11 +7316,11 @@ doTestGetChannelSetForNodeFromRegistryWithOneChannel
 
                         if (statusWithInfo.first.first)
                         {
-                            nImO::ChannelInfoVector &   infoVector{statusWithInfo.second};
+                            auto &  infoVector{statusWithInfo.second};
 
                             if (1 == infoVector.size())
                             {
-                                const ChannelInfo & theChannel{infoVector[0]};
+                                const auto &    theChannel{infoVector[0]};
 
                                 if (theChannel._found && (theChannel._node == kNodeName1) && (theChannel._path == kChannelPath1) &&
                                     (! theChannel._isOutput) && (theChannel._dataType == "<chuckles>"s) &&
@@ -7393,11 +7393,11 @@ static int
 doTestGetChannelSetForNodeFromRegistryWithTwoChannels
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7432,12 +7432,12 @@ doTestGetChannelSetForNodeFromRegistryWithTwoChannels
 
                             if (statusWithInfo.first.first)
                             {
-                                nImO::ChannelInfoVector &   infoVector{statusWithInfo.second};
+                                auto &  infoVector{statusWithInfo.second};
 
                                 if (2 == infoVector.size())
                                 {
-                                    const ChannelInfo & theChannel1{infoVector[0]};
-                                    const ChannelInfo & theChannel2{infoVector[1]};
+                                    const auto &    theChannel1{infoVector[0]};
+                                    const auto &    theChannel2{infoVector[1]};
 
                                     if (theChannel1._found && (theChannel1._node == kNodeName1) && (theChannel1._path == kChannelPath1) &&
                                         (! theChannel1._isOutput) && (theChannel1._dataType == "<chuckles>"s) &&
@@ -7536,11 +7536,11 @@ static int
 doTestGetChannelSetForNodesFromRegistryWithTwoNodesWithChannels
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7578,12 +7578,12 @@ doTestGetChannelSetForNodesFromRegistryWithTwoNodesWithChannels
 
                                 if (statusWithInfo.first.first)
                                 {
-                                    nImO::ChannelInfoVector &   infoVector{statusWithInfo.second};
+                                    auto &  infoVector{statusWithInfo.second};
 
                                     if (2 == infoVector.size())
                                     {
-                                        const ChannelInfo & theChannel1{infoVector[0]};
-                                        const ChannelInfo & theChannel2{infoVector[1]};
+                                        const auto &    theChannel1{infoVector[0]};
+                                        const auto &    theChannel2{infoVector[1]};
 
                                         if (theChannel1._found && (theChannel1._node == kNodeName1) && (theChannel1._path == kChannelPath1) &&
                                             (! theChannel1._isOutput) && (theChannel1._dataType == "<chuckles>"s) &&
@@ -7687,11 +7687,11 @@ static int
 doTestGetChannelSetForMachineFromRegistryWithOneChannel
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7724,11 +7724,11 @@ doTestGetChannelSetForMachineFromRegistryWithOneChannel
 
                         if (statusWithInfo.first.first)
                         {
-                            nImO::ChannelInfoVector &   infoVector{statusWithInfo.second};
+                            auto &  infoVector{statusWithInfo.second};
 
                             if (1 == infoVector.size())
                             {
-                                const ChannelInfo & theChannel{infoVector[0]};
+                                const auto &    theChannel{infoVector[0]};
 
                                 if (theChannel._found && (theChannel._node == kNodeName1) && (theChannel._path == kChannelPath1) &&
                                     (! theChannel._isOutput) && (theChannel._dataType == "<chuckles>"s) &&
@@ -7801,11 +7801,11 @@ static int
 doTestGetChannelSetForMachineFromRegistryWithTwoChannels
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7841,12 +7841,12 @@ doTestGetChannelSetForMachineFromRegistryWithTwoChannels
 
                             if (statusWithInfo.first.first)
                             {
-                                nImO::ChannelInfoVector &   infoVector{statusWithInfo.second};
+                                auto &  infoVector{statusWithInfo.second};
 
                                 if (2 == infoVector.size())
                                 {
-                                    const ChannelInfo & theChannel1{infoVector[0]};
-                                    const ChannelInfo & theChannel2{infoVector[1]};
+                                    const auto &    theChannel1{infoVector[0]};
+                                    const auto &    theChannel2{infoVector[1]};
 
                                     if (theChannel1._found && (theChannel1._node == kNodeName1) && (theChannel1._path == kChannelPath1) &&
                                         (! theChannel1._isOutput) && (theChannel1._dataType == "<chuckles>"s) &&
@@ -7945,11 +7945,11 @@ static int
 doTestGetChannelSetForMachineFromRegistryWithTwoNodesWithChannels
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7988,12 +7988,12 @@ doTestGetChannelSetForMachineFromRegistryWithTwoNodesWithChannels
 
                                 if (statusWithInfo.first.first)
                                 {
-                                    nImO::ChannelInfoVector &   infoVector{statusWithInfo.second};
+                                    auto &  infoVector{statusWithInfo.second};
 
                                     if (2 == infoVector.size())
                                     {
-                                        const ChannelInfo & theChannel1{infoVector[0]};
-                                        const ChannelInfo & theChannel2{infoVector[1]};
+                                        const auto &    theChannel1{infoVector[0]};
+                                        const auto &    theChannel2{infoVector[1]};
 
                                         if (theChannel1._found && (theChannel1._node == kNodeName1) && (theChannel1._path == kChannelPath1) &&
                                             (! theChannel1._isOutput) && (theChannel1._dataType == "<chuckles>"s) &&
@@ -8097,11 +8097,11 @@ static int
 doTestGetChannelSetWithBadNodeNameFromRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8196,11 +8196,11 @@ static int
 doTestGetChannelSetWithBadMachineNameFromRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8296,11 +8296,11 @@ static int
 doTestGetChannelInUseWithEmptyRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8364,11 +8364,11 @@ static int
 doTestSetChannelInUseWithEmptyRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8432,11 +8432,11 @@ static int
 doTestClearChannelInUseWithEmptyRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8500,11 +8500,11 @@ static int
 doTestChannelInUseCanBeSet
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8623,11 +8623,11 @@ static int
 doTestChannelInUseCanBeCleared
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8769,11 +8769,11 @@ static int
 doTestGetChannelInUseWithBadNodeName
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8862,11 +8862,11 @@ static int
 doTestSetChannelInUseWithBadNodeName
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8954,11 +8954,11 @@ static int
 doTestClearChannelInUseWithBadNodeName
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9046,11 +9046,11 @@ static int
 doTestGetChannelInUseWithBadChannelName
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9139,11 +9139,11 @@ static int
 doTestSetChannelInUseWithBadChannelName
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9231,11 +9231,11 @@ static int
     doTestClearChannelInUseWithBadChannelName
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9323,11 +9323,11 @@ static int
 doTestGetAndSetChannelInUse
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9438,11 +9438,11 @@ static int
 doTestGetAndSetChannelInUseWithEmptyRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9506,11 +9506,11 @@ static int
 doTestGetAndSetChannelInUseWithBadNodeName
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9599,11 +9599,11 @@ static int
 doTestGetAndSetChannelInUseWithBadChannelName
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9692,11 +9692,11 @@ static int
 doTestCountConnectionsWithEmptyRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9767,11 +9767,11 @@ static int
 doTestAddConnectionToRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9876,11 +9876,11 @@ static int
 doTestCountConnectionsInRegistryWithOneConnection
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -10001,11 +10001,11 @@ static int
 doTestAddTwoConnectionsToRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -10136,11 +10136,11 @@ static int
 doTestCountConnectionsInRegistryWithTwoConnections
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -10287,11 +10287,11 @@ static int
 doTestRemoveOneConnectionFromRegistryViaFrom
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -10404,11 +10404,11 @@ static int
 doTestRemoveOneConnectionFromRegistryViaTo
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -10521,11 +10521,11 @@ static int
 doTestCountConnectionsWithRegistryWithOneConnectionRemoved
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -10654,11 +10654,11 @@ static int
 doTestConnectChannelsWithRegistryWithBadChannelName
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -10772,11 +10772,11 @@ static int
 doTestConnectChannelsWithRegistryWithBadNodeName
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -10890,11 +10890,11 @@ static int
 doTestGetConnectionsFromEmptyRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -10967,11 +10967,11 @@ static int
 doTestGetConnectionsForNodeFromRegistryWithOneConnection
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -11109,11 +11109,11 @@ static int
 doTestGetConnectionsForNodeFromRegistryWithTwoConnections
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -11305,11 +11305,11 @@ static int
 doTestGetConnectionsForNodesFromRegistryWithTwoNodesWithConnections
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -11501,11 +11501,11 @@ static int
 doTestGetConnectionsForMachineFromRegistryWithOneConnection
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -11643,11 +11643,11 @@ static int
 doTestGetConnectionsForMachineFromRegistryWithTwoConnections
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -11840,11 +11840,11 @@ static int
 doTestGetConnectionsWithBadNodeNameFromRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -11917,11 +11917,11 @@ static int
 doTestGetConnectionsWithBadMachineNameFromRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -11994,11 +11994,11 @@ static int
 doTestGetConnectionInfoWithEmptyRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -12089,11 +12089,11 @@ static int
 doTestGetConnectionInfoInRegistryWithOneConnection
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -12239,11 +12239,11 @@ static int
 doTestGetConnectionInfoWithBadNodeNameFromRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -12394,11 +12394,11 @@ static int
 doTestGetConnectionInfoWithBadChannelNameFromRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -12549,11 +12549,11 @@ static int
 doTestRemoveConnectionFromEmptyRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -12625,11 +12625,11 @@ static int
 doTestRemoveNonexistentConnectionFromSmallRegistryViaTo
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -12742,11 +12742,11 @@ static int
 doTestRemoveNonexistentConnectionFromSmallRegistryViaFrom
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -12859,11 +12859,11 @@ static int
 doTestGetUnconnectedChannelsSetFromEmptyRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -12936,11 +12936,11 @@ static int
 doTestGetUnconnectedChannelsSetFromRegistryWithOneNodeAndOneChannel
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -13047,11 +13047,11 @@ static int
 doTestGetUnconnectedChannelsSetFromRegistryWithOneNodeAndTwoChannels
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -13181,11 +13181,11 @@ static int
 doTestGetUnconnectedChannelsSetForNodeFromRegistryWithOneNodeAndOneChannel
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -13275,11 +13275,11 @@ static int
 doTestGetUnconnectedChannelsSetForNodeFromRegistryWithOneNodeAndTwoChannels
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -13409,11 +13409,11 @@ static int
 doTestGetUnconnectedChannelsSetForNodeFromRegistryWithOneNodeAndNoChannels
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -13503,11 +13503,11 @@ static int
 doTestGetUnconnectedChannelsSetForNonexistentNodeFromRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -13597,11 +13597,11 @@ static int
 doTestGetUnconnectedChannelsSetForMachineFromRegistryWithOneNodeAndOneChannel
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -13692,11 +13692,11 @@ static int
 doTestGetUnconnectedChannelsSetForMachineFromRegistryWithOneNodeAndTwoChannels
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -13827,11 +13827,11 @@ static int
 doTestGetUnconnectedChannelsSetForMachineFromRegistryWithOneNodeAndNoChannels
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -13922,11 +13922,11 @@ static int
 doTestGetUnconnectedChannelsSetForNonexistentMachineFromRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -14017,11 +14017,11 @@ static int
 doTestGetUnconnectedChannelsSetFromRegistryForNodeWithOneConnectedChannelAndOneUnconnectedChannel
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -14177,11 +14177,11 @@ static int
 doTestGetUnconnectedChannelsSetFromRegistryForNodeWithOneUnconnectedChannelThatWasConnected
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -14383,11 +14383,11 @@ static int
 doTestCountApplicationsWithEmptyRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -14458,11 +14458,11 @@ static int
 TestAddApplicationWithOneLauncherToRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -14542,11 +14542,11 @@ static int
 doTestCountApplicationsInRegistryWithOneApplicationFromOneLauncher
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -14642,11 +14642,11 @@ static int
 doTestAddTwoApplicationsFromOneLauncherToRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -14734,11 +14734,11 @@ static int
 doTestCountApplicationsInRegistryWithTwoApplicationsFromOneLauncher
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -14842,11 +14842,11 @@ static int
 doTestClearApplicationsWithEmptyRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -14910,11 +14910,11 @@ static int
 doTestClearApplicationsInRegistryWithOneApplicationFromOneLauncher
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -15002,11 +15002,11 @@ static int
 doTestCountAfterClearApplicationsInRegistryWithOneApplicationFromOneLauncher
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -15110,11 +15110,11 @@ static int
 doTestClearApplicationsInRegistryWithTwoApplicationsFromOneLauncher
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -15218,11 +15218,11 @@ static int
 doTestCountAfterClearApplicationsInRegistryWithTwoApplicationsFromOneLauncher
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -15342,11 +15342,11 @@ static int
 doTestAddApplicationsFromTwoLaunchersToRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -15442,11 +15442,11 @@ static int
 doTestCountApplicationsInRegistryWithApplicationsFromTwoLaunchers
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -15558,11 +15558,11 @@ static int
 doTestClearApplicationsInRegistryWithApplicationsFromTwoLaunchers
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -15674,11 +15674,11 @@ static int
 doTestCountAfterClearApplicationsInRegistryWithApplicationsFromTwoLaunchers
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -15821,11 +15821,11 @@ static int
 doTestCountApplicationsInRegistryWithOneApplicationFromOneLauncherPerLauncher
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -15921,11 +15921,11 @@ static int
 doTestCountApplicationsInRegistryWithApplicationsFromTwoLaunchersPerLauncher
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -16052,11 +16052,11 @@ static int
 doTestGetApplicationInformationInRegistryWithOneApplicationFromOneLauncher
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -16166,11 +16166,11 @@ static int
 doTestGetApplicationInformationInRegistryWithTwoApplicationsFromOneLauncher
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -16303,11 +16303,11 @@ static int
 doTestGetApplicationInformationInRegistryWithApplicationsFromTwoLaunchers
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -16448,11 +16448,11 @@ static int
 doTestGetApplicationInformationInRegistryWithOneApplicationFromOneLauncherPerLauncher
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -16562,11 +16562,11 @@ static int
 doTestGetApplicationInformationInRegistryWithApplicationsFromTwoLaunchersPerLauncher
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -16720,11 +16720,11 @@ static int
 doTestGetNodeNamesInRegistryWithEmptyRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -16795,11 +16795,11 @@ static int
 doTestGetNodeNamesInRegistryWithOneUnmatchingApplicationFromOneLauncher
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -16895,11 +16895,11 @@ static int
 doTestGetNodeNamesInRegistryWithOneUnmatchingApplicationFromTwoLaunchers
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -17011,11 +17011,11 @@ static int
 doTestGetNodeNamesInRegistryWithOneMatchingApplicationFromOneLauncher
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -17118,11 +17118,11 @@ static int
 doTestGetNodeNamesInRegistryWithOneMatchingApplicationFromTwoLaunchers
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -17248,11 +17248,11 @@ static int
 doTestCountChannelsOnNodeInRegistryWithEmptyRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -17323,11 +17323,11 @@ static int
 doTestCountInputChannelsOnNodeInRegistryWithEmptyRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -17398,11 +17398,11 @@ static int
 doTestCountOutputChannelsOnNodeInRegistryWithEmptyRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -17473,11 +17473,11 @@ static int
 doTestCountChannelsOnNodeWithOneInputChannelInRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -17573,11 +17573,11 @@ static int
 doTestCountInputChannelsOnNodeWithOneInputChannelInRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -17673,11 +17673,11 @@ static int
 doTestCountOutputChannelsOnNodeWithOneInputChannelInRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -17773,11 +17773,11 @@ static int
 doTestCountChannelsOnNodeWithOneOutputChannelInRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -17873,11 +17873,11 @@ static int
 doTestCountInputChannelsOnNodeWithOneOutputChannelInRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -17973,11 +17973,11 @@ static int
 doTestCountOutputChannelsOnNodeWithOneOutputChannelInRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -18072,11 +18072,11 @@ static int
 doTestCountChannelsOnNodeWithOneInputChannelAndOneOutputChannelInRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -18180,11 +18180,11 @@ static int
 doTestCountInputChannelsOnNodeWithOneInputChannelAndOneOutputChannelInRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -18288,11 +18288,11 @@ static int
 doTestCountOutputChannelsOnNodeWithOneInputChannelAndOneOutputChannelInRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -18396,11 +18396,11 @@ static int
 doTestCountChannelsOnSecondNodeWithNodeWithOneInputChannelAndOneOutputChannelInRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -18512,11 +18512,11 @@ static int
 doTestCountInputChannelsOnSecondNodeWithNodeWithOneInputChannelAndOneOutputChannelInRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -18628,11 +18628,11 @@ static int
 doTestCountOutputChannelsOnSecondNodeWithNodeWithOneInputChannelAndOneOutputChannelInRegistry
     (CPtr(char)                 launchPath,
      const int                  argc,
-     Ptr(Ptr(char))             argv,
+     Handle(char)               argv,
      nImO::SpNetworkingContext  context,
-     const std::string &        execPath,
-     const std::string &        currentDir,
-     const std::string &        commandLine)
+     CRef(std::string)          execPath,
+     CRef(std::string)          currentDir,
+     CRef(std::string)          commandLine)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -18742,7 +18742,7 @@ doTestCountOutputChannelsOnSecondNodeWithNodeWithOneInputChannelAndOneOutputChan
 int
 main
     (int            argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     std::string progName{*argv};
     int         result{1};
@@ -19602,7 +19602,7 @@ main
             ODL_LOG("! (0 < --argc)"); //####
         }
     }
-    catch (const std::string &  fault)
+    catch (CRef(std::string) fault)
     {
         std::cerr << "Exception: " << fault << "\n";
         result = -1;

@@ -80,11 +80,11 @@ namespace nImO
              @param[in] logging @c true if the executing program is to be logged.
              @param[in] nodeName The @nImO-visible name of the executing program. */
             LauncherContext
-                (const int              argc,
-                 Ptr(Ptr(char))         argv,
-                 const std::string &    tagForLogging = ""s,
-                 const bool             logging = false,
-                 const std::string &    nodeName = ""s);
+                (const int          argc,
+                 Handle(char)       argv,
+                 CRef(std::string)  tagForLogging = ""s,
+                 const bool         logging = false,
+                 CRef(std::string)  nodeName = ""s);
 
             /*! @brief Return the application information for the known applications.
              @return The application information for the known applications. */
@@ -133,8 +133,8 @@ namespace nImO
      @param[in] stopCallback A callback to be used when a stop command is processed. */
     void
     AddLauncherHandlers
-        (SpLauncherContext      context,
-         const SimpleLambda &   stopCallback = kDoNothingCallback);
+        (SpLauncherContext  context,
+         CRef(SimpleLambda) stopCallback = kDoNothingCallback);
 
 } // nImO
 

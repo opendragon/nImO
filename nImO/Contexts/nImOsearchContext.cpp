@@ -200,7 +200,7 @@ namespace nImO
             /*! @brief The constructor.
              @param[in] owner The owning context. */
             explicit RecordHandler
-                (nImO::SearchContext &  owner) :
+                (Ref(nImO::SearchContext)   owner) :
                     _owner(owner), _processing(false)
             {
             }
@@ -210,7 +210,7 @@ namespace nImO
              @return The first segment of the input string, up to but not including the separating period character. */
             static inline std::string
             firstPartOfPath
-                (const std::string &    inString)
+                (CRef(std::string)  inString)
             {
                 std::string             outString;
                 std::string::size_type  period{inString.find('.')};
@@ -243,8 +243,8 @@ namespace nImO
              @param[in] aData The IPv4 address of the server. */
             inline void
             processAData
-                (const mDNS::string_t &    entryData,
-                 const mDNS::string_t &    aData)
+                (CRef(mDNS::string_t)   entryData,
+                 CRef(mDNS::string_t)   aData)
                 const
             {
                 NIMO_UNUSED_VAR_(entryData);
@@ -261,8 +261,8 @@ namespace nImO
              @param[in] aaaaData The IPv6 address of the server. */
             inline void
             processAaaaData
-                (const mDNS::string_t &    entryData,
-                 const mDNS::string_t &    aaaaData)
+                (CRef(mDNS::string_t)   entryData,
+                 CRef(mDNS::string_t)   aaaaData)
                 const
             {
                 NIMO_UNUSED_VAR_(entryData);
@@ -280,9 +280,9 @@ namespace nImO
              @param[in] ptrData The associated data for the PTR record. */
             inline void
             processPtrData
-                (const mDNS::string_t &     entryData,
+                (CRef(mDNS::string_t)       entryData,
                  const mDNS::entry_type_t   entry,
-                 const mDNS::string_t &     ptrData)
+                 CRef(mDNS::string_t)       ptrData)
             {
                 if (mDNS::kEntryTypeAnswer == entry)
                 {
@@ -329,8 +329,8 @@ namespace nImO
              @param[in] valueData The value associated with the key. */
             inline void
             processTxtData
-                (const mDNS::string_t &    keyData,
-                 const mDNS::string_t &    valueData)
+                (CRef(mDNS::string_t)   keyData,
+                 CRef(mDNS::string_t)   valueData)
             {
                 if (_processing)
                 {
@@ -362,7 +362,7 @@ namespace nImO
             // Private fields.
 
             /*! @brief The owning context. */
-            nImO::SearchContext &   _owner;
+            Ref(nImO::SearchContext)    _owner;
 
             /*! @brief @c true if this record is to be processed. */
             bool    _processing;
@@ -411,7 +411,7 @@ getLocalAddresses
         {
             if (AF_INET == address->ifa_addr->sa_family)
             {
-                auto &  saddr{*ReinterpretCast(Ptr(struct sockaddr_in), address->ifa_addr)};
+                const auto &    saddr{*ReinterpretCast(Ptr(struct sockaddr_in), address->ifa_addr)};
 
                 if (nImO::BytesToIPv4Address(127, 0, 0, 1) != ntohl(saddr.sin_addr.s_addr))
                 {
@@ -427,7 +427,7 @@ getLocalAddresses
             {
                 if (AF_INET6 == address->ifa_addr->sa_family)
                 {
-                    auto &                  saddr{*ReinterpretCast(Ptr(struct sockaddr_in6), address->ifa_addr)};
+                    const auto &            saddr{*ReinterpretCast(Ptr(struct sockaddr_in6), address->ifa_addr)};
                     static const uint8_t    localHost[]{ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 };
                     static const uint8_t    localHostMapped[]{ 0, 0, 0,    0,    0,    0, 0, 0,
                                                                0, 0, 0xff, 0xff, 0x7f, 0, 0, 1 };
@@ -545,7 +545,7 @@ getLocalAddresses
 static bool
 queryCallback
     (const int                  sock,
-     const struct sockaddr &    from,
+     CRef(struct sockaddr)      from,
      const size_t               addrLen,
      const mDNS::entry_type_t   entry,
      const uint16_t             queryId,
@@ -565,11 +565,11 @@ queryCallback
     NIMO_UNUSED_VAR_(queryId);
     NIMO_UNUSED_VAR_(rClass);
     NIMO_UNUSED_VAR_(nameLength);
-    auto                    workOffset{nameOffset};
-    mDNS::string_t          fromAddrStr{nImO::IpAddressToMdnsString(lAddrBuffer, sizeof(lAddrBuffer), from, addrLen)};
-    mDNS::string_t          entryStr{mDNSP::string_extract(data, size, workOffset, lEntryBuffer, sizeof(lEntryBuffer))};
-    auto                    handlerPtr{ReinterpretCast(Ptr(nImO::RecordHandler), userData)};
-    nImO::RecordHandler &   handler{*handlerPtr};
+    auto                        workOffset{nameOffset};
+    mDNS::string_t              fromAddrStr{nImO::IpAddressToMdnsString(lAddrBuffer, sizeof(lAddrBuffer), from, addrLen)};
+    mDNS::string_t              entryStr{mDNSP::string_extract(data, size, workOffset, lEntryBuffer, sizeof(lEntryBuffer))};
+    auto                        handlerPtr{ReinterpretCast(Ptr(nImO::RecordHandler), userData)};
+    Ref(nImO::RecordHandler)    handler{*handlerPtr};
 
     switch (rType)
     {
@@ -669,9 +669,9 @@ queryCallback
 #endif // defined(__APPLE__)
 
 nImO::SearchContext::SearchContext
-    (const std::string &    tagForLogging,
-     const bool             logging,
-     const bool             startBrowser) :
+    (CRef(std::string)  tagForLogging,
+     const bool         logging,
+     const bool         startBrowser) :
         inherited{tagForLogging, logging, 4 /* browse + announce + send + receive */}, _buffer{new char[kBufferCapacity]},
         _numSockets{0}, _registrySearchMode{kDefaultRegistrySearchMode}, _registryBrowserThread{nullptr},
         _registryName{kDefaultRegistryName}, _registrySearchConnection{kDefaultRegistrySearchConnection},
@@ -993,7 +993,7 @@ nImO::SearchContext::closeSockets
 
 void
 nImO::SearchContext::executeBrowser
-    (SearchContext &    owner)
+    (Ref(SearchContext) owner)
 {
     ODL_ENTER(); //####
     ODL_P1(&owner); //####
@@ -1176,7 +1176,7 @@ nImO::SearchContext::findAndLaunchTheRegistry
 
 bool
 nImO::SearchContext::findTheRegistry
-    (Connection &   connection)
+    (Ref(Connection)    connection)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&connection); //####
@@ -1250,7 +1250,7 @@ nImO::SearchContext::gatherAnnouncements
             report("Timeout = "s + std::to_string(maxTime) + " seconds."s);
             timeOutTimer.expires_after(std::chrono::seconds(_registrySearchTimeout));
             timeOutTimer.async_wait([this, &timeOutTimer]
-                                    (const BSErr &  error)
+                                    (CRef(BSErr)    error)
                                     {
                                         if (error)
                                         {
@@ -1282,7 +1282,7 @@ nImO::SearchContext::gatherAnnouncements
 
 void
 nImO::SearchContext::handleTimerEvent
-    (BAS_t &    timer)
+    (Ref(BAS_t) timer)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&timer); //####
@@ -1299,7 +1299,7 @@ nImO::SearchContext::handleTimerEvent
         }
         timer.expires_after(std::chrono::seconds(_registrySearchTimeout));
         timer.async_wait([this, &timer]
-                            (const BSErr &  error)
+                            (CRef(BSErr)    error)
                             {
                                 if (error)
                                 {
@@ -1324,7 +1324,7 @@ nImO::SearchContext::handleTimerEvent
 
 nImO::RegistryMode
 nImO::SearchContext::modeFromName
-    (const std::string &    aName)
+    (CRef(std::string)  aName)
 {
     ODL_ENTER(); //####
     ODL_S1s(aName); //####
@@ -1568,24 +1568,24 @@ nImO::InterruptRegistryWait
 
 mDNS::string_t
 nImO::IpAddressToMdnsString
-    (Ptr(char)                  buffer,
-     const size_t               capacity,
-     const struct sockaddr &    addr,
-     const size_t               addrLen)
+    (Ptr(char)              buffer,
+     const size_t           capacity,
+     CRef(struct sockaddr)  addr,
+     const size_t           addrLen)
 {
     if (AF_INET6 == addr.sa_family)
     {
         return Ipv6AddressToMdnsString(buffer, capacity, ReinterpretCast(const struct sockaddr_in6 &, addr), addrLen);
 
     }
-    return Ipv4AddressToMdnsString(buffer, capacity, ReinterpretCast(const struct sockaddr_in &, addr), addrLen);
+    return Ipv4AddressToMdnsString(buffer, capacity, ReinterpretCast(CRef(struct sockaddr_in), addr), addrLen);
 } // nImO::IpAddressToMdnsString
 
 mDNS::string_t
 nImO::Ipv4AddressToMdnsString
     (Ptr(char)                  buffer,
      const size_t               capacity,
-     const struct sockaddr_in & addr,
+     CRef(struct sockaddr_in)   addr,
      const size_t               addrLen)
 {
     char    host[NI_MAXHOST]{ 0 };
@@ -1614,7 +1614,7 @@ nImO::Ipv4AddressToMdnsString
 
 std::string
 nImO::Ipv4AddressToStdString
-    (const struct sockaddr_in & addr,
+    (CRef(struct sockaddr_in)   addr,
      const size_t               addrLen)
 {
     char            addrBuffer[64];
@@ -1627,10 +1627,10 @@ nImO::Ipv4AddressToStdString
 
 mDNS::string_t
 nImO::Ipv6AddressToMdnsString
-    (Ptr(char)                      buffer,
-     const size_t                   capacity,
-     const struct sockaddr_in6 &    addr,
-     const size_t                   addrLen)
+    (Ptr(char)                  buffer,
+     const size_t               capacity,
+     CRef(struct sockaddr_in6)  addr,
+     const size_t               addrLen)
 {
     char    host[NI_MAXHOST]{ 0 };
     char    service[NI_MAXSERV]{ 0 };

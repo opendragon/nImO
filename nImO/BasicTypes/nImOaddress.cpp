@@ -77,8 +77,8 @@
  @param[in] inValue The input value. */
 static void
 convertToByteArray
-    (nImO::Address::IPv4Bytes & outValue,
-     const nImO::IPv4Address    inValue)
+    (Ref(nImO::Address::IPv4Bytes)  outValue,
+     const nImO::IPv4Address        inValue)
 {
     outValue[0] = StaticCast(uint8_t, (inValue >> 24) & 0x0FF);
     outValue[1] = StaticCast(uint8_t, (inValue >> 16) & 0x0FF);
@@ -112,7 +112,7 @@ nImO::Address::Address
 } // nImO::Address::Address
 
 nImO::Address::Address
-    (const IPv4Bytes &  initialValue) :
+    (CRef(IPv4Bytes)    initialValue) :
         inherited{}
 {
     ODL_ENTER(); //####
@@ -123,7 +123,7 @@ nImO::Address::Address
 } // nImO::Address::Address
 
 nImO::Address::Address
-    (const Address &    other) :
+    (CRef(Address)  other) :
         inherited{}, _addressValue{other._addressValue}
 {
     ODL_ENTER(); //####
@@ -169,7 +169,7 @@ nImO::Address::basicType
 
 bool
 nImO::Address::deeplyEqualTo
-    (const Value &  other,
+    (CRef(Value)  other,
      const bool     ignoreCase)
     const
 {
@@ -192,7 +192,7 @@ nImO::Address::deeplyEqualTo
 
 std::ostream &
 nImO::Address::describe
-    (std::ostream & output)
+    (Ref(std::ostream)  output)
     const
 {
     ODL_OBJENTER(); //####
@@ -216,7 +216,7 @@ nImO::Address::enumerationType
 
 nImO::ComparisonStatus
 nImO::Address::equalTo
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -247,10 +247,10 @@ nImO::Address::equalTo
 
 nImO::SpValue
 nImO::Address::extractValue
-    (const Message &    theMessage,
-     const int          leadByte,
-     size_t &           position,
-     SpValue            parentValue)
+    (CRef(Message)  theMessage,
+     const int      leadByte,
+     Ref(size_t)    position,
+     SpValue        parentValue)
 {
     NIMO_UNUSED_VAR_(leadByte);
     ODL_ENTER(); //####
@@ -294,8 +294,8 @@ nImO::Address::extractValue
 
 nImO::Value::Extractor
 nImO::Address::getExtractionInfo
-    (DataKind & aByte,
-     DataKind & aMask)
+    (Ref(DataKind)  aByte,
+     Ref(DataKind)  aMask)
 {
     ODL_ENTER(); //####
     ODL_P2(&aByte, &aMask); //####
@@ -332,7 +332,7 @@ nImO::Address::getTypeTag
 
 nImO::ComparisonStatus
 nImO::Address::greaterThan
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -367,7 +367,7 @@ nImO::Address::greaterThan
 
 nImO::ComparisonStatus
 nImO::Address::greaterThanOrEqual
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -398,7 +398,7 @@ nImO::Address::greaterThanOrEqual
 
 nImO::ComparisonStatus
 nImO::Address::lessThan
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -433,7 +433,7 @@ nImO::Address::lessThan
 
 nImO::ComparisonStatus
 nImO::Address::lessThanOrEqual
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -480,7 +480,7 @@ nImO::Address::operator=
 
 std::ostream &
 nImO::Address::operator<<
-    (std::ostream & out)
+    (Ref(std::ostream)  out)
     const
 {
     ODL_OBJENTER(); //####
@@ -496,8 +496,8 @@ nImO::Address::operator<<
 
 void
 nImO::Address::printToStringBuffer
-    (StringBuffer & outBuffer,
-     const bool     squished)
+    (Ref(StringBuffer)  outBuffer,
+     const bool         squished)
     const
 {
     NIMO_UNUSED_VAR_(squished);
@@ -521,9 +521,9 @@ nImO::Address::printToStringBuffer
 
 void
 nImO::Address::printToStringBufferAsJSON
-    (StringBuffer & outBuffer,
-     const bool     asKey,
-     const bool     squished)
+    (Ref(StringBuffer)  outBuffer,
+     const bool         asKey,
+     const bool         squished)
     const
 {
     NIMO_UNUSED_VAR_(asKey);
@@ -549,8 +549,8 @@ nImO::Address::printToStringBufferAsJSON
 
 nImO::SpValue
 nImO::Address::readFromStringBuffer // cppcheck-suppress duplInheritedMember
-    (const StringBuffer &   inBuffer,
-     size_t &               position)
+    (CRef(StringBuffer) inBuffer,
+     Ref(size_t)        position)
 {
     ODL_ENTER(); //####
     ODL_P2(&inBuffer, &position); //####
@@ -697,7 +697,7 @@ nImO::Address::readFromStringBuffer // cppcheck-suppress duplInheritedMember
 
 void
 nImO::Address::writeToMessage
-    (Message &  outMessage)
+    (Ref(Message)   outMessage)
     const
 {
     ODL_OBJENTER(); //####

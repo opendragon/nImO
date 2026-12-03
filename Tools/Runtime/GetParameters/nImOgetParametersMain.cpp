@@ -96,7 +96,7 @@
  @return The formatted string. */
 static std::string
 adjustValue
-    (const std::string &        inString,
+    (CRef(std::string)          inString,
      const char                 typeChar,
      const nImO::OutputFlavour  flavour)
 {
@@ -520,8 +520,8 @@ writeOutArgTypeDependentFields
  @return @c 0. */
 int
 main
-    (int            argc,
-     Ptr(Ptr(char)) argv)
+    (const int      argc,
+     Handle(char)   argv)
 {
     std::string             progName{*argv};
     auto                    firstArg{std::make_shared<nImO::StringArgumentDescriptor>("node"s,
@@ -731,7 +731,7 @@ main
             }
             ourContext->report("Exiting."s, false);
         }
-        catch (const std::string &  fault)
+        catch (CRef(std::string) fault)
         {
             std::cerr << "Exception: " << fault << "\n";
             exitCode = -1;

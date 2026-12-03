@@ -91,12 +91,12 @@ namespace nImO
              @param[in] startBrowser @c true if the browser thread is to be started.
              @param[in] nodeName The @nImO-visible name of the executing program. */
             ServiceContext
-                (const int              argc,
-                 Ptr(Ptr(char))         argv,
-                 const std::string &    tagForLogging = ""s,
-                 const bool             logging = false,
-                 const bool             startBrowser = false,
-                 const std::string &    nodeName = ""s);
+                (const int          argc,
+                 Handle(char)       argv,
+                 CRef(std::string)  tagForLogging = ""s,
+                 const bool         logging = false,
+                 const bool         startBrowser = false,
+                 CRef(std::string)  nodeName = ""s);
 
             /*! @brief The destructor. */
             ~ServiceContext
@@ -109,16 +109,16 @@ namespace nImO
              @return @c true if the handler was successfully added. */
             bool
             addHandler
-                (const std::string &    commandName,
-                 SpCommandHandler       theHandler);
+                (CRef(std::string)  commandName,
+                 SpCommandHandler   theHandler);
 
             /*! @brief Add the standard command handlers for a ServiceContext.
              @param[in] context The Context to be updated.
              @param[in] stopCallback A callback to be used when a stop command is processed. */
             static void
             addStandardHandlers
-                (SpServiceContext       context,
-                 const SimpleLambda &   stopCallback = kDoNothingCallback);
+                (SpServiceContext   context,
+                 CRef(SimpleLambda) stopCallback = kDoNothingCallback);
 
             /*! @brief Is this a ServiceContext?
              @return @c this. */
@@ -183,12 +183,12 @@ namespace nImO
              @return @c nullptr if the handler was not found else the handler with the provided name. */
             SpCommandHandler
             getHandler
-                (const std::string &    commandName)
+                (CRef(std::string)  commandName)
                 const;
 
             /*! @brief Returns the name of the service.
              @return The name of the service. */
-            inline const std::string &
+            inline CRef(std::string)
             getName
                 (void)
                 const
@@ -201,7 +201,7 @@ namespace nImO
              @return @c true if the handler was successfully removed. */
             bool
             removeHandler
-                (const std::string &    commandName);
+                (CRef(std::string)  commandName);
 
         protected :
             // Protected methods.
@@ -225,7 +225,7 @@ namespace nImO
             void
             handleAccept
                 (SpCommandSession   newSession,
-                 const BSErr &      error);
+                 CRef(BSErr)        error);
 
             /*! @brief Remvoe all the command handlers. */
             void

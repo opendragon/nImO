@@ -110,7 +110,7 @@ nImO::Flaw::asFlaw
 
 std::ostream &
 nImO::Flaw::operator<<
-    (std::ostream & out)
+    (Ref(std::ostream)  out)
     const
 {
     ODL_OBJENTER(); //####

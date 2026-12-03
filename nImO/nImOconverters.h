@@ -93,7 +93,7 @@ namespace nImO
     ConvertPacketOrderToDouble
         (CPtr(uint8_t)  start,
          CPtr(uint8_t)  end,
-         double &       value);
+         Ref(double)    value);
 
     /*! @brief Convert a sequence of bytes to an integer value.
      @param[in] start The address of the first byte that contains the value.
@@ -105,7 +105,7 @@ namespace nImO
     ConvertPacketOrderToInt64
         (CPtr(uint8_t)  start,
          CPtr(uint8_t)  end,
-         int64_t &      value);
+         Ref(int64_t)   value);
 
 } // nImO
 

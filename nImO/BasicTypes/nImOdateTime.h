@@ -108,7 +108,7 @@ namespace nImO
              @return The updated object. */
             inline DateTime &
             operator=
-                (const DateTime &    other)
+                (CRef(DateTime) other)
             {
                 if (this != &other)
                 {
@@ -131,8 +131,8 @@ namespace nImO
              @return A new object if there is a valid object in the buffer and @c nullptr otherwise. */
             static SpValue
             readFromStringBuffer // cppcheck-suppress duplInheritedMember
-                (const StringBuffer &   inBuffer,
-                 size_t &               position);
+                (CRef(StringBuffer) inBuffer,
+                 Ref(size_t)        position);
 
         protected :
             // Protected methods.
@@ -142,7 +142,7 @@ namespace nImO
              @param[in] inValue The input value. */
             static void
             convertToByteArray
-                (DateTimeBytes &        outValue,
+                (Ref(DateTimeBytes)     outValue,
                  const DateTimeValue    inValue);
 
             /*! @brief The constructor. */
@@ -157,12 +157,12 @@ namespace nImO
             /*! @brief The constructor.
              @param[in] initialValue The initial value for the object. */
             explicit DateTime
-                (const DateTimeBytes &  initialValue);
+                (CRef(DateTimeBytes)    initialValue);
 
             /*! @brief The copy constructor.
              @param[in] other The object to be copied. */
             DateTime
-                (const DateTime &    other);
+                (CRef(DateTime) other);
 
             /*! @brief The move constructor.
              @param[in] other The object to be moved. */

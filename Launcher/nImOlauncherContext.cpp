@@ -82,11 +82,11 @@
 #endif // defined(__APPLE__)
 
 nImO::LauncherContext::LauncherContext
-    (const int              argc,
-     Ptr(Ptr(char))         argv,
-     const std::string &    tagForLogging,
-     const bool             logging,
-     const std::string &    nodeName) :
+    (const int          argc,
+     Handle(char)       argv,
+     CRef(std::string)  tagForLogging,
+     const bool         logging,
+     CRef(std::string)  nodeName) :
         inherited{argc, argv, tagForLogging, logging, true, nodeName}
 {
     ODL_ENTER(); //####
@@ -114,8 +114,8 @@ nImO::LauncherContext::LauncherContext
 
 void
 nImO::AddLauncherHandlers
-    (SpLauncherContext      context,
-     const SimpleLambda &   stopCallback)
+    (SpLauncherContext  context,
+     CRef(SimpleLambda) stopCallback)
 {
     ODL_ENTER(); //####
     ODL_P1(context.get()); //####

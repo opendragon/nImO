@@ -87,14 +87,14 @@ using namespace nImO;
 #endif // defined(__APPLE__)
 
 DoubleArgumentDescriptor::DoubleArgumentDescriptor
-    (const std::string &    argName,
-     const std::string &    argDescription,
-     const ArgumentMode     argMode,
-     const double           defaultValue,
-     const bool             hasMinimumValue,
-     const double           minimumValue,
-     const bool             hasMaximumValue,
-     const double           maximumValue) :
+    (CRef(std::string)  argName,
+     CRef(std::string)  argDescription,
+     const ArgumentMode argMode,
+     const double       defaultValue,
+     const bool         hasMinimumValue,
+     const double       minimumValue,
+     const bool         hasMaximumValue,
+     const double       maximumValue) :
         inherited{argName, argDescription, argMode}, _defaultValue{defaultValue},
         _hasMaximumValue{hasMaximumValue}, _hasMinimumValue{hasMinimumValue}, _maximumValue{maximumValue}, _minimumValue{minimumValue}
 {
@@ -107,7 +107,7 @@ DoubleArgumentDescriptor::DoubleArgumentDescriptor
 } // DoubleArgumentDescriptor::DoubleArgumentDescriptor
 
 DoubleArgumentDescriptor::DoubleArgumentDescriptor
-    (const DoubleArgumentDescriptor &   other) :
+    (CRef(DoubleArgumentDescriptor) other) :
         inherited{other}, _currentValue{other._currentValue}, _defaultValue{other._defaultValue}, _hasMaximumValue{other._hasMaximumValue},
         _hasMinimumValue{other._hasMinimumValue}, _maximumValue{other._maximumValue}, _minimumValue{other._minimumValue}
 {
@@ -233,7 +233,7 @@ DoubleArgumentDescriptor::getType
 
 DoubleArgumentDescriptor &
 DoubleArgumentDescriptor::operator=
-    (const DoubleArgumentDescriptor &   other)
+    (CRef(DoubleArgumentDescriptor) other)
 {
     if (this != &other)
     {
@@ -266,7 +266,7 @@ DoubleArgumentDescriptor::operator=
 
 SpBaseArgumentDescriptor
 DoubleArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
-    (const std::string &    inString)
+    (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
     ODL_S1s(inString); //####
@@ -359,7 +359,7 @@ DoubleArgumentDescriptor::setToDefaultValue
 
 void
 DoubleArgumentDescriptor::swap
-    (DoubleArgumentDescriptor & other)
+    (Ref(DoubleArgumentDescriptor)  other)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&other); //####
@@ -396,7 +396,7 @@ DoubleArgumentDescriptor::toString
 
 bool
 DoubleArgumentDescriptor::validate
-    (const std::string &    value)
+    (CRef(std::string)  value)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(value); //####

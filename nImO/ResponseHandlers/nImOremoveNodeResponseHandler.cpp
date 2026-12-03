@@ -92,7 +92,7 @@ nImO::RemoveNodeResponseHandler::RemoveNodeResponseHandler
 
 bool
 nImO::RemoveNodeResponseHandler::doIt
-    (const Array &  stuff)
+    (CRef(Array)    stuff)
 {
     ODL_OBJENTER(); //####
     bool    okSoFar{false};

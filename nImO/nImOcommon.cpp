@@ -128,7 +128,7 @@ const std::string   nImO::kDirectorySeparator{"\\"s};
 
 double
 nImO::B2D
-    (const NumberAsBytes &  inString)
+    (CRef(NumberAsBytes)    inString)
 {
     ODL_ENTER(); //####
     ODL_P1(&inString); //####
@@ -143,7 +143,7 @@ nImO::B2D
 
 int64_t
 nImO::B2I
-    (const NumberAsBytes &  inString,
+    (CRef(NumberAsBytes)    inString,
      const size_t           numBytes)
 {
     ODL_ENTER(); //####
@@ -244,11 +244,11 @@ nImO::CompareBytes
 
 std::string
 nImO::ConstructNodeName
-    (const std::string &    nameFromOptions,
-     const bool             useRandomNodeName,
-     const std::string &    suffixIfNotFromOptions,
-     const std::string &    tag,
-     const bool             alwaysAddTheSuffix)
+    (CRef(std::string)  nameFromOptions,
+     const bool         useRandomNodeName,
+     CRef(std::string)  suffixIfNotFromOptions,
+     CRef(std::string)  tag,
+     const bool         alwaysAddTheSuffix)
 {
     ODL_ENTER(); //####
     ODL_S3s(nameFromOptions, suffixIfNotFromOptions, tag); //####
@@ -320,8 +320,8 @@ nImO::ConvertDoubleToString
 
 bool
 nImO::ConvertSignalToValue
-    (SpValue    inValue,
-     double &   outValue)
+    (SpValue        inValue,
+     Ref(double)    outValue)
 {
     ODL_ENTER(); //####
     ODL_P1(inValue.get()); //####
@@ -362,8 +362,8 @@ nImO::ConvertSignalToValue
 
 bool
 nImO::ConvertToDouble
-    (CPtr(char) startPtr,
-     double &   result)
+    (CPtr(char)     startPtr,
+     Ref(double)    result)
 {
     ODL_ENTER(); //####
     ODL_S1(startPtr); //####
@@ -390,8 +390,8 @@ nImO::ConvertToDouble
 
 bool
 nImO::ConvertToDouble
-    (const std::string &    aString,
-     double &               result)
+    (CRef(std::string)  aString,
+     Ref(double)        result)
 {
     ODL_ENTER(); //####
     ODL_S1s(aString); //####
@@ -404,8 +404,8 @@ nImO::ConvertToDouble
 
 bool
 nImO::ConvertToInt64
-    (CPtr(char) startPtr,
-     int64_t &  result)
+    (CPtr(char)     startPtr,
+     Ref(int64_t)   result)
 {
     ODL_ENTER(); //####
     ODL_S1(startPtr); //####
@@ -432,8 +432,8 @@ nImO::ConvertToInt64
 
 bool
 nImO::ConvertToInt64
-    (const std::string &    aString,
-     int64_t &              result)
+    (CRef(std::string)  aString,
+     Ref(int64_t)       result)
 {
     ODL_ENTER(); //####
     ODL_S1s(aString); //####
@@ -446,7 +446,7 @@ nImO::ConvertToInt64
 
 std::string
 nImO::ConvertToLowerCase
-    (const std::string &    aString)
+    (CRef(std::string)  aString)
 {
     ODL_ENTER(); //####
     ODL_S1s(aString); //####
@@ -464,7 +464,7 @@ nImO::ConvertToLowerCase
 void
 nImO::D2B
     (const double       inValue,
-     NumberAsBytes &    outString) // cppcheck-suppress constParameterReference
+     Ref(NumberAsBytes) outString) // cppcheck-suppress constParameterReference
 {
     ODL_ENTER(); //####
     ODL_D1(inValue); //####
@@ -575,7 +575,7 @@ nImO::GetShortComputerName
 size_t
 nImO::I2B
     (const int64_t      inValue,
-     NumberAsBytes &    outString) // cppcheck-suppress constParameterReference
+     Ref(NumberAsBytes) outString) // cppcheck-suppress constParameterReference
 {
     ODL_ENTER(); //####
     ODL_X1(inValue); //####
@@ -643,7 +643,7 @@ nImO::Initialize
 
 std::string
 nImO::LeftTrim
-    (const std::string &    inString)
+    (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
     ODL_S1s(inString); //####
@@ -661,7 +661,7 @@ nImO::LeftTrim
 std::string
 nImO::MakeStringFromCommandLine
     (const int      numArgs,
-     Ptr(Ptr(char)) args)
+     Handle(char)   args)
 {
     ODL_ENTER(); //####
     ODL_I1(numArgs); //####
@@ -853,9 +853,9 @@ nImO::NameOfSignal
 
 void
 nImO::OutputDescription
-    (std::ostream &         outStream,
-     CPtr(char)             heading,
-     const std::string &    description)
+    (Ref(std::ostream)  outStream,
+     CPtr(char)         heading,
+     CRef(std::string)  description)
 {
     size_t      descriptionLength{description.length()};
     size_t      indentSize{strlen(heading)};
@@ -928,7 +928,7 @@ nImO::ResolveTransport
 
 std::string
 nImO::RightTrim
-    (const std::string &    inString)
+    (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
     ODL_S1s(inString); //####
@@ -945,8 +945,8 @@ nImO::RightTrim
 
 std::string
 nImO::SanitizeString
-    (const std::string &    inString,
-     const bool             allowDoubleQuotes)
+    (CRef(std::string)  inString,
+     const bool         allowDoubleQuotes)
 {
     ODL_ENTER(); //####
     ODL_S1s(inString); //####

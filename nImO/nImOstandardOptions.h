@@ -177,20 +177,20 @@ namespace nImO
      Throws an exception if the list of argument descriptions is invalid. */
     void
     CheckArgumentDescriptions
-        (const DescriptorVector &   argumentList);
+        (CRef(DescriptorVector) argumentList);
 
     /*! @brief Get a value associated with the provided key in the configuration data.
      @param[in] key The key took look up in the configuration data.
      @return The associated value if found, or 'empty'. */
     boost::optional<SpValue>
     GetConfiguredValue
-        (const std::string &    key);
+        (CRef(std::string)  key);
 
     /*! @brief Load configuration data into memory.
      @param[in] configFilePath The file system path to the configuration file. */
     void
     LoadConfiguration
-        (const std::string &    configFilePath);
+        (CRef(std::string)  configFilePath);
 
     /*! @brief Process the standard options for utility executables.
      The option '-@' / '--autolaunch' specifies that the Registry is to be launched if not already running.
@@ -217,17 +217,17 @@ namespace nImO
      @return @c true if the program should continue and @c false if it should leave. */
     bool
     ProcessStandardOptions
-        (const int                  argc,
-         Ptr(Ptr(char))             argv,
-         const DescriptorVector &   argumentDescriptions,
-         const std::string &        utilityDescription,
-         const std::string &        utilityExample,
-         const int                  year,
-         const std::string &        copyrightHolder,
-         StandardOptions &          optionValues,
-         HelpFunction               helper = nullptr,
-         const OptionsMask          optionsToIgnore = kSkipNone,
-         Ptr(StdStringVector)       arguments = nullptr);
+        (const int              argc,
+         Handle(char)           argv,
+         CRef(DescriptorVector) argumentDescriptions,
+         CRef(std::string)      utilityDescription,
+         CRef(std::string)      utilityExample,
+         const int              year,
+         CRef(std::string)      copyrightHolder,
+         Ref(StandardOptions)   optionValues,
+         HelpFunction           helper = nullptr,
+         const OptionsMask      optionsToIgnore = kSkipNone,
+         Ptr(StdStringVector)   arguments = nullptr);
 
 } // nImO
 

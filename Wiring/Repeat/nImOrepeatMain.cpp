@@ -87,8 +87,8 @@
  @return @c 0. */
 int
 main
-    (int            argc,
-     Ptr(Ptr(char)) argv)
+    (const int      argc,
+     Handle(char)   argv)
 {
     std::string             progName{*argv};
     auto                    firstArg{std::make_shared<nImO::IntegerArgumentDescriptor>("repeats"s, "Number of copies of the input message"s,
@@ -286,7 +286,7 @@ main
                                                             timers.insert(aTimer);
                                                             aTimer->expires_after(delayTime * (ii + 1));
                                                             aTimer->async_wait([&outChannel, &ourContext, contents, outChannelPath, aTimer]
-                                                                               (const BSErr & error)
+                                                                               (CRef(BSErr) error)
                                                                                {
                                                                                     if ((! error) && nImO::gKeepRunning)
                                                                                     {
@@ -403,7 +403,7 @@ main
             }
             ourContext->report("Exiting."s);
         }
-        catch (const std::string &  fault)
+        catch (CRef(std::string) fault)
         {
             std::cerr << "Exception: " << fault << "\n";
             exitCode = -1;

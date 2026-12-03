@@ -87,7 +87,7 @@ namespace nImO
             /*! @brief The copy constructor.
              @param[in] other The object to be copied. */
             Blob
-                (const Blob &   other);
+                (CRef(Blob) other);
 
             /*! @brief The move constructor.
              @param[in] other The object to be moved. */
@@ -122,7 +122,7 @@ namespace nImO
              @return @c true if the two Values are structurally identical. */
             bool
             deeplyEqualTo
-                (const Value &  other,
+                (CRef(Value)    other,
                  const bool     ignoreCase = false)
                 const
                 override;
@@ -132,7 +132,7 @@ namespace nImO
              @return The modified stream. */
             std::ostream &
             describe
-                (std::ostream & output)
+                (Ref(std::ostream)  output)
                 const
                 override;
 
@@ -141,7 +141,7 @@ namespace nImO
              @return The relative ordering of the two Values. */
             ComparisonStatus
             equalTo
-                (const Value &  other)
+                (CRef(Value)    other)
                 const
                 override;
 
@@ -151,8 +151,8 @@ namespace nImO
              @return The function to perform when the lead byte is seen. */
             static Extractor
             getExtractionInfo
-                (DataKind & aByte,
-                 DataKind & aMask);
+                (Ref(DataKind)  aByte,
+                 Ref(DataKind)  aMask);
 
             /*! @brief Return the type tag for the Value for use with Messages.
              @return The type tag for the Value for use with Messages. */
@@ -166,7 +166,7 @@ namespace nImO
              @return The value of the object. */
             inline CPtr(uint8_t)
             getValue
-                (size_t &   length)
+                (Ref(size_t)    length)
                 const
             {
                 length = _size;
@@ -178,7 +178,7 @@ namespace nImO
              @return The relative ordering of the two Values. */
             ComparisonStatus
             greaterThan
-                (const Value &  other)
+                (CRef(Value)    other)
                 const
                 override;
 
@@ -187,7 +187,7 @@ namespace nImO
              @return The relative ordering of the two Values. */
             ComparisonStatus
             greaterThanOrEqual
-                (const Value &  other)
+                (CRef(Value)    other)
                 const
                 override;
 
@@ -196,7 +196,7 @@ namespace nImO
              @return The relative ordering of the two Values. */
             ComparisonStatus
             lessThan
-                (const Value &  other)
+                (CRef(Value)    other)
                 const
                 override;
 
@@ -205,7 +205,7 @@ namespace nImO
              @return The relative ordering of the two Values. */
             ComparisonStatus
             lessThanOrEqual
-                (const Value &  other)
+                (CRef(Value)    other)
                 const
                 override;
 
@@ -214,7 +214,7 @@ namespace nImO
              @return The updated object. */
             Blob &
             operator=
-                (const Blob &   other);
+                (CRef(Blob) other);
 
             /*! @brief The move assignment operator.
              @param[in] other The object to be moved.
@@ -230,7 +230,7 @@ namespace nImO
              is as readable as possible. */
             void
             printToStringBuffer
-                (StringBuffer & outBuffer,
+                (Ref(StringBuffer) outBuffer,
                  const bool     squished = false)
                 const
                 override;
@@ -242,9 +242,9 @@ namespace nImO
              is as readable as possible. */
             void
             printToStringBufferAsJSON
-                (StringBuffer & outBuffer,
-                 const bool     asKey = false,
-                 const bool     squished = false)
+                (Ref(StringBuffer)  outBuffer,
+                 const bool         asKey = false,
+                 const bool         squished = false)
                 const
                 override;
 
@@ -252,7 +252,7 @@ namespace nImO
              @param[in] outMessage The Message to be appended to. */
             void
             writeToMessage
-                (Message &  outMessage)
+                (Ref(Message)   outMessage)
                 const
                 override;
 
@@ -265,7 +265,7 @@ namespace nImO
              @return The modified stream. */
             std::ostream &
             operator<<
-                (std::ostream & out)
+                (Ref(std::ostream)  out)
                 const
                 override;
 
@@ -287,10 +287,10 @@ namespace nImO
              a non-Flaw Value if extraction was successful. */
             static SpValue
             extractValue
-                (const Message &    theMessage,
-                 const int          leadByte,
-                 size_t &           position,
-                 SpValue            parentValue);
+                (CRef(Message)  theMessage,
+                 const int      leadByte,
+                 Ref(size_t)    position,
+                 SpValue        parentValue);
 
             /*! @brief Remove all entries. */
             inline void

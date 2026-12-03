@@ -93,8 +93,8 @@ nImO::ChannelStatistics::clear
 
 void
 nImO::ChannelStatistics::get
-    (int64_t &  numberOfBytes,
-     int64_t &  numberOfMessages)
+    (Ref(int64_t)   numberOfBytes,
+     Ref(int64_t)   numberOfMessages)
     const
 {
     std::lock_guard<std::mutex> guard{_lock};

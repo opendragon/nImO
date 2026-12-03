@@ -80,11 +80,11 @@ namespace nImO
              @param[in] logging @c true if the executing program is to be logged.
              @param[in] startAnnnouncer @c true if the announcer thread is to be started. */
             RegistryContext
-                (const int              argc,
-                 Ptr(Ptr(char))         argv,
-                 const std::string &    tagForLogging = ""s,
-                 const bool             logging = false,
-                 const bool             startAnnouncer = false);
+                (const int          argc,
+                 Handle(char)       argv,
+                 CRef(std::string)  tagForLogging = ""s,
+                 const bool         logging = false,
+                 const bool         startAnnouncer = false);
 
             /*! @brief The destructor. */
             ~RegistryContext
@@ -99,10 +99,10 @@ namespace nImO
              @return @c true if the announcement was constructed and sent. */
             bool
             makePortAnnouncement
-                (const IPv4Port         port,
-                 const std::string &    serviceName,
-                 const std::string &    hostName,
-                 const std::string &    dataKey);
+                (const IPv4Port     port,
+                 CRef(std::string)  serviceName,
+                 CRef(std::string)  hostName,
+                 CRef(std::string)  dataKey);
 
             /*! @brief Process any received messages on the multicast port. */
             void
@@ -133,7 +133,7 @@ namespace nImO
              @param[in,out] owner The owning object for the thread. */
             static void
             executeAnnouncer
-                (RegistryContext &  owner);
+                (Ref(RegistryContext)   owner);
 
         public :
             // Public fields.

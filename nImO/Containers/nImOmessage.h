@@ -87,7 +87,7 @@ namespace nImO
             /*! @brief The copy constructor.
             @param[in] other The object to be copied. */
             Message
-                (const Message &    other) = delete;
+                (CRef(Message)  other) = delete;
 
             /*! @brief The move constructor.
             @param[in] other The object to be moved. */
@@ -158,7 +158,7 @@ namespace nImO
             @return The updated object. */
             Message &
             operator=
-                (const Message &    other) = delete;
+                (CRef(Message)  other) = delete;
 
             /*! @brief The move assignment operator.
             @param[in] other The object to be moved.
@@ -238,14 +238,14 @@ namespace nImO
      @return The data with the sentinel appended. */
     SpStdString
     PackageMessage
-        (StdStringVector &  outVec);
+        (Ref(StdStringVector)   outVec);
 
     /*! @brief Remove the message sentinel from encoded data.
      @param[in] inString The data with the attached sentinel.
      @return The data with the sentinel removed. */
     std::string
     UnpackageMessage
-        (const std::string &    inString);
+        (CRef(std::string)  inString);
 
 } // nImO
 

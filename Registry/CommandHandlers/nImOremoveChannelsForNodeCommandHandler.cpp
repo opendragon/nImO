@@ -84,7 +84,7 @@
 nImO::RemoveChannelsForNodeCommandHandler::RemoveChannelsForNodeCommandHandler
     (SpServiceContext   owner,
      SpRegistry         theRegistry,
-     const Connection & statusConnection) :
+     CRef(Connection)   statusConnection) :
         inherited{owner, theRegistry}, _statusConnection{statusConnection}
 {
     ODL_ENTER(); //####
@@ -98,9 +98,9 @@ nImO::RemoveChannelsForNodeCommandHandler::RemoveChannelsForNodeCommandHandler
 
 bool
 nImO::RemoveChannelsForNodeCommandHandler::doIt
-    (BTCP::socket & socket,
-     const Array &  arguments,
-     std::string &  reason)
+    (Ref(BTCP::socket)  socket,
+     CRef(Array)        arguments,
+     Ref(std::string)   reason)
     const
 {
     ODL_OBJENTER(); //####

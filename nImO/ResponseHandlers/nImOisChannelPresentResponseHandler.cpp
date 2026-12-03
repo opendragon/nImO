@@ -93,7 +93,7 @@ nImO::IsChannelPresentResponseHandler::IsChannelPresentResponseHandler
 
 bool
 nImO::IsChannelPresentResponseHandler::doIt
-    (const Array &  stuff)
+    (CRef(Array)    stuff)
 {
     ODL_OBJENTER(); //####
     bool    okSoFar{false};

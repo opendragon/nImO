@@ -114,9 +114,9 @@ struct sockaddr_in6  nImO::NetworkingContext::gServiceAddressIpv6;
 #endif // defined(__APPLE__)
 
 nImO::NetworkingContext::NetworkingContext
-    (const std::string &    tagForLogging,
-     const bool             logging,
-     const int              numReservedThreads) :
+    (CRef(std::string)  tagForLogging,
+     const bool         logging,
+     const int          numReservedThreads) :
         inherited{}, _logConnection{kDefaultLogConnection}, _loggingEnabled{logging}, _statusConnection{kDefaultStatusConnection}
 {
     ODL_ENTER(); //####
@@ -400,7 +400,7 @@ nImO::NetworkingContext::report
 
 bool
 nImO::NetworkingContext::report
-    (const std::string &    stringToSend)
+    (CRef(std::string)  stringToSend)
     const
 {
     ODL_OBJENTER(); //####
@@ -433,7 +433,7 @@ nImO::NetworkingContext::report
 
 bool
 nImO::NetworkingContext::report
-    (const StdStringVector &    stringsToSend)
+    (CRef(StdStringVector)  stringsToSend)
     const
 {
     ODL_OBJENTER(); //####
@@ -479,7 +479,7 @@ nImO::NetworkingContext::setCommandPort
 
 void
 nImO::NetworkingContext::setTag
-    (const std::string &    newTag)
+    (CRef(std::string)  newTag)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(newTag); //####

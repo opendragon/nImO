@@ -90,9 +90,9 @@
  @return The node name to be used. */
 static std::string
 constructNodeNameFromOptions
-    (const std::string &            initialName,
-     const std::string &            serviceName,
-     const nImO::StdStringVector &  theOptions)
+    (CRef(std::string)              initialName,
+     CRef(std::string)              serviceName,
+     CRef(nImO::StdStringVector)    theOptions)
 {
     ODL_ENTER(); //####
     ODL_S2s(initialName, serviceName); //####
@@ -149,8 +149,8 @@ constructNodeNameFromOptions
  @return @c 0. */
 int
 main
-    (int            argc,
-     Ptr(Ptr(char)) argv)
+    (const int      argc,
+     Handle(char)   argv)
 {
     std::string             progName{*argv};
     auto                    firstArg{std::make_shared<nImO::StringArgumentDescriptor>("launcher"s, "Launcher to use"s,
@@ -685,7 +685,7 @@ main
             }
             ourContext->report("Exiting."s, false);
         }
-        catch (const std::string &  fault)
+        catch (CRef(std::string) fault)
         {
             std::cerr << "Exception: " << fault << "\n";
             exitCode = -1;

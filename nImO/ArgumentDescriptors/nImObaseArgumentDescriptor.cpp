@@ -100,9 +100,9 @@ using namespace nImO;
 #endif // defined(__APPLE__)
 
 BaseArgumentDescriptor::BaseArgumentDescriptor
-    (const std::string &    argName,
-     const std::string &    argDescription,
-     const ArgumentMode     argMode) :
+    (CRef(std::string)  argName,
+     CRef(std::string)  argDescription,
+     const ArgumentMode argMode) :
         _argDescription{argDescription}, _argMode{argMode}, _argName{argName}, _valid{true}
 {
     ODL_ENTER(); //####
@@ -112,7 +112,7 @@ BaseArgumentDescriptor::BaseArgumentDescriptor
 } // BaseArgumentDescriptor::BaseArgumentDescriptor
 
 BaseArgumentDescriptor::BaseArgumentDescriptor
-    (const BaseArgumentDescriptor & other) :
+    (CRef(BaseArgumentDescriptor)   other) :
         _argDescription{other._argDescription}, _argMode{other._argMode}, _argName{other._argName},
         _valid{other._valid}, _wasSeen{other._wasSeen}
 {
@@ -186,7 +186,7 @@ BaseArgumentDescriptor::describe
 
 char
 BaseArgumentDescriptor::identifyDelimiter
-    (const std::string &    valueToCheck)
+    (CRef(std::string)  valueToCheck)
 {
     ODL_ENTER(); //####
     ODL_S1s(valueToCheck); //####
@@ -222,7 +222,7 @@ BaseArgumentDescriptor::isExtra
 
 bool
 BaseArgumentDescriptor::isForFiles
-    (bool & isForOutput)
+    (Ref(bool)  isForOutput)
     const
 {
     ODL_OBJENTER(); //####
@@ -244,7 +244,7 @@ BaseArgumentDescriptor::isLogical
 
 nImO::ArgumentMode
 BaseArgumentDescriptor::modeFromString
-    (const std::string &    modeString)
+    (CRef(std::string)  modeString)
 {
     ODL_ENTER(); //####
     ODL_S1s(modeString); //####
@@ -266,7 +266,7 @@ BaseArgumentDescriptor::modeFromString
 
 BaseArgumentDescriptor &
 BaseArgumentDescriptor::operator=
-    (const BaseArgumentDescriptor &   other)
+    (CRef(BaseArgumentDescriptor)   other)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&other); //####
@@ -303,12 +303,12 @@ BaseArgumentDescriptor::operator=
 
 bool
 BaseArgumentDescriptor::partitionString
-    (const std::string &    inString,
+    (CRef(std::string)      inString,
      const ArgumentTypeTag  expectedTag,
      const size_t           indexOfDefaultValue,
-     std::string &          name,
-     ArgumentMode &         argMode,
-     StdStringVector &      result,
+     Ref(std::string)       name,
+     Ref(ArgumentMode)      argMode,
+     Ref(StdStringVector)   result,
      const size_t           indexOfListValue)
 {
     ODL_ENTER(); //####
@@ -446,7 +446,7 @@ BaseArgumentDescriptor::setValidity
 
 std::string
 BaseArgumentDescriptor::suffixFields
-    (const std::string &    defaultToUse)
+    (CRef(std::string)  defaultToUse)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(defaultToUse); //####
@@ -459,7 +459,7 @@ BaseArgumentDescriptor::suffixFields
 
 void
 BaseArgumentDescriptor::swap
-    (BaseArgumentDescriptor &   other)
+    (Ref(BaseArgumentDescriptor)    other)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&other); //####
@@ -582,7 +582,7 @@ nImO::ArgumentModeToDescription
 
 std::string
 nImO::ArgumentsToArgString
-    (const DescriptorVector &   arguments)
+    (CRef(DescriptorVector) arguments)
 {
     ODL_ENTER(); //####
     ODL_P1(&arguments); //####
@@ -619,9 +619,9 @@ nImO::ArgumentsToArgString
 
 void
 nImO::ArgumentsToDescriptionArray
-    (const DescriptorVector &  arguments,
-     StdStringVector &         output,
-     const size_t              minSpace)
+    (CRef(DescriptorVector) arguments,
+     Ref(StdStringVector)   output,
+     const size_t           minSpace)
 {
     ODL_ENTER(); //####
     ODL_P2(&arguments, &output); //####
@@ -697,8 +697,8 @@ nImO::ArgumentsToDescriptionArray
 
 std::string
 nImO::CombineArguments
-    (const DescriptorVector &   arguments,
-     const std::string &        sep)
+    (CRef(DescriptorVector) arguments,
+     CRef(std::string)      sep)
 {
     ODL_ENTER(); //####
     ODL_P1(&arguments); //####
@@ -722,7 +722,7 @@ nImO::CombineArguments
 
 SpBaseArgumentDescriptor
 nImO::ConvertStringToDescriptor
-    (const std::string &    inString)
+    (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
     ODL_S1s(inString); //####
@@ -779,7 +779,7 @@ nImO::ConvertStringToDescriptor
 bool
 nImO::ProcessAnArgument
     (SpBaseArgumentDescriptor   anArg,
-     const std::string &        argValue)
+     CRef(std::string)          argValue)
 {
     ODL_ENTER(); //####
     ODL_P1(anArg.get()); //####
@@ -801,9 +801,9 @@ nImO::ProcessAnArgument
 
 bool
 nImO::ProcessArguments
-    (const DescriptorVector &   arguments,
-     Option_::Parser &          parseResult,
-     std::string &              badArgs)
+    (CRef(DescriptorVector) arguments,
+     Ref(Option_::Parser)   parseResult,
+     Ref(std::string)       badArgs)
 {
     ODL_ENTER(); //####
     ODL_P3(&arguments, &parseResult, &badArgs); //####
@@ -916,7 +916,7 @@ nImO::ProcessArguments
 
 bool
 nImO::PromptForValues
-    (const DescriptorVector &   arguments)
+    (CRef(DescriptorVector) arguments)
 {
     ODL_ENTER(); //####
     ODL_P1(&arguments); //####
@@ -1005,8 +1005,8 @@ nImO::PromptForValues
 
 std::string
 nImO::ReformatString
-    (const std::string &    inString,
-     const char             typeChar)
+    (CRef(std::string)  inString,
+     const char         typeChar)
 {
     ODL_ENTER(); //####
     ODL_S1s(inString); //####

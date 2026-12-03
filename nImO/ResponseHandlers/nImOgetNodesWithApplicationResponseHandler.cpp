@@ -92,7 +92,7 @@ nImO::GetNodesWithApplicationResponseHandler::GetNodesWithApplicationResponseHan
 
 bool
 nImO::GetNodesWithApplicationResponseHandler::doIt
-    (const Array &  stuff)
+    (CRef(Array)    stuff)
 {
     ODL_OBJENTER(); //####
     bool    okSoFar{false};

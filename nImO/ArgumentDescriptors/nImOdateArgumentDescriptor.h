@@ -86,15 +86,15 @@ namespace nImO
              @param[in] argMode The mode of the command-line argument.
              @param[in] defaultValue The default value for the command-line argument. */
             DateArgumentDescriptor
-                (const std::string &    argName,
-                 const std::string &    argDescription,
-                 const ArgumentMode     argMode,
-                 const std::string &    defaultValue);
+                (CRef(std::string)  argName,
+                 CRef(std::string)  argDescription,
+                 const ArgumentMode argMode,
+                 CRef(std::string)  defaultValue);
 
             /*! @brief The copy constructor.
              @param[in] other The object to be copied. */
             DateArgumentDescriptor
-                (const DateArgumentDescriptor &  other);
+                (CRef(DateArgumentDescriptor)   other);
 
             /*! @brief The move constructor.
              @param[in] other The object to be moved. */
@@ -146,7 +146,7 @@ namespace nImO
              @return The updated object. */
             DateArgumentDescriptor &
             operator=
-                (const DateArgumentDescriptor &  other);
+                (CRef(DateArgumentDescriptor)   other);
 
             /*! @brief The move assignment operator.
              @param[in] other The object to be moved.
@@ -161,13 +161,13 @@ namespace nImO
              @return A valid descriptor or @c nullptr if the input is not recognized. */
             static SpBaseArgumentDescriptor
             parseArgString // cppcheck-suppress duplInheritedMember
-                (const std::string &    inString);
+                (CRef(std::string)  inString);
 
             /*! @brief Exchanges the contents of the object with those of other.
              @param[in,out] other The object to be swapped with. */
             void
             swap
-                (DateArgumentDescriptor &    other);
+                (Ref(DateArgumentDescriptor)    other);
 
         protected :
             // Protected methods.
@@ -202,14 +202,14 @@ namespace nImO
             @return @c true if the value was set. */
             bool
             setCurrentValue
-                (const std::string &    newValue);
+                (CRef(std::string)  newValue);
 
             /*! @brief Change the default value.
              @param[in] newValue The new default value.
              @return @c true if the value was set. */
             bool
             setDefaultValue
-                (const std::string &    newValue);
+                (CRef(std::string)  newValue);
 
             /*! @brief Set the associated variable to the default value. */
             void
@@ -230,7 +230,7 @@ namespace nImO
              otherwise. */
             bool
             validate
-                (const std::string &    value)
+                (CRef(std::string)  value)
                 override;
 
         public :

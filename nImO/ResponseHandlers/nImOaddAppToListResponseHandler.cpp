@@ -92,7 +92,7 @@ nImO::AddAppToListResponseHandler::AddAppToListResponseHandler
 
 bool
 nImO::AddAppToListResponseHandler::doIt
-    (const Array &  stuff)
+    (CRef(Array)    stuff)
 {
     ODL_OBJENTER(); //####
     bool    okSoFar{false};

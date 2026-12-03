@@ -90,8 +90,8 @@ namespace nImO
              @param[out] numberOfMessage The number of messages transferred. */
             void
             get
-                (int64_t &  numberOfBytes,
-                 int64_t &  numberOfMessages)
+                (Ref(int64_t)   numberOfBytes,
+                 Ref(int64_t)   numberOfMessages)
                 const;
 
             /*! @brief Update the statistics.

@@ -96,8 +96,8 @@ nImO::ComparisonStatus::ComparisonStatus
 
 std::ostream &
 nImO::operator<<
-    (std::ostream &                 out,
-     const nImO::ComparisonStatus & aValue)
+    (Ref(std::ostream)              out,
+     CRef(nImO::ComparisonStatus)   aValue)
 {
     ODL_ENTER(); //###
     ODL_P2(&out, &aValue); //####

@@ -78,7 +78,7 @@ namespace nImO
             /*! @brief The copy constructor.
             @param[in] other The object to be copied. */
             ChunkArray
-                (const ChunkArray & other) = delete;
+                (CRef(ChunkArray)   other) = delete;
 
             /*! @brief The move constructor.
             @param[in] other The object to be moved. */
@@ -148,7 +148,7 @@ namespace nImO
             int
             getByte
                 (const size_t   index,
-                 bool &         atEnd)
+                 Ref(bool)      atEnd)
                 const;
 
             /*! @brief Return the number of valid bytes in the buffer.
@@ -177,7 +177,7 @@ namespace nImO
             @return The updated object. */
             ChunkArray &
             operator=
-                (const ChunkArray & other) = delete;
+                (CRef(ChunkArray)   other) = delete;
 
             /*! @brief The move assignment operator.
             @param[in] other The object to be moved.
@@ -230,7 +230,7 @@ namespace nImO
             // Private fields.
 
             /*! @brief The internal buffers used to hold the assembled text. */
-            Ptr(Ptr(BufferChunk))   _buffers{nullptr};
+            Handle(BufferChunk) _buffers{nullptr};
 
             /*! @brief @c true if the buffers will have an extra byte for @c NULL termination and
             @c false otherwise. */

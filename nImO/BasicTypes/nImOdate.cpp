@@ -129,7 +129,7 @@ nImO::Date::Date
 } // nImO::Date::Date
 
 nImO::Date::Date
-    (const DateTimeBytes &  initialValue) :
+    (CRef(DateTimeBytes)    initialValue) :
         inherited{initialValue}
 {
     ODL_ENTER(); //####
@@ -138,7 +138,7 @@ nImO::Date::Date
 } // nImO::Date::Date
 
 nImO::Date::Date
-    (const Date &   other) :
+    (CRef(Date) other) :
         inherited{other}
 {
     ODL_ENTER(); //####
@@ -196,7 +196,7 @@ nImO::Date::day
 
 bool
 nImO::Date::deeplyEqualTo
-    (const Value &  other,
+    (CRef(Value)    other,
      const bool     ignoreCase)
     const
 {
@@ -219,7 +219,7 @@ nImO::Date::deeplyEqualTo
 
 std::ostream &
 nImO::Date::describe
-    (std::ostream & output)
+    (Ref(std::ostream)  output)
     const
 {
     ODL_OBJENTER(); //####
@@ -243,7 +243,7 @@ nImO::Date::enumerationType
 
 nImO::ComparisonStatus
 nImO::Date::equalTo
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -274,10 +274,10 @@ nImO::Date::equalTo
 
 nImO::SpValue
 nImO::Date::extractValue
-    (const Message &    theMessage,
-     const int          leadByte,
-     size_t &           position,
-     SpValue            parentValue)
+    (CRef(Message)  theMessage,
+     const int      leadByte,
+     Ref(size_t)    position,
+     SpValue        parentValue)
 {
     NIMO_UNUSED_VAR_(leadByte);
     ODL_ENTER(); //####
@@ -321,8 +321,8 @@ nImO::Date::extractValue
 
 nImO::Value::Extractor
 nImO::Date::getExtractionInfo
-    (DataKind & aByte,
-     DataKind & aMask)
+    (Ref(DataKind)  aByte,
+     Ref(DataKind)  aMask)
 {
     ODL_ENTER(); //####
     ODL_P2(&aByte, &aMask); //####
@@ -336,7 +336,7 @@ nImO::Date::getExtractionInfo
 
 nImO::ComparisonStatus
 nImO::Date::greaterThan
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -371,7 +371,7 @@ nImO::Date::greaterThan
 
 nImO::ComparisonStatus
 nImO::Date::greaterThanOrEqual
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -402,7 +402,7 @@ nImO::Date::greaterThanOrEqual
 
 nImO::ComparisonStatus
 nImO::Date::lessThan
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -437,7 +437,7 @@ nImO::Date::lessThan
 
 nImO::ComparisonStatus
 nImO::Date::lessThanOrEqual
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -480,7 +480,7 @@ nImO::Date::month
 
 std::ostream &
 nImO::Date::operator<<
-    (std::ostream & out)
+    (Ref(std::ostream)  out)
     const
 {
     ODL_OBJENTER(); //####
@@ -492,8 +492,8 @@ nImO::Date::operator<<
 
 void
 nImO::Date::printToStringBuffer
-    (StringBuffer & outBuffer,
-     const bool     squished)
+    (Ref(StringBuffer)  outBuffer,
+     const bool         squished)
     const
 {
     NIMO_UNUSED_VAR_(squished);
@@ -508,9 +508,9 @@ nImO::Date::printToStringBuffer
 
 void
 nImO::Date::printToStringBufferAsJSON
-    (StringBuffer & outBuffer,
-     const bool     asKey,
-     const bool     squished)
+    (Ref(StringBuffer)  outBuffer,
+     const bool         asKey,
+     const bool         squished)
     const
 {
     NIMO_UNUSED_VAR_(asKey);
@@ -526,7 +526,7 @@ nImO::Date::printToStringBufferAsJSON
 
 void
 nImO::Date::writeToMessage
-    (Message &  outMessage)
+    (Ref(Message)   outMessage)
     const
 {
     ODL_OBJENTER(); //####
@@ -573,8 +573,8 @@ nImO::ConvertDateToString
 
 bool
 nImO::GetDatePieces
-    (Date::DatePieces &     pieces,
-     const std::string &    inString,
+    (Ref(Date::DatePieces)  pieces,
+     CRef(std::string)      inString,
      Ptr(size_t)            processedLength)
 {
     // y/m/d

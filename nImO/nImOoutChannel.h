@@ -78,9 +78,9 @@ namespace nImO
              @param[in] path The path for the channel.
              @param[in] index The index of the channel. */
             OutChannel
-                (InputOutputContext &   context,
-                 const std::string &    path,
-                 const int              index = 0);
+                (Ref(InputOutputContext)    context,
+                 CRef(std::string)          path,
+                 const int                  index = 0);
 
             /*! @brief The move constructor.
              @param[in] other The object to be moved. */

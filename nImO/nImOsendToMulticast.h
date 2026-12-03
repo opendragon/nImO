@@ -75,8 +75,8 @@ namespace nImO
              @param[in] runFlag A reference to the flag that is used to stop execution.
              @param[in] theConnection The connection to listen on. */
             SendToMulticast
-                (nImO::SPservice            service,
-                 const nImO::Connection &   theConnection);
+                (nImO::SPservice        service,
+                 CRef(nImO::Connection) theConnection);
 
             /*! @brief The destructor. */
             ~SendToMulticast

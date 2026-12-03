@@ -94,7 +94,7 @@ nImO::GetKeysForAllUnconnectedChannelsResponseHandler::GetKeysForAllUnconnectedC
 
 bool
 nImO::GetKeysForAllUnconnectedChannelsResponseHandler::doIt
-    (const Array &  stuff)
+    (CRef(Array)    stuff)
 {
     ODL_OBJENTER(); //####
     bool    okSoFar{false};

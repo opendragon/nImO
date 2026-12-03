@@ -113,7 +113,7 @@ catchSignal
  the object representation as a string. */
 static int
 compareValueWithSquishedString
-    (const Value &  aValue,
+    (CRef(Value)    aValue,
      CPtr(char)     aString)
 {
     ODL_ENTER(); //####
@@ -138,7 +138,7 @@ compareValueWithSquishedString
  the object representation as a string. */
 static int
 compareValueWithString
-    (const Value &  aValue,
+    (CRef(Value)    aValue,
      CPtr(char)     aString)
 {
     ODL_ENTER(); //####
@@ -163,7 +163,7 @@ compareValueWithString
  the object representation as JSON. */
 static int
 compareValueWithSquishedStringAsJSON
-    (const Value &  aValue,
+    (CRef(Value)    aValue,
      CPtr(char)     aString)
 {
     ODL_ENTER(); //####
@@ -188,7 +188,7 @@ compareValueWithSquishedStringAsJSON
  the object representation as JSON. */
 static int
 compareValueWithStringAsJSON
-    (const Value &  aValue,
+    (CRef(Value)    aValue,
      CPtr(char)     aString)
 {
     ODL_ENTER(); //####
@@ -219,7 +219,7 @@ static int
 doTestEmptyArrayValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -289,7 +289,7 @@ static int
 doTestSingularArrayValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -364,7 +364,7 @@ static int
 doTestSmallArrayValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -448,7 +448,7 @@ static int
 doTestBigArrayValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -541,7 +541,7 @@ static int
 doTestEmptyArraySizeFunction
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -593,7 +593,7 @@ static int
 doTestNonEmptyArraySizeFunction
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -646,7 +646,7 @@ static int
 doTestEmptyArrayEmptyFunction
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -698,7 +698,7 @@ static int
 doTestNonEmptyArrayEmptyFunction
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -751,7 +751,7 @@ static int
 doTestEmptyArrayClearFunction
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -804,7 +804,7 @@ static int
 doTestNonEmptyArrayClearFunction
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -858,7 +858,7 @@ static int
 doTestEmptyArrayRandomIterator
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -910,7 +910,7 @@ static int
 doTestNonEmptyArrayRandomIterator
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -969,7 +969,7 @@ static int
 doTestClearingNonEmptyArrayUsingRandomIterator
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1039,7 +1039,7 @@ static int
 doTestEmptyMapValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1109,7 +1109,7 @@ static int
 doTestSingularLogicalMapValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1186,7 +1186,7 @@ static int
 doTestSingularIntegerMapValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1261,7 +1261,7 @@ static int
 doTestSingularStringMapValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1338,7 +1338,7 @@ static int
 doTestSmallLogicalMapValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1418,7 +1418,7 @@ static int
 doTestSmallIntegerMapValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1499,7 +1499,7 @@ static int
 doTestSmallStringMapValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1586,7 +1586,7 @@ static int
 doTestEmptyMapSizeFunction
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1638,7 +1638,7 @@ static int
 doTestNonEmptyMapSizeFunction
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1691,7 +1691,7 @@ static int
 doTestEmptyMapEmptyFunction
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1743,7 +1743,7 @@ static int
 doTestNonEmptyMapEmptyFunction
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1796,7 +1796,7 @@ static int
 doTestEmptyMapClearFunction
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1849,7 +1849,7 @@ static int
 doTestNonEmptyMapClearFunction
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1903,7 +1903,7 @@ static int
 doTestEmptyMapRandomIterator
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1955,7 +1955,7 @@ static int
 doTestNonEmptyMapRandomIterator
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2013,7 +2013,7 @@ static int
 doTestClearingNonEmptyMapUsingRandomIterator
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2082,7 +2082,7 @@ static int
 doTestSingularAddressMapValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2154,7 +2154,7 @@ static int
 doTestSmallAddressMapValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2241,7 +2241,7 @@ static int
 doTestSingularDateMapValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2313,7 +2313,7 @@ static int
 doTestSmallDateMapValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2400,7 +2400,7 @@ static int
 doTestSingularTimeMapValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2472,7 +2472,7 @@ static int
 doTestSmallTimeMapValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2559,7 +2559,7 @@ static int
 doTestEmptySetValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2629,7 +2629,7 @@ static int
 doTestSingularLogicalSetValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2704,7 +2704,7 @@ static int
 doTestSingularIntegerSetValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2779,7 +2779,7 @@ static int
 doTestSingularStringSetValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2854,7 +2854,7 @@ static int
 doTestSmallLogicalSetValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2934,7 +2934,7 @@ static int
 doTestSmallIntegerSetValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3022,7 +3022,7 @@ static int
 doTestSmallStringSetValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3110,7 +3110,7 @@ static int
 doTestEmptySetSizeFunction
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3162,7 +3162,7 @@ static int
 doTestNonEmptySetSizeFunction
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3215,7 +3215,7 @@ static int
 doTestEmptySetEmptyFunction
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3267,7 +3267,7 @@ static int
 doTestNonEmptySetEmptyFunction
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3320,7 +3320,7 @@ static int
 doTestEmptySetClearFunction
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3373,7 +3373,7 @@ static int
 doTestNonEmptySetClearFunction
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3427,7 +3427,7 @@ static int
 doTestEmptySetRandomIterator
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3479,7 +3479,7 @@ static int
 doTestNonEmptySetRandomIterator
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3539,7 +3539,7 @@ static int
 doTestClearingNonEmptySetUsingRandomIterator
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3610,7 +3610,7 @@ static int
 doTestSingularAddressSetValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3685,7 +3685,7 @@ static int
 doTestSmallAddressSetValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3769,7 +3769,7 @@ static int
 doTestSingularDateSetValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3844,7 +3844,7 @@ static int
 doTestSmallDateSetValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3930,7 +3930,7 @@ static int
 doTestSingularTimeSetValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4005,7 +4005,7 @@ static int
 doTestSmallTimeSetValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4089,7 +4089,7 @@ static int
 doTestArrayWithArrayValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4164,7 +4164,7 @@ static int
 doTestArrayWithMapValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4239,7 +4239,7 @@ static int
 doTestArrayWithSetValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4314,7 +4314,7 @@ static int
 doTestMapWithArrayValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4391,7 +4391,7 @@ static int
 doTestMapWithMapValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4468,7 +4468,7 @@ static int
 doTestMapWithSetValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4545,7 +4545,7 @@ static int
 doTestArrayWithVectorValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4616,7 +4616,7 @@ static int
 doTestMapWithVectorValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4694,7 +4694,7 @@ static int
 doTestLogicalMapValueWithIncompatibleKeys
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4775,7 +4775,7 @@ static int
 doTestIntegerMapValueWithIncompatibleKeys
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4854,7 +4854,7 @@ static int
 doTestStringMapValueWithIncompatibleKeys
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4935,7 +4935,7 @@ static int
 doTestLogicalSetValueWithIncompatibleKeys
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5014,7 +5014,7 @@ static int
 doTestIntegerSetValueWithIncompatibleKeys
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5093,7 +5093,7 @@ static int
 doTestStringSetValueWithIncompatibleKeys
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5172,7 +5172,7 @@ static int
 doTestAddressMapValueWithIncompatibleKeys
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5253,7 +5253,7 @@ static int
 doTestAddressSetValueWithIncompatibleKeys
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5332,7 +5332,7 @@ static int
 doTestDateMapValueWithIncompatibleKeys
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5413,7 +5413,7 @@ static int
 doTestDateSetValueWithIncompatibleKeys
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5492,7 +5492,7 @@ static int
 doTestTimeMapValueWithIncompatibleKeys
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5573,7 +5573,7 @@ static int
 doTestTimeSetValueWithIncompatibleKeys
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5652,7 +5652,7 @@ static int
 doTestValidArrayCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6772,7 +6772,7 @@ static int
 doTestValidLogicalMapCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7064,7 +7064,7 @@ static int
 doTestValidIntegerMapCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7342,7 +7342,7 @@ static int
 doTestValidStringMapCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7546,7 +7546,7 @@ static int
 doTestValidLogicalSetCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7838,7 +7838,7 @@ static int
 doTestValidIntegerSetCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8116,7 +8116,7 @@ static int
 doTestValidStringSetCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8320,7 +8320,7 @@ static int
 doTestInvalidArrayCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8359,7 +8359,7 @@ doTestInvalidArrayCompares
         leftValue.addValue(std::make_shared<String>());
         for (size_t ii{0}; (0 == result) && (numRightValues > ii); ++ii)
         {
-            const Value &   aRightValue{*rightValues[ii]};
+            CRef(Value) aRightValue{*rightValues[ii]};
 
             status = leftValue.lessThan(aRightValue);
             if (status.isValid())
@@ -8440,7 +8440,7 @@ static int
 doTestInvalidLogicalMapCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8476,7 +8476,7 @@ doTestInvalidLogicalMapCompares
         leftValue.addValue(std::make_shared<Logical>(true), std::make_shared<String>("true"));
         for (size_t ii{0}; (0 == result) && (numRightValues > ii); ++ii)
         {
-            const Value &   aRightValue{*rightValues[ii]};
+            CRef(Value) aRightValue{*rightValues[ii]};
 
             status = leftValue.lessThan(aRightValue);
             if (status.isValid())
@@ -8557,7 +8557,7 @@ static int
 doTestInvalidIntegerMapCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8593,7 +8593,7 @@ doTestInvalidIntegerMapCompares
         leftValue.addValue(std::make_shared<Integer>(12), std::make_shared<Double>(1234.5));
         for (size_t ii{0}; (0 == result) && (numRightValues > ii); ++ii)
         {
-            const Value &   aRightValue{*rightValues[ii]};
+            CRef(Value) aRightValue{*rightValues[ii]};
 
             status = leftValue.lessThan(aRightValue);
             if (status.isValid())
@@ -8674,7 +8674,7 @@ static int
 doTestInvalidStringMapCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8711,7 +8711,7 @@ doTestInvalidStringMapCompares
         leftValue.addValue(std::make_shared<String>("ghi"), std::make_shared<String>("789"));
         for (size_t ii{0}; (0 == result) && (numRightValues > ii); ++ii)
         {
-            const Value &   aRightValue{*rightValues[ii]};
+            CRef(Value) aRightValue{*rightValues[ii]};
 
             status = leftValue.lessThan(aRightValue);
             if (status.isValid())
@@ -8792,7 +8792,7 @@ static int
 doTestInvalidLogicalSetCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8828,7 +8828,7 @@ doTestInvalidLogicalSetCompares
         leftValue.addValue(std::make_shared<Logical>(true));
         for (size_t ii{0}; (0 == result) && (numRightValues > ii); ++ii)
         {
-            const Value &   aRightValue{*rightValues[ii]};
+            CRef(Value) aRightValue{*rightValues[ii]};
 
             status = leftValue.lessThan(aRightValue);
             if (status.isValid())
@@ -8909,7 +8909,7 @@ static int
 doTestInvalidIntegerSetCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -8945,7 +8945,7 @@ doTestInvalidIntegerSetCompares
         leftValue.addValue(std::make_shared<Integer>(12));
         for (size_t ii{0}; (0 == result) && (numRightValues > ii); ++ii)
         {
-            const Value &   aRightValue{*rightValues[ii]};
+            CRef(Value) aRightValue{*rightValues[ii]};
 
             status = leftValue.lessThan(aRightValue);
             if (status.isValid())
@@ -9026,7 +9026,7 @@ static int
 doTestInvalidStringSetCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9063,7 +9063,7 @@ doTestInvalidStringSetCompares
         leftValue.addValue(std::make_shared<String>("ghi"));
         for (size_t ii{0}; (0 == result) && (numRightValues > ii); ++ii)
         {
-            const Value &   aRightValue{*rightValues[ii]};
+            CRef(Value) aRightValue{*rightValues[ii]};
 
             status = leftValue.lessThan(aRightValue);
             if (status.isValid())
@@ -9144,7 +9144,7 @@ static int
 doTestValidAddressMapCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9373,7 +9373,7 @@ static int
 doTestValidAddressSetCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9602,7 +9602,7 @@ static int
 doTestInvalidAddressMapCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9639,7 +9639,7 @@ doTestInvalidAddressMapCompares
         leftValue.addValue(std::make_shared<Address>(0x5678ABCD), std::make_shared<Double>(1234.5));
         for (size_t ii{0}; (0 == result) && (numRightValues > ii); ++ii)
         {
-            const Value &   aRightValue{*rightValues[ii]};
+            CRef(Value) aRightValue{*rightValues[ii]};
 
             status = leftValue.lessThan(aRightValue);
             if (status.isValid())
@@ -9720,7 +9720,7 @@ static int
 doTestInvalidAddressSetCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -9757,7 +9757,7 @@ doTestInvalidAddressSetCompares
         leftValue.addValue(std::make_shared<Address>(0x5678ABCD));
         for (size_t ii{0}; (0 == result) && (numRightValues > ii); ++ii)
         {
-            const Value &   aRightValue{*rightValues[ii]};
+            CRef(Value) aRightValue{*rightValues[ii]};
 
             status = leftValue.lessThan(aRightValue);
             if (status.isValid())
@@ -9838,7 +9838,7 @@ static int
 doTestValidDateMapCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -10074,7 +10074,7 @@ static int
 doTestValidDateSetCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -10310,7 +10310,7 @@ static int
 doTestInvalidDateMapCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -10347,7 +10347,7 @@ doTestInvalidDateMapCompares
         leftValue.addValue(std::make_shared<Date>(MakeDateValue(3, 4, 5)), std::make_shared<Double>(1234.5));
         for (size_t ii{0}; (0 == result) && (numRightValues > ii); ++ii)
         {
-            const Value &   aRightValue{*rightValues[ii]};
+            CRef(Value) aRightValue{*rightValues[ii]};
 
             status = leftValue.lessThan(aRightValue);
             if (status.isValid())
@@ -10428,7 +10428,7 @@ static int
 doTestInvalidDateSetCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -10465,7 +10465,7 @@ doTestInvalidDateSetCompares
         leftValue.addValue(std::make_shared<Date>(MakeDateValue(3, 4, 5)));
         for (size_t ii{0}; (0 == result) && (numRightValues > ii); ++ii)
         {
-            const Value &   aRightValue{*rightValues[ii]};
+            CRef(Value) aRightValue{*rightValues[ii]};
 
             status = leftValue.lessThan(aRightValue);
             if (status.isValid())
@@ -10546,7 +10546,7 @@ static int
 doTestValidTimeMapCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -10782,7 +10782,7 @@ static int
 doTestValidTimeSetCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -11018,7 +11018,7 @@ static int
 doTestInvalidTimeMapCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -11055,7 +11055,7 @@ doTestInvalidTimeMapCompares
         leftValue.addValue(std::make_shared<Time>(MakeTimeValue(3, 4, 5, 6)), std::make_shared<Double>(1234.5));
         for (size_t ii{0}; (0 == result) && (numRightValues > ii); ++ii)
         {
-            const Value &   aRightValue{*rightValues[ii]};
+            CRef(Value) aRightValue{*rightValues[ii]};
 
             status = leftValue.lessThan(aRightValue);
             if (status.isValid())
@@ -11136,7 +11136,7 @@ static int
 doTestInvalidTimeSetCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -11173,7 +11173,7 @@ doTestInvalidTimeSetCompares
         leftValue.addValue(std::make_shared<Time>(MakeTimeValue(3, 4, 5, 6)));
         for (size_t ii{0}; (0 == result) && (numRightValues > ii); ++ii)
         {
-            const Value &   aRightValue{*rightValues[ii]};
+            CRef(Value) aRightValue{*rightValues[ii]};
 
             status = leftValue.lessThan(aRightValue);
             if (status.isValid())
@@ -11254,7 +11254,7 @@ static int
 doTestArrayIndices
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -11372,7 +11372,7 @@ static int
 doTestLogicalMapSearches
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -11484,7 +11484,7 @@ static int
 doTestIntegerMapSearches
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -11596,7 +11596,7 @@ static int
 doTestStringMapSearches
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -11742,7 +11742,7 @@ static int
 doTestLogicalSetSearches
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -11835,7 +11835,7 @@ static int
 doTestIntegerSetSearches
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -11928,7 +11928,7 @@ static int
 doTestStringSetSearches
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -12039,7 +12039,7 @@ static int
 doTestAddressMapSearches
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -12151,7 +12151,7 @@ static int
 doTestAddressSetSearches
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -12244,7 +12244,7 @@ static int
 doTestDateMapSearches
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -12358,7 +12358,7 @@ static int
 doTestDateSetSearches
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -12453,7 +12453,7 @@ static int
 doTestTimeMapSearches
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -12567,7 +12567,7 @@ static int
 doTestTimeSetSearches
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -12662,7 +12662,7 @@ static int
 doTestEmptyArrayValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -12732,7 +12732,7 @@ static int
 doTestSingularArrayValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -12807,7 +12807,7 @@ static int
 doTestSmallArrayValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -12891,7 +12891,7 @@ static int
 doTestBigArrayValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -12981,7 +12981,7 @@ static int
 doTestEmptyMapValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -13051,7 +13051,7 @@ static int
 doTestSingularLogicalMapValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -13128,7 +13128,7 @@ static int
 doTestSingularIntegerMapValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -13203,7 +13203,7 @@ static int
 doTestSingularStringMapValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -13280,7 +13280,7 @@ static int
 doTestSmallLogicalMapValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -13360,7 +13360,7 @@ static int
 doTestSmallIntegerMapValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -13441,7 +13441,7 @@ static int
 doTestSmallStringMapValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -13528,7 +13528,7 @@ static int
 doTestSingularAddressMapValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -13605,7 +13605,7 @@ static int
 doTestSmallAddressMapValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -13692,7 +13692,7 @@ static int
 doTestSingularDateMapValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -13769,7 +13769,7 @@ static int
 doTestSmallDateMapValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -13856,7 +13856,7 @@ static int
 doTestSingularTimeMapValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -13933,7 +13933,7 @@ static int
 doTestSmallTimeMapValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -14020,7 +14020,7 @@ static int
 doTestEmptySetValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -14090,7 +14090,7 @@ static int
 doTestSingularLogicalSetValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -14165,7 +14165,7 @@ static int
 doTestSingularIntegerSetValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -14240,7 +14240,7 @@ static int
 doTestSingularStringSetValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -14315,7 +14315,7 @@ static int
 doTestSmallLogicalSetValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -14395,7 +14395,7 @@ static int
 doTestSmallIntegerSetValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -14483,7 +14483,7 @@ static int
 doTestSmallStringSetValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -14571,7 +14571,7 @@ static int
 doTestSingularAddressSetValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -14646,7 +14646,7 @@ static int
 doTestSmallAddressSetValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -14730,7 +14730,7 @@ static int
 doTestSingularDateSetValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -14805,7 +14805,7 @@ static int
 doTestSmallDateSetValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -14889,7 +14889,7 @@ static int
 doTestSingularTimeSetValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -14964,7 +14964,7 @@ static int
 doTestSmallTimeSetValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -15048,7 +15048,7 @@ static int
 doTestArrayWithArrayValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -15123,7 +15123,7 @@ static int
 doTestArrayWithMapValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -15198,7 +15198,7 @@ static int
 doTestArrayWithSetValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -15273,7 +15273,7 @@ static int
 doTestMapWithArrayValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -15350,7 +15350,7 @@ static int
 doTestMapWithMapValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -15427,7 +15427,7 @@ static int
 doTestMapWithSetValueAsJSON
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -15504,7 +15504,7 @@ static int
 doTestKeysFromMapWithLogicalKeys
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -15587,7 +15587,7 @@ static int
 doTestKeysFromMapWithIntegerKeys
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -15670,7 +15670,7 @@ static int
 doTestKeysFromMapWithAddressKeys
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -15753,7 +15753,7 @@ static int
 doTestKeysFromMapWithStringKeys
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -15836,7 +15836,7 @@ static int
 doTestKeysFromMapWithDateKeys
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -15919,7 +15919,7 @@ static int
 doTestKeysFromMapWithTimeKeys
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -16002,7 +16002,7 @@ static int
 doTestEmptyVectorValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -16072,7 +16072,7 @@ static int
 doTestSingularVectorValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -16147,7 +16147,7 @@ static int
 doTestSmallVectorValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -16228,7 +16228,7 @@ static int
 doTestBigVectorValue
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -16321,7 +16321,7 @@ static int
 doTestEmptyVectorSizeFunction
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -16373,7 +16373,7 @@ static int
 doTestNonEmptyVectorSizeFunction
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -16426,7 +16426,7 @@ static int
 doTestEmptyVectorEmptyFunction
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -16478,7 +16478,7 @@ static int
 doTestNonEmptyVectorEmptyFunction
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -16531,7 +16531,7 @@ static int
 doTestEmptyVectorClearFunction
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -16584,7 +16584,7 @@ static int
 doTestNonEmptyVectorClearFunction
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -16638,7 +16638,7 @@ static int
 doTestEmptyVectorRandomIterator
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -16690,7 +16690,7 @@ static int
 doTestNonEmptyVectorRandomIterator
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -16748,7 +16748,7 @@ static int
 doTestClearingNonEmptyVectorUsingRandomIterator
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -16817,7 +16817,7 @@ static int
 doTestLogicalVectorValueWithIncompatibleElements
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -16896,7 +16896,7 @@ static int
 doTestIntegerVectorValueWithIncompatibleElements
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -16975,7 +16975,7 @@ static int
 doTestStringVectorValueWithIncompatibleElements
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -17054,7 +17054,7 @@ static int
 doTestAddressVectorValueWithIncompatibleElements
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -17133,7 +17133,7 @@ static int
 doTestDateVectorValueWithIncompatibleElements
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -17212,7 +17212,7 @@ static int
 doTestTimeVectorValueWithIncompatibleElements
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -17291,7 +17291,7 @@ static int
 doTestDoubleVectorValueWithIncompatibleElements
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -17370,7 +17370,7 @@ static int
 doTestValidVectorCompares
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -18492,7 +18492,7 @@ doTestValidVectorCompares
 int
 main
     (int            argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     std::string progName{*argv};
     int         result{1};
@@ -19256,7 +19256,7 @@ main
             ODL_LOG("! (0 < --argc)"); //####
         }
     }
-    catch (const std::string &  fault)
+    catch (CRef(std::string) fault)
     {
         std::cerr << "Exception: " << fault << "\n";
         result = -1;

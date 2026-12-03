@@ -85,12 +85,12 @@
 #endif // defined(__APPLE__)
 
 nImO::ServiceContext::ServiceContext
-    (const int              argc,
-     Ptr(Ptr(char))         argv,
-     const std::string &    tagForLogging,
-     const bool             logging,
-     const bool             startBrowser,
-     const std::string &    nodeName) :
+    (const int          argc,
+     Handle(char)       argv,
+     CRef(std::string)  tagForLogging,
+     const bool         logging,
+     const bool         startBrowser,
+     CRef(std::string)  nodeName) :
         inherited{tagForLogging, logging, startBrowser}, _acceptor{*getService()},
         _commandLine{std::make_shared<Array>()}, _keepGoing{true}, _nodeName{nodeName}
 {
@@ -129,8 +129,8 @@ nImO::ServiceContext::~ServiceContext
 
 bool
 nImO::ServiceContext::addHandler
-    (const std::string &    commandName,
-     SpCommandHandler       theHandler)
+    (CRef(std::string)  commandName,
+     SpCommandHandler   theHandler)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(commandName); //####
@@ -150,8 +150,8 @@ nImO::ServiceContext::addHandler
 
 void
 nImO::ServiceContext::addStandardHandlers
-    (SpServiceContext       context,
-     const SimpleLambda &   stopCallback)
+    (SpServiceContext   context,
+     CRef(SimpleLambda) stopCallback)
 {
     ODL_ENTER(); //####
     ODL_P1(context.get()); //####
@@ -271,7 +271,7 @@ nImO::ServiceContext::getCommandConnection
 
 nImO::SpCommandHandler
 nImO::ServiceContext::getHandler
-    (const std::string &    commandName)
+    (CRef(std::string)  commandName)
     const
 {
     ODL_OBJENTER(); //####
@@ -292,7 +292,7 @@ nImO::ServiceContext::getHandler
 void
 nImO::ServiceContext::handleAccept
     (SpCommandSession   newSession,
-     const BSErr &      error)
+     CRef(BSErr)        error)
 {
     ODL_OBJENTER(); //####
     ODL_P1(newSession.get()); //####
@@ -355,7 +355,7 @@ nImO::ServiceContext::handleAccept
 
 bool
 nImO::ServiceContext::removeHandler
-    (const std::string &    commandName)
+    (CRef(std::string)  commandName)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(commandName); //####

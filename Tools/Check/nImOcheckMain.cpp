@@ -91,8 +91,8 @@
  @return @c 0 if the Registry is detected and non-@c 0 otherwise. */
 int
 main
-    (int            argc,
-     Ptr(Ptr(char)) argv)
+    (const int      argc,
+     Handle(char)   argv)
 {
     std::string             progName{*argv};
     nImO::DescriptorVector  argumentList;
@@ -127,7 +127,7 @@ main
             }
             ourContext->report("Exiting."s, false);
         }
-        catch (const std::string &  fault)
+        catch (CRef(std::string) fault)
         {
             std::cerr << "Exception: " << fault << "\n";
             exitCode = -1;

@@ -82,9 +82,9 @@ namespace nImO
              @param[in] logging @c true if the executing program is to be logged.
              @param[in] numReservedThreads The number of threads which the application will need for itself. */
             NetworkingContext // cppcheck-suppress noExplicitConstructor
-                (const std::string &    tagForLogging = ""s,
-                 const bool             logging = false,
-                 const int              numReservedThreads = 0);
+                (CRef(std::string)  tagForLogging = ""s,
+                 const bool         logging = false,
+                 const int          numReservedThreads = 0);
 
             /*! @brief The destructor. */
             ~NetworkingContext
@@ -163,7 +163,7 @@ namespace nImO
              @return @c true if the message was successfully logged. */
             bool
             report
-                (const std::string &    stringToSend)
+                (CRef(std::string)  stringToSend)
                 const;
 
             /*! @brief Log a message.
@@ -171,14 +171,14 @@ namespace nImO
              @return @c true if the message was successfully logged. */
             bool
             report
-                (const StdStringVector &    stringsToSend)
+                (CRef(StdStringVector)  stringsToSend)
                 const;
 
             /*! @brief Set the symbolic name for the current process.
              @param[in] newTag The symbolic name for the current process. */
             void
             setTag
-                (const std::string &    newTag);
+                (CRef(std::string)  newTag);
 
         protected :
             // Protected methods.

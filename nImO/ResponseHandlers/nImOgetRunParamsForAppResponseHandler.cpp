@@ -92,7 +92,7 @@ nImO::GetRunParamsForAppResponseHandler::GetRunParamsForAppResponseHandler
 
 bool
 nImO::GetRunParamsForAppResponseHandler::doIt
-    (const Array &  stuff)
+    (CRef(Array)    stuff)
 {
     ODL_OBJENTER(); //####
     bool    okSoFar{false};

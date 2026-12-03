@@ -83,7 +83,7 @@ namespace nImO
             /*! @brief The copy constructor.
              @param[in] other The object to be copied. */
             StringBuffer
-                (const StringBuffer &   other) = delete;
+                (CRef(StringBuffer) other) = delete;
 
             /*! @brief The move constructor.
              @param[in] other The object to be moved. */
@@ -103,7 +103,7 @@ namespace nImO
              @return The StringBuffer object so that cascading can be done. */
             StringBuffer &
             addBuffer
-                (StringBuffer & inBuffer);
+                (Ref(StringBuffer)  inBuffer);
 
             /*! @brief Add a sequence of bytes to the buffer.
              @param[in] inBytes The bytes to be added.
@@ -151,8 +151,8 @@ namespace nImO
              @return The StringBuffer object so that cascading can be done. */
             StringBuffer &
             addString
-                (const std::string &    aString,
-                 const bool             addQuotes = false);
+                (CRef(std::string)  aString,
+                 const bool         addQuotes = false);
 
             /*! @brief Add a horizontal tab character to the buffer.
              @return The StringBuffer object so that cascading can be done. */
@@ -178,7 +178,7 @@ namespace nImO
             inline int
             getChar
                 (const size_t   index,
-                 bool &         atEnd)
+                 Ref(bool)      atEnd)
                 const
             {
                 return inherited::getByte(index, atEnd);
@@ -189,7 +189,7 @@ namespace nImO
              @return The updated object. */
             StringBuffer &
             operator=
-                (const StringBuffer &   other) = delete;
+                (CRef(StringBuffer) other) = delete;
 
             /*! @brief The move assignment operator.
              @param[in] other The object to be moved.
@@ -201,13 +201,13 @@ namespace nImO
 
             friend std::istream &
             operator>>
-                (std::istream & in,
-                 StringBuffer & aBuffer);
+                (Ref(std::istream)  in,
+                 Ref(StringBuffer)  aBuffer);
 
             friend std::ostream &
             operator<<
-                (std::ostream &         out,
-                 const StringBuffer &   aBuffer);
+                (Ref(std::ostream)  out,
+                 CRef(StringBuffer) aBuffer);
 
             /*! @brief 'Eat' white space at the current position.
              @param[in,out] position The location in the buffer to start at.
@@ -215,9 +215,9 @@ namespace nImO
              @param[in, out] atEnd @c true if the final position is at the end of the buffer. */
             void
             skipOverWhiteSpace
-                (size_t &   position,
-                 int &      aChar,
-                 bool &     atEnd)
+                (Ref(size_t)    position,
+                 Ref(int)       aChar,
+                 Ref(bool)      atEnd)
                 const;
 
         protected :
@@ -251,8 +251,8 @@ namespace nImO
      @return The modified stream. */
     std::istream &
     operator>>
-        (std::istream & in,
-         StringBuffer & aBuffer);
+        (Ref(std::istream)  in,
+         Ref(StringBuffer)  aBuffer);
 
     /*! @brief Insert a readable version of the buffer into an
      output stream.
@@ -261,8 +261,8 @@ namespace nImO
      @return The modified stream. */
     std::ostream &
     operator<<
-        (std::ostream &         out,
-         const StringBuffer &   aBuffer);
+        (Ref(std::ostream)  out,
+         CRef(StringBuffer) aBuffer);
 
 } // nImO
 

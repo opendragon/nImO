@@ -111,7 +111,7 @@ namespace nImO
             /*! @brief The copy constructor.
              @param[in] other The object to be copied. */
             Context
-                (const Context &  other) = delete;
+                (CRef(Context)  other) = delete;
 
             /*! @brief The move constructor.
              @param[in] other The object to be moved. */
@@ -138,7 +138,7 @@ namespace nImO
              @return The updated object. */
             Context &
             operator=
-                (const Context &  other) = delete;
+                (CRef(Context)  other) = delete;
 
             /*! @brief The move assignment operator.
              @param[in] other The object to be moved.

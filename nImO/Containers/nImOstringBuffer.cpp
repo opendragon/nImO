@@ -173,7 +173,7 @@ nImO::StringBuffer::addBool
 
 nImO::StringBuffer &
 nImO::StringBuffer::addBuffer
-    (StringBuffer & inBuffer)
+    (Ref(StringBuffer)  inBuffer)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&inBuffer); //####
@@ -238,8 +238,8 @@ nImO::StringBuffer::addString
 
 nImO::StringBuffer &
 nImO::StringBuffer::addString
-    (const std::string &    aString,
-     const bool             addQuotes)
+    (CRef(std::string)  aString,
+     const bool         addQuotes)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(aString); //####
@@ -489,9 +489,9 @@ nImO::StringBuffer::processCharacters
 
 void
 nImO::StringBuffer::skipOverWhiteSpace
-    (size_t &   position,
-     int &      aChar,
-     bool &     atEnd)
+    (Ref(size_t)    position,
+     Ref(int)       aChar,
+     Ref(bool)      atEnd)
     const
 {
     ODL_OBJENTER(); //####
@@ -540,8 +540,8 @@ nImO::StringBuffer::skipOverWhiteSpace
 
 std::istream &
 nImO::operator>>
-    (std::istream & in,
-     StringBuffer & aBuffer)
+    (Ref(std::istream)  in,
+     Ref(StringBuffer)  aBuffer)
 {
     ODL_ENTER(); //###
     ODL_P2(&in, &aBuffer); //####
@@ -557,8 +557,8 @@ nImO::operator>>
 
 std::ostream &
 nImO::operator<<
-    (std::ostream &             out,
-     const nImO::StringBuffer & aBuffer)
+    (Ref(std::ostream)          out,
+     CRef(nImO::StringBuffer)   aBuffer)
 {
     ODL_ENTER(); //###
     ODL_P2(&out, &aBuffer); //####

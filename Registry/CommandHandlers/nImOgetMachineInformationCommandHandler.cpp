@@ -99,9 +99,9 @@ nImO::GetMachineInformationCommandHandler::GetMachineInformationCommandHandler
 
 bool
 nImO::GetMachineInformationCommandHandler::doIt
-    (BTCP::socket & socket,
-     const Array &  arguments,
-     std::string &  reason)
+    (Ref(BTCP::socket)  socket,
+     CRef(Array)        arguments,
+     Ref(std::string)   reason)
     const
 {
     NIMO_UNUSED_VAR_(arguments);
@@ -123,7 +123,7 @@ nImO::GetMachineInformationCommandHandler::doIt
 
             if (statusWithInfo.first.first)
             {
-                MachineInfo &   theInfo{statusWithInfo.second};
+                Ref(MachineInfo)   theInfo{statusWithInfo.second};
                 auto            infoArray{std::make_shared<Array>()};
 
                 infoArray->addValue(std::make_shared<Logical>(theInfo._found));

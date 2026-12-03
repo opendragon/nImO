@@ -92,7 +92,7 @@ nImO::AddOutputChannelResponseHandler::AddOutputChannelResponseHandler
 
 bool
 nImO::AddOutputChannelResponseHandler::doIt
-    (const Array &  stuff)
+    (CRef(Array)    stuff)
 {
     ODL_OBJENTER(); //####
     bool    okSoFar{false};

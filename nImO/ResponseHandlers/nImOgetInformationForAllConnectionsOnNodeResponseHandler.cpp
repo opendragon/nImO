@@ -94,7 +94,7 @@ nImO::GetInformationForAllConnectionsOnNodeResponseHandler::GetInformationForAll
 
 bool
 nImO::GetInformationForAllConnectionsOnNodeResponseHandler::doIt
-    (const Array &  stuff)
+    (CRef(Array)    stuff)
 {
     ODL_OBJENTER(); //####
     bool    okSoFar{false};

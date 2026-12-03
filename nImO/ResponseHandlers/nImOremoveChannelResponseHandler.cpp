@@ -92,7 +92,7 @@ nImO::RemoveChannelResponseHandler::RemoveChannelResponseHandler
 
 bool
 nImO::RemoveChannelResponseHandler::doIt
-    (const Array &  stuff)
+    (CRef(Array)    stuff)
 {
     ODL_OBJENTER(); //####
     bool    okSoFar{false};

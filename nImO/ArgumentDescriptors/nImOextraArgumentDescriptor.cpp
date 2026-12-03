@@ -81,8 +81,8 @@ using namespace nImO;
 #endif // defined(__APPLE__)
 
 ExtraArgumentDescriptor::ExtraArgumentDescriptor
-    (const std::string &    argName,
-     const std::string &    argDescription) :
+    (CRef(std::string)  argName,
+     CRef(std::string)  argDescription) :
         inherited{argName, argDescription, ArgumentMode::Optional}
 {
     ODL_ENTER(); //####
@@ -91,7 +91,7 @@ ExtraArgumentDescriptor::ExtraArgumentDescriptor
 } // ExtraArgumentDescriptor::ExtraArgumentDescriptor
 
 ExtraArgumentDescriptor::ExtraArgumentDescriptor
-    (const ExtraArgumentDescriptor &    other) :
+    (CRef(ExtraArgumentDescriptor)  other) :
         inherited{other}
 {
     ODL_ENTER(); //####
@@ -190,7 +190,7 @@ ExtraArgumentDescriptor::isExtra
 
 ExtraArgumentDescriptor &
 ExtraArgumentDescriptor::operator=
-    (const ExtraArgumentDescriptor &    other)
+    (CRef(ExtraArgumentDescriptor)  other)
 {
     if (this != &other)
     {
@@ -218,7 +218,7 @@ ExtraArgumentDescriptor::operator=
 
 SpBaseArgumentDescriptor
 ExtraArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
-    (const std::string &    inString)
+    (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
     ODL_S1s(inString); //####
@@ -248,7 +248,7 @@ ExtraArgumentDescriptor::setToDefaultValue
 
 void
 ExtraArgumentDescriptor::swap
-    (ExtraArgumentDescriptor &  other)
+    (Ref(ExtraArgumentDescriptor)   other)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&other); //####
@@ -269,7 +269,7 @@ ExtraArgumentDescriptor::toString
 
 bool
 ExtraArgumentDescriptor::validate
-    (const std::string &    value)
+    (CRef(std::string)  value)
 {
     NIMO_UNUSED_VAR_(value);
     ODL_OBJENTER(); //####

@@ -92,7 +92,7 @@ nImO::GetNumberOfInputChannelsOnNodeResponseHandler::GetNumberOfInputChannelsOnN
 
 bool
 nImO::GetNumberOfInputChannelsOnNodeResponseHandler::doIt
-    (const Array &  stuff)
+    (CRef(Array)    stuff)
 {
     ODL_OBJENTER(); //####
     bool    okSoFar{false};

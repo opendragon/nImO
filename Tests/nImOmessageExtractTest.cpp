@@ -112,10 +112,10 @@ catchSignal
  @return Zero on success and non-zero on failure. */
 static int
 extractValueAndCheck
-    (Message &      stuff,
+    (Ref(Message)   stuff,
      CPtr(DataKind) insertedContents,
      const size_t   insertedSize,
-     const Value &  expectedValue)
+     CRef(Value)    expectedValue)
 {
     ODL_ENTER(); //####
     ODL_P3(&stuff, insertedContents, &expectedValue); //####
@@ -202,7 +202,7 @@ static int
 doTestExtractEmptyMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -305,7 +305,7 @@ static int
 doTestExtractLogicalMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -387,7 +387,7 @@ static int
 doTestExtractTinyIntegerMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -489,7 +489,7 @@ static int
 doTestExtractSmallIntegerMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -573,7 +573,7 @@ static int
 doTestExtractMediumIntegerMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -659,7 +659,7 @@ static int
 doTestExtractBigIntegerMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -747,7 +747,7 @@ static int
 doTestExtractEmptyStringMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -810,7 +810,7 @@ static int
 doTestExtractShortStringMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -876,7 +876,7 @@ static int
 doTestExtractMediumStringMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -961,7 +961,7 @@ static int
 doTestExtractEmptyBlobMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1024,7 +1024,7 @@ static int
 doTestExtractSmallBlobMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1095,7 +1095,7 @@ static int
 doTestExtractMediumBlobMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1191,7 +1191,7 @@ static int
 doTestExtractSingleDoubleMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1283,7 +1283,7 @@ static int
 doTestExtractAddressMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1349,7 +1349,7 @@ static int
 doTestExtractDateMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1416,7 +1416,7 @@ static int
 doTestExtractTimeMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1483,7 +1483,7 @@ static int
 doTestExtractEmptyArrayMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1550,7 +1550,7 @@ static int
 doTestExtractEmptyMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1617,7 +1617,7 @@ static int
 doTestExtractEmptySetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1684,7 +1684,7 @@ static int
 doTestExtractArrayWithOneLogicalMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1760,7 +1760,7 @@ static int
 doTestExtractArrayWithOneIntegerMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1836,7 +1836,7 @@ static int
 doTestExtractArrayWithOneDoubleMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1917,7 +1917,7 @@ static int
 doTestExtractArrayWithOneStringMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1994,7 +1994,7 @@ static int
 doTestExtractArrayWithOneBlobMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2071,7 +2071,7 @@ static int
 doTestExtractArrayWithOneArrayMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2152,7 +2152,7 @@ static int
 doTestExtractArrayWithOneMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2233,7 +2233,7 @@ static int
 doTestExtractArrayWithOneSetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2314,7 +2314,7 @@ static int
 doTestExtractArrayWithOneAddressMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2394,7 +2394,7 @@ static int
 doTestExtractArrayWithOneDateMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2475,7 +2475,7 @@ static int
 doTestExtractArrayWithOneTimeMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2556,7 +2556,7 @@ static int
 doTestExtractArrayWithTwoLogicalsMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2636,7 +2636,7 @@ static int
 doTestExtractArrayWithTwoIntegersMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2716,7 +2716,7 @@ static int
 doTestExtractArrayWithTwoDoublesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2802,7 +2802,7 @@ static int
 doTestExtractArrayWithTwoStringsMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2884,7 +2884,7 @@ static int
 doTestExtractArrayWithTwoBlobsMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2966,7 +2966,7 @@ static int
 doTestExtractArrayWithTwoArraysMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3056,7 +3056,7 @@ static int
 doTestExtractArrayWithTwoMapsMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3146,7 +3146,7 @@ static int
 doTestExtractArrayWithTwoSetsMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3236,7 +3236,7 @@ static int
 doTestExtractArrayWithOneArrayOneMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3326,7 +3326,7 @@ static int
 doTestExtractArrayWithOneMapOneSetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3416,7 +3416,7 @@ static int
 doTestExtractArrayWithOneSetOneArrayMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3506,7 +3506,7 @@ static int
 doTestExtractArrayWithManyDoublesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3759,7 +3759,7 @@ static int
 doTestExtractArrayWithTwoAddressesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3847,7 +3847,7 @@ static int
 doTestExtractArrayWithTwoDatesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3937,7 +3937,7 @@ static int
 doTestExtractArrayWithTwoTimesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4027,7 +4027,7 @@ static int
 doTestExtractArrayWithOneDateOneTimeMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4117,7 +4117,7 @@ static int
 doTestExtractLogicalMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4196,7 +4196,7 @@ static int
 doTestExtractIntegerMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4275,7 +4275,7 @@ static int
 doTestExtractStringMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4355,7 +4355,7 @@ static int
 doTestExtractLogicalSetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4431,7 +4431,7 @@ static int
 doTestExtractIntegerSetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4507,7 +4507,7 @@ static int
 doTestExtractStdStringSetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4584,7 +4584,7 @@ static int
 doTestExtractAddressMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4667,7 +4667,7 @@ static int
 doTestExtractAddressSetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4747,7 +4747,7 @@ static int
 doTestExtractDateMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4831,7 +4831,7 @@ static int
 doTestExtractDateSetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4912,7 +4912,7 @@ static int
 doTestExtractTimeMapMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -4996,7 +4996,7 @@ static int
 doTestExtractTimeSetMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5077,7 +5077,7 @@ static int
 doTestExtractMessageWithArrayWithRangeOfIntegers
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5417,7 +5417,7 @@ static int
 doTestExtractEmptyVectorMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5484,7 +5484,7 @@ static int
 doTestExtractVectorWithOneLogicalMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5560,7 +5560,7 @@ static int
 doTestExtractVectorWithOneIntegerMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5636,7 +5636,7 @@ static int
 doTestExtractVectorWithOneDoubleMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5717,7 +5717,7 @@ static int
 doTestExtractVectorWithOneStringMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5794,7 +5794,7 @@ static int
 doTestExtractVectorWithOneAddressMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5874,7 +5874,7 @@ static int
 doTestExtractVectorWithOneDateMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -5955,7 +5955,7 @@ static int
 doTestExtractVectorWithOneTimeMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6036,7 +6036,7 @@ static int
 doTestExtractVectorWithOneBlobMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6113,7 +6113,7 @@ static int
 doTestExtractVectorWithTwoLogicalsMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6193,7 +6193,7 @@ static int
 doTestExtractVectorWithTwoIntegersMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6273,7 +6273,7 @@ static int
 doTestExtractVectorWithTwoDoublesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6359,7 +6359,7 @@ static int
 doTestExtractVectorWithTwoStringsMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6441,7 +6441,7 @@ static int
 doTestExtractVectorWithManyDoublesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6694,7 +6694,7 @@ static int
 doTestExtractVectorWithTwoAddressesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6782,7 +6782,7 @@ static int
 doTestExtractVectorWithTwoDatesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6872,7 +6872,7 @@ static int
 doTestExtractVectorWithTwoTimesMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -6962,7 +6962,7 @@ static int
 doTestExtractVectorWithTwoBlobsMessage
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -7046,7 +7046,7 @@ doTestExtractVectorWithTwoBlobsMessage
 int
 main
     (int            argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     std::string progName{*argv};
     int         result{1};
@@ -7397,7 +7397,7 @@ main
             ODL_LOG("! (0 < --argc)"); //####
         }
     }
-    catch (const std::string &  fault)
+    catch (CRef(std::string) fault)
     {
         std::cerr << "Exception: " << fault << "\n";
         result = -1;

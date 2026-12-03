@@ -87,10 +87,10 @@ using namespace nImO;
 #endif // defined(__APPLE__)
 
 StringArgumentDescriptor::StringArgumentDescriptor
-    (const std::string &    argName,
-     const std::string &    argDescription,
-     const ArgumentMode     argMode,
-     const std::string &    defaultValue) :
+    (CRef(std::string)  argName,
+     CRef(std::string)  argDescription,
+     const ArgumentMode argMode,
+     CRef(std::string)  defaultValue) :
         inherited{argName, argDescription, argMode}, _defaultValue{defaultValue}
 {
     ODL_ENTER(); //####
@@ -100,7 +100,7 @@ StringArgumentDescriptor::StringArgumentDescriptor
 } // StringArgumentDescriptor::StringArgumentDescriptor
 
 StringArgumentDescriptor::StringArgumentDescriptor
-    (const StringArgumentDescriptor &   other) :
+    (CRef(StringArgumentDescriptor) other) :
         inherited{other}, _currentValue{other._currentValue}, _defaultValue{other._defaultValue}
 {
     ODL_ENTER(); //####
@@ -202,7 +202,7 @@ StringArgumentDescriptor::getType
 
 StringArgumentDescriptor &
 StringArgumentDescriptor::operator=
-    (const StringArgumentDescriptor &   other)
+    (CRef(StringArgumentDescriptor) other)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&other); //####
@@ -235,7 +235,7 @@ StringArgumentDescriptor::operator=
 
 SpBaseArgumentDescriptor
 StringArgumentDescriptor::parseArgString
-    (const std::string &    inString)
+    (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
     ODL_S1s(inString); //####
@@ -257,7 +257,7 @@ StringArgumentDescriptor::parseArgString
 
 void
 StringArgumentDescriptor::setCurrentValue
-    (const std::string &    newValue)
+    (CRef(std::string)    newValue)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(newValue); //####
@@ -267,7 +267,7 @@ StringArgumentDescriptor::setCurrentValue
 
 void
 StringArgumentDescriptor::setDefaultValue
-    (const std::string &    newValue)
+    (CRef(std::string)  newValue)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(newValue); //####
@@ -287,7 +287,7 @@ StringArgumentDescriptor::setToDefaultValue
 
 void
 StringArgumentDescriptor::swap
-    (StringArgumentDescriptor & other)
+    (Ref(StringArgumentDescriptor)  other)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&other); //####
@@ -311,7 +311,7 @@ StringArgumentDescriptor::toString
 
 bool
 StringArgumentDescriptor::validate
-    (const std::string &    value)
+    (CRef(std::string)  value)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(value); //####

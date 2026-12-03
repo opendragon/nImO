@@ -98,9 +98,9 @@ nImO::SetUpSenderCommandHandler::SetUpSenderCommandHandler
 
 bool
 nImO::SetUpSenderCommandHandler::doIt
-    (BTCP::socket & socket,
-     const Array &  arguments,
-     std::string &  reason)
+    (Ref(BTCP::socket)  socket,
+     CRef(Array)        arguments,
+     Ref(std::string)   reason)
     const
 {
     ODL_OBJENTER(); //####

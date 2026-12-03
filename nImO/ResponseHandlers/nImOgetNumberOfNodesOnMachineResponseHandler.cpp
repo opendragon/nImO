@@ -92,7 +92,7 @@ nImO::GetNumberOfNodesOnMachineResponseHandler::GetNumberOfNodesOnMachineRespons
 
 bool
 nImO::GetNumberOfNodesOnMachineResponseHandler::doIt
-    (const Array &  stuff)
+    (CRef(Array)    stuff)
 {
     ODL_OBJENTER(); //####
     bool    okSoFar{false};

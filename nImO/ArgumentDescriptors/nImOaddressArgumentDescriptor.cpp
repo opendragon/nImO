@@ -85,10 +85,10 @@ using namespace nImO;
 #endif // defined(__APPLE__)
 
 AddressArgumentDescriptor::AddressArgumentDescriptor
-    (const std::string &    argName,
-     const std::string &    argDescription,
+    (CRef(std::string)      argName,
+     CRef(std::string)      argDescription,
      const ArgumentMode     argMode,
-     const std::string &    defaultValue,
+     CRef(std::string)      defaultValue,
      Ptr(struct in_addr)    addrBuff) :
         inherited{argName, argDescription, argMode, defaultValue}, _addrBuff{addrBuff}
 {
@@ -104,7 +104,7 @@ AddressArgumentDescriptor::AddressArgumentDescriptor
 } // AddressArgumentDescriptor::AddressArgumentDescriptor
 
 AddressArgumentDescriptor::AddressArgumentDescriptor
-    (const AddressArgumentDescriptor &  other) :
+    (CRef(AddressArgumentDescriptor)    other) :
         inherited{other}, _addrBuff{nullptr}
 {
     ODL_ENTER(); //####
@@ -171,7 +171,7 @@ AddressArgumentDescriptor::getType
 
 AddressArgumentDescriptor &
 AddressArgumentDescriptor::operator=
-    (const AddressArgumentDescriptor &   other)
+    (CRef(AddressArgumentDescriptor)    other)
 {
     if (this != &other)
     {
@@ -200,7 +200,7 @@ AddressArgumentDescriptor::operator=
 
 SpBaseArgumentDescriptor
 AddressArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
-    (const std::string &    inString)
+    (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
     ODL_S1s(inString); //####
@@ -237,7 +237,7 @@ AddressArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMemb
 
 void
 AddressArgumentDescriptor::swap
-    (AddressArgumentDescriptor &    other)
+    (Ref(AddressArgumentDescriptor) other)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&other); //####
@@ -259,7 +259,7 @@ AddressArgumentDescriptor::toString
 
 bool
 AddressArgumentDescriptor::validate
-    (const std::string &    value)
+    (CRef(std::string)  value)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(value); //####

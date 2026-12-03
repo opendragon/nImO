@@ -106,12 +106,12 @@ namespace nImO
             /*! @brief The constructor.
              @param[in] initialValue The initial value for the object. */
             explicit Date
-                (const DateTimeBytes &  initialValue);
+                (CRef(DateTimeBytes)    initialValue);
 
             /*! @brief The copy constructor.
              @param[in] other The object to be copied. */
             Date
-                (const Date &   other);
+                (CRef(Date) other);
 
             /*! @brief The move constructor.
              @param[in] other The object to be moved. */
@@ -148,7 +148,7 @@ namespace nImO
              @return @c true if the two Values are structurally identical. */
             bool
             deeplyEqualTo
-                (const Value &  other,
+                (CRef(Value)    other,
                  const bool     ignoreCase = false)
                 const
                 override;
@@ -158,7 +158,7 @@ namespace nImO
              @return The modified stream. */
             std::ostream &
             describe
-                (std::ostream & output)
+                (Ref(std::ostream)  output)
                 const
                 override;
 
@@ -175,7 +175,7 @@ namespace nImO
              @return The relative ordering of the two Values. */
             ComparisonStatus
             equalTo
-                (const Value &  other)
+                (CRef(Value)    other)
                 const
                 override;
 
@@ -185,15 +185,15 @@ namespace nImO
              @return The function to perform when the lead byte is seen. */
             static Extractor
             getExtractionInfo
-                (DataKind & aByte,
-                 DataKind & aMask);
+                (Ref(DataKind)  aByte,
+                 Ref(DataKind)  aMask);
 
             /*! @brief Return the relative ordering of two Values.
              @param[in] other The Value to be compared with.
              @return The relative ordering of the two Values. */
             ComparisonStatus
             greaterThan
-                (const Value &  other)
+                (CRef(Value)    other)
                 const
                 override;
 
@@ -202,7 +202,7 @@ namespace nImO
              @return The relative ordering of the two Values. */
             ComparisonStatus
             greaterThanOrEqual
-                (const Value &  other)
+                (CRef(Value)    other)
                 const
                 override;
 
@@ -211,7 +211,7 @@ namespace nImO
              @return The relative ordering of the two Values. */
             ComparisonStatus
             lessThan
-                (const Value &  other)
+                (CRef(Value)    other)
                 const
                 override;
 
@@ -220,7 +220,7 @@ namespace nImO
              @return The relative ordering of the two Values. */
             ComparisonStatus
             lessThanOrEqual
-                (const Value &  other)
+                (CRef(Value)    other)
                 const
                 override;
 
@@ -236,7 +236,7 @@ namespace nImO
              @return The updated object. */
             inline Date &
             operator=
-                (const Date &    other)
+                (CRef(Date) other)
             {
                 if (this != &other)
                 {
@@ -266,8 +266,8 @@ namespace nImO
             is as readable as possible. */
             void
             printToStringBuffer
-                (StringBuffer & outBuffer,
-                 const bool     squished = false)
+                (Ref(StringBuffer)  outBuffer,
+                 const bool         squished = false)
                 const
                 override;
 
@@ -278,9 +278,9 @@ namespace nImO
              is as readable as possible. */
             void
             printToStringBufferAsJSON
-                (StringBuffer & outBuffer,
-                 const bool     asKey = false,
-                 const bool     squished = false)
+                (Ref(StringBuffer)  outBuffer,
+                 const bool         asKey = false,
+                 const bool         squished = false)
                 const
                 override;
 
@@ -288,7 +288,7 @@ namespace nImO
              @param[in,out] outMessage The Message to be appended to. */
             void
             writeToMessage
-                (Message &  outMessage)
+                (Ref(Message)   outMessage)
                 const
                 override;
 
@@ -308,7 +308,7 @@ namespace nImO
              @return The modified stream. */
             std::ostream &
             operator<<
-                (std::ostream & out)
+                (Ref(std::ostream)  out)
                 const
                 override;
 
@@ -330,10 +330,10 @@ namespace nImO
              a non-Flaw Value if extraction was successful. */
             static SpValue
             extractValue
-                (const Message &    theMessage,
-                 const int          leadByte,
-                 size_t &           position,
-                 SpValue            parentValue);
+                (CRef(Message)  theMessage,
+                 const int      leadByte,
+                 Ref(size_t)    position,
+                 SpValue        parentValue);
 
         public :
             // Public fields.
@@ -360,8 +360,8 @@ namespace nImO
      @return @c true on success and @c false on failure. */
     bool
     GetDatePieces
-        (Date::DatePieces &     pieces,
-         const std::string &    inString,
+        (Ref(Date::DatePieces)     pieces,
+         CRef(std::string)    inString,
          Ptr(size_t)            processedLength = nullptr);
 
     /*! @brief Generate a value that can be used to initialize a Date value.
@@ -383,7 +383,7 @@ namespace nImO
      @return The pieces combined to make a suitable initialization value for a Date. */
     inline constexpr DateTime::DateTimeValue
     MakeDateValue
-        (const Date::DatePieces &   thePieces)
+        (CRef(Date::DatePieces) thePieces)
     {
         return StaticCast(DateTime::DateTimeValue, (thePieces[0] * (kMaxMonth + 1) * (kMaxDay + 1)) + (thePieces[1] * (kMaxDay + 1)) + thePieces[2]);
     }
@@ -407,7 +407,7 @@ namespace nImO
      @return The first byte of a Date value in network order. */
     inline constexpr uint8_t
     FirstDateByte
-        (const Date::DatePieces &   thePieces)
+        (CRef(Date::DatePieces) thePieces)
     {
         return ((MakeDateValue(thePieces) >> 24) & 0x0FF);
     }
@@ -431,7 +431,7 @@ namespace nImO
      @return The second byte of a Date value in network order. */
     inline constexpr uint8_t
     SecondDateByte
-        (const Date::DatePieces &   thePieces)
+        (CRef(Date::DatePieces) thePieces)
     {
         return ((MakeDateValue(thePieces) >> 16) & 0x0FF);
     }
@@ -455,7 +455,7 @@ namespace nImO
      @return The third byte of a Date value in network order. */
     inline constexpr uint8_t
     ThirdDateByte
-        (const Date::DatePieces &   thePieces)
+        (CRef(Date::DatePieces) thePieces)
     {
         return ((MakeDateValue(thePieces) >> 8) & 0x0FF);
     }
@@ -479,7 +479,7 @@ namespace nImO
      @return The fourth byte of a Date value in network order. */
     inline constexpr uint8_t
     FourthDateByte
-        (const Date::DatePieces &   thePieces)
+        (CRef(Date::DatePieces) thePieces)
     {
         return (MakeDateValue(thePieces) & 0x0FF);
     }

@@ -159,7 +159,7 @@ nImO::Time::Time
 } // nImO::Time::Time
 
 nImO::Time::Time
-    (const DateTimeBytes &  initialValue) :
+    (CRef(DateTimeBytes)    initialValue) :
         inherited{initialValue}
 {
     ODL_ENTER(); //####
@@ -168,7 +168,7 @@ nImO::Time::Time
 } // nImO::Time::Time
 
 nImO::Time::Time
-    (const Time &    other) :
+    (CRef(Time) other) :
         inherited{other}
 {
     ODL_ENTER(); //####
@@ -214,7 +214,7 @@ nImO::Time::basicType
 
 bool
 nImO::Time::deeplyEqualTo
-    (const Value &  other,
+    (CRef(Value)    other,
      const bool     ignoreCase)
     const
 {
@@ -237,7 +237,7 @@ nImO::Time::deeplyEqualTo
 
 std::ostream &
 nImO::Time::describe
-    (std::ostream & output)
+    (Ref(std::ostream)  output)
     const
 {
     ODL_OBJENTER(); //####
@@ -261,7 +261,7 @@ nImO::Time::enumerationType
 
 nImO::ComparisonStatus
 nImO::Time::equalTo
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -292,10 +292,10 @@ nImO::Time::equalTo
 
 nImO::SpValue
 nImO::Time::extractValue
-    (const Message &    theMessage,
-     const int          leadByte,
-     size_t &           position,
-     SpValue            parentValue)
+    (CRef(Message)  theMessage,
+     const int      leadByte,
+     Ref(size_t)    position,
+     SpValue        parentValue)
 {
     NIMO_UNUSED_VAR_(leadByte);
     ODL_ENTER(); //####
@@ -339,8 +339,8 @@ nImO::Time::extractValue
 
 nImO::Value::Extractor
 nImO::Time::getExtractionInfo
-    (DataKind & aByte,
-     DataKind & aMask)
+    (Ref(DataKind)  aByte,
+     Ref(DataKind)  aMask)
 {
     ODL_ENTER(); //####
     ODL_P2(&aByte, &aMask); //####
@@ -354,7 +354,7 @@ nImO::Time::getExtractionInfo
 
 nImO::ComparisonStatus
 nImO::Time::greaterThan
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -389,7 +389,7 @@ nImO::Time::greaterThan
 
 nImO::ComparisonStatus
 nImO::Time::greaterThanOrEqual
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -432,7 +432,7 @@ nImO::Time::hour
 
 nImO::ComparisonStatus
 nImO::Time::lessThan
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -467,7 +467,7 @@ nImO::Time::lessThan
 
 nImO::ComparisonStatus
 nImO::Time::lessThanOrEqual
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -522,7 +522,7 @@ nImO::Time::minute
 
 std::ostream &
 nImO::Time::operator<<
-    (std::ostream & out)
+    (Ref(std::ostream)  out)
     const
 {
     ODL_OBJENTER(); //####
@@ -534,8 +534,8 @@ nImO::Time::operator<<
 
 void
 nImO::Time::printToStringBuffer
-    (StringBuffer & outBuffer,
-     const bool     squished)
+    (Ref(StringBuffer)  outBuffer,
+     const bool         squished)
     const
 {
     NIMO_UNUSED_VAR_(squished);
@@ -550,9 +550,9 @@ nImO::Time::printToStringBuffer
 
 void
 nImO::Time::printToStringBufferAsJSON
-    (StringBuffer & outBuffer,
-     const bool     asKey,
-     const bool     squished)
+    (Ref(StringBuffer)  outBuffer,
+     const bool         asKey,
+     const bool         squished)
     const
 {
     NIMO_UNUSED_VAR_(asKey);
@@ -580,7 +580,7 @@ nImO::Time::second
 
 void
 nImO::Time::writeToMessage
-    (Message &  outMessage)
+    (Ref(Message)   outMessage)
     const
 {
     ODL_OBJENTER(); //####
@@ -616,8 +616,8 @@ nImO::ConvertTimeToString
 
 bool
 nImO::GetTimePieces
-    (Time::TimePieces &     pieces,
-     const std::string &    inString,
+    (Ref(Time::TimePieces)  pieces,
+     CRef(std::string)      inString,
      Ptr(size_t)            processedLength)
 {
     // y/m/d

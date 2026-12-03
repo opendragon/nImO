@@ -92,7 +92,7 @@ nImO::GetNumberOfConnectionsResponseHandler::GetNumberOfConnectionsResponseHandl
 
 bool
 nImO::GetNumberOfConnectionsResponseHandler::doIt
-    (const Array &  stuff)
+    (CRef(Array)    stuff)
 {
     ODL_OBJENTER(); //####
     bool    okSoFar{false};

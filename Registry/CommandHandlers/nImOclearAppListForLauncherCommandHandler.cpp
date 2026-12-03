@@ -86,7 +86,7 @@
 nImO::ClearAppListForLauncherCommandHandler::ClearAppListForLauncherCommandHandler
     (SpServiceContext   owner,
      SpRegistry         theRegistry,
-     const Connection & statusConnection) :
+     CRef(Connection)   statusConnection) :
         inherited{owner, theRegistry}, _statusConnection{statusConnection}
 {
     ODL_ENTER(); //####
@@ -100,9 +100,9 @@ nImO::ClearAppListForLauncherCommandHandler::ClearAppListForLauncherCommandHandl
 
 bool
 nImO::ClearAppListForLauncherCommandHandler::doIt
-    (BTCP::socket & socket,
-     const Array &  arguments,
-     std::string &  reason)
+    (Ref(BTCP::socket)  socket,
+     CRef(Array)        arguments,
+     Ref(std::string)   reason)
     const
 {
     ODL_OBJENTER(); //####

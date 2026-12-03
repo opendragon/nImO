@@ -180,7 +180,16 @@ using namespace std::string_literals;
 # define Ptr(type_) type_ *
 
 /*! @brief A simple macro to make the pointer declarations a bit more readable. */
-# define CPtr(type_)    const type_ *
+# define CPtr(type_)    const Ptr(type_)
+
+/*! @brief A simple macro to make pointers-to-pointers declarations a bit more readable. */
+# define Handle(type_) Ptr(Ptr(type_))
+
+/*! @brief A simple macro to make the reference declarations a bit more readable. */
+# define Ref(type_) type_ &
+
+/*! @brief A simple macro to make the reference declarations a bit more readable. */
+# define CRef(type_)    const Ref(type_)
 
 /*! @brief A macro to make 'casts' more legible. */
 # define StaticCast(type_,value_)       static_cast<type_>(value_)
@@ -678,7 +687,7 @@ namespace nImO
         /*! @brief The copy constructor.
          @param[in] other The object to be copied. */
         inline AddressInfo
-            (const AddressInfo & other) :
+            (CRef(AddressInfo)  other) :
                 _address(other._address), _port(other._port)
         {
         }
@@ -688,7 +697,7 @@ namespace nImO
          @return The updated object. */
         inline AddressInfo &
         operator=
-            (const AddressInfo &    other)
+            (CRef(AddressInfo)  other)
         {
             if (this != &other)
             {
@@ -703,7 +712,7 @@ namespace nImO
          @return @c true if the two Connections are comparable and equal. */
         inline bool
         operator==
-            (const AddressInfo &    other)
+            (CRef(AddressInfo)  other)
             const
         {
             return ((_address == other._address) && (_port == other._port));
@@ -714,7 +723,7 @@ namespace nImO
          @return @c false if the two Connections are comparable and equal. */
         inline bool
         operator!=
-            (const AddressInfo &    other)
+            (CRef(AddressInfo)  other)
             const
         {
             return ((_address != other._address) || (_port != other._port));
@@ -744,7 +753,7 @@ namespace nImO
         /*! @brief The copy constructor.
          @param[in] other The object to be copied. */
         inline Connection
-            (const Connection & other) :
+            (CRef(Connection)   other) :
                 AddressInfo(other), _transport(other._transport)
         {
         }
@@ -754,7 +763,7 @@ namespace nImO
          @return The updated object. */
         inline Connection &
         operator=
-            (const Connection &  other)
+            (CRef(Connection)   other)
         {
             if (this != &other)
             {
@@ -769,7 +778,7 @@ namespace nImO
          @return @c true if the two Connections are comparable and equal. */
         inline bool
         operator==
-            (const Connection & other)
+            (CRef(Connection)   other)
             const
         {
             return (AddressInfo::operator==(other) && (_transport == other._transport));
@@ -780,7 +789,7 @@ namespace nImO
          @return @c false if the two Connections are comparable and equal. */
         inline bool
         operator!=
-            (const Connection & other)
+            (CRef(Connection)   other)
             const
         {
             return (AddressInfo::operator!=(other) || (_transport != other._transport));
@@ -792,7 +801,7 @@ namespace nImO
      provide more detailed information on the arguments to an application.
      @param[in,out] outStream The stream to write to. */
     using HelpFunction = void (*)
-       (std::ostream & outStream);
+       (Ref(std::ostream)   outStream);
 
     namespace internal_
     {
@@ -802,7 +811,7 @@ namespace nImO
             <typename Type_>
         void
         ignore_unused_variable_
-            (const Type_ &)
+            (CRef(Type_))
         {
         }
 
@@ -1136,7 +1145,7 @@ namespace nImO
      @return The floating-point value stored in the bytes. */
     double
     B2D
-        (const NumberAsBytes &  inString);
+        (CRef(NumberAsBytes)    inString);
 
     /*! @brief Convert a set of bytes into an integer value.
      @param[in] inString The byte string to be processed.
@@ -1144,7 +1153,7 @@ namespace nImO
      @return The integer value stored in the bytes. */
     int64_t
     B2I
-        (const NumberAsBytes &  inString,
+        (CRef(NumberAsBytes)    inString,
          const size_t           numBytes);
 
     /*! @brief A function to convert four integers into an IPv4 address.
@@ -1190,11 +1199,11 @@ namespace nImO
      @return The constructed node name. */
     std::string
     ConstructNodeName
-        (const std::string &    nameFromOptions,
-         const bool             useRandomNodeName,
-         const std::string &    suffixIfNotFromOptions,
-         const std::string &    tag,
-         const bool             alwaysAddTheSuffix);
+        (CRef(std::string)  nameFromOptions,
+         const bool         useRandomNodeName,
+         CRef(std::string)  suffixIfNotFromOptions,
+         CRef(std::string)  tag,
+         const bool         alwaysAddTheSuffix);
 
     /*! @brief Introduce some delay in processing.
      @param[in] context The active runtime environment.
@@ -1217,8 +1226,8 @@ namespace nImO
      @return @c true if the value was numeric or logical or @c false otherwise. */
     bool
     ConvertSignalToValue
-        (SpValue    inValue,
-         double &   outValue);
+        (SpValue        inValue,
+         Ref(double)    outValue);
 
     /*! @brief Convert a string to a double value.
      @param[in] startPtr The string to be converted.
@@ -1227,8 +1236,8 @@ namespace nImO
      otherwise. */
     bool
     ConvertToDouble
-        (CPtr(char) startPtr,
-         double &   result);
+        (CPtr(char)     startPtr,
+         Ref(double)    result);
 
     /*! @brief Convert a string to a double value.
      @param[in] aString The string to be converted.
@@ -1237,8 +1246,8 @@ namespace nImO
      otherwise. */
     bool
     ConvertToDouble
-        (const std::string &    aString,
-         double &               result);
+        (CRef(std::string)  aString,
+         Ref(double)        result);
 
     /*! @brief Convert a string to an integer value.
      @param[in] startPtr The string to be converted.
@@ -1247,8 +1256,8 @@ namespace nImO
      otherwise. */
     bool
     ConvertToInt64
-        (CPtr(char) startPtr,
-         int64_t &  result);
+        (CPtr(char)     startPtr,
+         Ref(int64_t)   result);
 
     /*! @brief Convert a string to an integer value.
      @param[in] aString The string to be converted.
@@ -1257,15 +1266,15 @@ namespace nImO
      otherwise. */
     bool
     ConvertToInt64
-        (const std::string &    aString,
-         int64_t &              result);
+        (CRef(std::string)  aString,
+         Ref(int64_t)       result);
 
     /*! @brief Convert a string to a lower-case version of the string.
      @param[in] aString The string to be converted.
      @return The lower-case version of the string. */
     std::string
     ConvertToLowerCase
-        (const std::string &    aString);
+        (CRef(std::string)  aString);
 
     /*! @brief Convert a floating-point value into a set of bytes.
      @param[in] inValue The number to be converted.
@@ -1273,7 +1282,7 @@ namespace nImO
     void
     D2B
         (const double       inValue,
-         NumberAsBytes &    outString);
+         Ref(NumberAsBytes) outString);
 
     /*! @brief Write out a block of memory as a formatted dump to standard error.
      @param[in] address Starting address of memory to dump.
@@ -1303,7 +1312,7 @@ namespace nImO
     size_t
     I2B
         (const int64_t      inValue,
-         NumberAsBytes &    outString);
+         Ref(NumberAsBytes) outString);
 
     /*! @brief Set up the nImO internal state. */
     void
@@ -1315,7 +1324,7 @@ namespace nImO
      @return The input string with leading whitespace removed. */
     std::string
     LeftTrim
-        (const std::string &    inString);
+        (CRef(std::string)  inString);
 
     /*! @brief Construct a tab-delimited string from the command-line.
      @param[in] numArgs The number of arguments.
@@ -1324,7 +1333,7 @@ namespace nImO
     std::string
     MakeStringFromCommandLine
         (const int      numArgs,
-         Ptr(Ptr(char)) args);
+         Handle(char)   args);
 
     /*! @brief Return the name of a signal.
      @param[in] theSignal The signal of interest.
@@ -1354,9 +1363,9 @@ namespace nImO
      @param[in] description The description, which may contain multiple newlines. */
     void
     OutputDescription
-        (std::ostream &         outStream,
-         CPtr(char)             heading,
-         const std::string &    description);
+        (Ref(std::ostream)  outStream,
+         CPtr(char)         heading,
+         CRef(std::string)  description);
 
     /*! @brief Return a random number in the interval 0..1.
      @return A value in the range 0..1. */
@@ -1391,7 +1400,7 @@ namespace nImO
      @return The input string with trailing whitespace removed. */
     std::string
     RightTrim
-        (const std::string &    inString);
+        (CRef(std::string)  inString);
 
     /*! @brief Return a string with special characters escaped.
      @param[in] inString The string to be processed.
@@ -1399,8 +1408,8 @@ namespace nImO
      @return A string with special characters escaped. */
     std::string
     SanitizeString
-        (const std::string &    inString,
-         const bool             allowDoubleQuotes = false);
+        (CRef(std::string)  inString,
+         const bool         allowDoubleQuotes = false);
 
     /*! @brief Connect the standard signals to a handler.
      @param[in] theHandler The new handler for the signals. */

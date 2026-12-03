@@ -99,9 +99,9 @@ nImO::GetChannelStatisticsCommandHandler::GetChannelStatisticsCommandHandler
 
 bool
 nImO::GetChannelStatisticsCommandHandler::doIt
-    (BTCP::socket & socket,
-     const Array &  arguments,
-     std::string &  reason)
+    (Ref(BTCP::socket)  socket,
+     CRef(Array)        arguments,
+     Ref(std::string)   reason)
     const
 {
     ODL_OBJENTER(); //####

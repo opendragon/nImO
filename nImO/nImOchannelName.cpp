@@ -112,7 +112,7 @@ const std::string   nImO::kProtocolUnknownName{"unknown"s};
 #endif // defined(__APPLE__)
 
 nImO::ChannelName::ChannelName
-    (const ChannelName &  other) :
+    (CRef(ChannelName)  other) :
         _node{other._node}, _path{other._path}, _transport{other._transport}
 {
     ODL_ENTER(); //####
@@ -136,11 +136,11 @@ nImO::ChannelName::ChannelName
 
 bool
 nImO::ChannelName::generatePath
-    (const std::string &    base,
-     const ChannelType      typeOfChannel,
-     const int64_t          numChannels,
-     const int64_t          channelNumber,
-     std::string &          path)
+    (CRef(std::string)  base,
+     const ChannelType  typeOfChannel,
+     const int64_t      numChannels,
+     const int64_t      channelNumber,
+     Ref(std::string)   path)
 {
     ODL_ENTER(); //####
     ODL_S1s(base); //####
@@ -228,7 +228,7 @@ nImO::ChannelName::getName
 
 nImO::ChannelName &
 nImO::ChannelName::operator=
-    (const ChannelName &  other)
+    (CRef(ChannelName)  other)
 {
     ODL_OBJENTER(); //####
     _node = other._node;
@@ -256,8 +256,8 @@ nImO::ChannelName::operator=
 
 nImO::SpChannelName
 nImO::ChannelName::parse
-    (const std::string &    input,
-     std::string &          problemDescription)
+    (CRef(std::string)  input,
+     Ref(std::string)   problemDescription)
 {
     ODL_ENTER(); //####
     ODL_S1s(input); //####
@@ -292,7 +292,7 @@ nImO::ChannelName::parse
 
 void
 nImO::ChannelName::swap
-    (ChannelName &  other)
+    (Ref(ChannelName)   other)
 {
     ODL_ENTER(); //####
     _node.swap(other._node);
@@ -303,7 +303,7 @@ nImO::ChannelName::swap
 
 nImO::TransportType
 nImO::ChannelName::transportFromName
-    (const std::string &    aName)
+    (CRef(std::string)  aName)
 {
     ODL_ENTER(); //####
     ODL_S1s(aName); //####
@@ -376,7 +376,7 @@ nImO::ChannelName::transportToName
 
 bool
 nImO::ChannelName::validNode
-    (const std::string &    input)
+    (CRef(std::string)  input)
 {
     ODL_ENTER(); //####
     ODL_S1s(input); //####
@@ -388,7 +388,7 @@ nImO::ChannelName::validNode
 
 bool
 nImO::ChannelName::validPath
-    (const std::string &    input)
+    (CRef(std::string)  input)
 {
     ODL_ENTER(); //####
     ODL_S1s(input); //####
@@ -400,7 +400,7 @@ nImO::ChannelName::validPath
 
 bool
 nImO::ChannelName::validTransport
-    (const std::string &    input)
+    (CRef(std::string)  input)
 {
     ODL_ENTER(); //####
     ODL_S1s(input); //####
@@ -416,7 +416,7 @@ nImO::ChannelName::validTransport
 
 bool
 nImO::ValidNameSegment
-    (const std::string &    inString)
+    (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
     ODL_S1s(inString); //####

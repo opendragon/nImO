@@ -79,7 +79,7 @@ namespace nImO
             /*! @brief The copy constructor.
             @param[in] other The object to be copied. */
             ResponseHandler
-                (const ResponseHandler &  other) = delete;
+                (CRef(ResponseHandler)  other) = delete;
 
             /*! @brief The move constructor.
             @param[in] other The object to be moved. */
@@ -91,14 +91,14 @@ namespace nImO
              @return @c true if the response was correctly structured. */
             virtual bool
             doIt
-                (const Array &  stuff) = 0;
+                (CRef(Array)    stuff) = 0;
 
             /*! @brief The copy assignment operator.
              @param[in] other The object to be copied.
              @return The updated object. */
             ResponseHandler &
             operator=
-                (const ResponseHandler &    other) = delete;
+                (CRef(ResponseHandler)  other) = delete;
 
             /*! @brief The move assignment operator.
              @param[in] other The object to be moved.

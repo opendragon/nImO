@@ -92,7 +92,7 @@ nImO::RemoveConnectionResponseHandler::RemoveConnectionResponseHandler
 
 bool
 nImO::RemoveConnectionResponseHandler::doIt
-    (const Array &  stuff)
+    (CRef(Array)    stuff)
 {
     ODL_OBJENTER(); //####
     bool    okSoFar{false};

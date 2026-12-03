@@ -77,7 +77,7 @@ namespace nImO
             /*! @brief The copy constructor.
             @param[in] other The object to be copied. */
             inline CompareValues
-                (const CompareValues &	other)
+                (CRef(CompareValues)    other)
             {
                 NIMO_UNUSED_VAR_(other);
             }

@@ -92,7 +92,7 @@
  @param[in,out] outStream The stream to write to. */
 static void
 helpForConnect
-    (std::ostream & outStream)
+    (Ref(std::ostream)  outStream)
 {
     nImO::StdStringSet  modes{nImO::ChannelName::transportNames()};
 
@@ -114,8 +114,8 @@ helpForConnect
  @return @c 0. */
 int
 main
-    (int            argc,
-     Ptr(Ptr(char)) argv)
+    (const int      argc,
+     Handle(char)   argv)
 {
     std::string             progName{*argv};
     auto                    firstArg{std::make_shared<nImO::ChannelArgumentDescriptor>("from"s, "'Sending' channel"s,
@@ -587,7 +587,7 @@ main
             }
             ourContext->report("Exiting."s, false);
         }
-        catch (const std::string &  fault)
+        catch (CRef(std::string) fault)
         {
             std::cerr << "Exception: " << fault << "\n";
             exitCode = -1;

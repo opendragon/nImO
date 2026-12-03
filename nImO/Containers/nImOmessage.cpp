@@ -348,8 +348,7 @@ nImO::Message::getValue
                                         }
                                         else
                                         {
-                                            ODL_LOG("! (kTermNonEmptyMessageValue == " //####
-                                                    "(aByte & kInitTermMessageMask))"); //####
+                                            ODL_LOG("! (kTermNonEmptyMessageValue == (aByte & kInitTermMessageMask))"); //####
                                             result = std::make_shared<Invalid>("Message with incorrect end tag", _readPosition);
                                         }
                                     }
@@ -495,14 +494,14 @@ nImO::MatchMessageSeparator
 
 nImO::SpStdString
 nImO::PackageMessage
-    (StdStringVector &  outVec)
+    (Ref(StdStringVector)   outVec)
 {
     return std::make_shared<std::string>(boost::algorithm::join(outVec, "\n"s) + "\n"s + kMessageSentinel);
 } // nImO::PackageMessage
 
 std::string
 nImO::UnpackageMessage
-    (const std::string &    inString)
+    (CRef(std::string)  inString)
 {
     return inString.substr(0, inString.length() - (kMessageSentinel.length() + 1));
 } // nImO::UnpackageMessage

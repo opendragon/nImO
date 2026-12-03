@@ -78,7 +78,7 @@ namespace nImO
              @param[in] argumentList The arguments provided to the owning service. */
             GetParameterValueCommandHandler
                 (SpInputOutputContext   owner,
-                 DescriptorVector &     argumentList);
+                 Ref(DescriptorVector)  argumentList);
 
             /*! @brief Handle the command, returning @c true if successful.
              @param[in] socket The socket where the response should be sent.
@@ -87,9 +87,9 @@ namespace nImO
              @return @c true if a response was sent. */
             bool
             doIt
-                (BTCP::socket & socket,
-                 const Array &  arguments,
-                 std::string &  reason)
+                (Ref(BTCP::socket)  socket,
+                 CRef(Array)        arguments,
+                 Ref(std::string)   reason)
                 const
                 override;
 
@@ -109,7 +109,7 @@ namespace nImO
             // Private fields.
 
             /*! @brief The arguments provided to the service. */
-            DescriptorVector &  _argumentList;
+            Ref(DescriptorVector)   _argumentList;
 
     }; // GetParameterValueCommandHandler
 

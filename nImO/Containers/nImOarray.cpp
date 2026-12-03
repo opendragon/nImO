@@ -91,7 +91,7 @@ nImO::Array::Array
 } // nImO::Array::Array
 
 nImO::Array::Array
-    (const Array &  other) :
+    (CRef(Array)    other) :
         inherited1{}, inherited2{}
 {
     ODL_ENTER(); //####
@@ -126,7 +126,7 @@ nImO::Array::~Array
 
 nImO::Array &
 nImO::Array::addEntries
-    (const Array &  other)
+    (CRef(Array)    other)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&other); //####
@@ -169,7 +169,7 @@ nImO::Array::clear
 
 bool
 nImO::Array::deeplyEqualTo
-    (const Value &  other,
+    (CRef(Value)    other,
      const bool     ignoreCase)
     const
 {
@@ -208,7 +208,7 @@ nImO::Array::deeplyEqualTo
 
 std::ostream &
 nImO::Array::describe
-    (std::ostream & output)
+    (Ref(std::ostream)  output)
     const
 {
     ODL_OBJENTER(); //####
@@ -232,7 +232,7 @@ nImO::Array::empty
 
 nImO::ComparisonStatus
 nImO::Array::equalTo
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -253,10 +253,10 @@ nImO::Array::equalTo
 
 nImO::SpValue
 nImO::Array::extractValue
-    (const Message &    theMessage,
-     const int          leadByte,
-     size_t &           position,
-     SpValue            parentValue)
+    (CRef(Message)  theMessage,
+     const int      leadByte,
+     Ref(size_t)    position,
+     SpValue        parentValue)
 {
     ODL_ENTER(); //####
     ODL_P3(&theMessage, &position, parentValue.get()); //####
@@ -420,8 +420,8 @@ nImO::Array::extractValue
 
 nImO::Value::Extractor
 nImO::Array::getExtractionInfo
-    (DataKind & aByte,
-     DataKind & aMask)
+    (Ref(DataKind)  aByte,
+     Ref(DataKind)  aMask)
 {
     ODL_ENTER(); //####
     ODL_P2(&aByte, &aMask); //####
@@ -467,7 +467,7 @@ nImO::Array::getTypeTag
 
 nImO::ComparisonStatus
 nImO::Array::greaterThan
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -488,7 +488,7 @@ nImO::Array::greaterThan
 
 nImO::ComparisonStatus
 nImO::Array::greaterThanOrEqual
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -509,7 +509,7 @@ nImO::Array::greaterThanOrEqual
 
 nImO::ComparisonStatus
 nImO::Array::lessThan
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -530,7 +530,7 @@ nImO::Array::lessThan
 
 nImO::ComparisonStatus
 nImO::Array::lessThanOrEqual
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -569,7 +569,7 @@ nImO::Array::operator=
 
 std::ostream &
 nImO::Array::operator<<
-    (std::ostream & out)
+    (Ref(std::ostream)  out)
     const
 {
     ODL_OBJENTER(); //####
@@ -589,8 +589,8 @@ nImO::Array::operator<<
 
 void
 nImO::Array::printToStringBuffer
-    (StringBuffer & outBuffer,
-     const bool     squished)
+    (Ref(StringBuffer)  outBuffer,
+     const bool         squished)
     const
 {
     ODL_OBJENTER(); //####
@@ -625,9 +625,9 @@ nImO::Array::printToStringBuffer
 
 void
 nImO::Array::printToStringBufferAsJSON
-    (StringBuffer & outBuffer,
-     const bool     asKey,
-     const bool     squished)
+    (Ref(StringBuffer)  outBuffer,
+     const bool         asKey,
+     const bool         squished)
     const
 {
     NIMO_UNUSED_VAR_(asKey);
@@ -702,8 +702,8 @@ nImO::Array::random
 
 nImO::SpValue
 nImO::Array::readFromStringBuffer // cppcheck-suppress duplInheritedMember
-    (const StringBuffer &   inBuffer,
-     size_t &               position)
+    (CRef(StringBuffer) inBuffer,
+     Ref(size_t)        position)
 {
     ODL_ENTER(); //####
     ODL_P2(&inBuffer, &position); //####
@@ -786,7 +786,7 @@ nImO::Array::size
 
 void
 nImO::Array::writeToMessage
-    (Message &  outMessage)
+    (Ref(Message)   outMessage)
     const
 {
     ODL_ENTER(); //####

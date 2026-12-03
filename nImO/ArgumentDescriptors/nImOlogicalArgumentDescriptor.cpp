@@ -86,10 +86,10 @@ using namespace nImO;
 #endif // defined(__APPLE__)
 
 LogicalArgumentDescriptor::LogicalArgumentDescriptor
-    (const std::string &    argName,
-     const std::string &    argDescription,
-     const ArgumentMode     argMode,
-     const bool             defaultValue) :
+    (CRef(std::string)  argName,
+     CRef(std::string)  argDescription,
+     const ArgumentMode argMode,
+     const bool         defaultValue) :
         inherited{argName, argDescription, argMode}, _defaultValue{defaultValue}
 {
     ODL_ENTER(); //####
@@ -100,7 +100,7 @@ LogicalArgumentDescriptor::LogicalArgumentDescriptor
 } // LogicalArgumentDescriptor::LogicalArgumentDescriptor
 
 LogicalArgumentDescriptor::LogicalArgumentDescriptor
-    (const LogicalArgumentDescriptor & other) :
+    (CRef(LogicalArgumentDescriptor)    other) :
         inherited{other}, _defaultValue{other._defaultValue}, _currentValue{other._currentValue}
 {
     ODL_ENTER(); //####
@@ -210,7 +210,7 @@ LogicalArgumentDescriptor::isLogical
 
 LogicalArgumentDescriptor &
 LogicalArgumentDescriptor::operator=
-    (const LogicalArgumentDescriptor &   other)
+    (CRef(LogicalArgumentDescriptor)    other)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&other); //####
@@ -243,7 +243,7 @@ LogicalArgumentDescriptor::operator=
 
 SpBaseArgumentDescriptor
 LogicalArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
-    (const std::string &    inString)
+    (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
     ODL_S1s(inString); //####
@@ -304,7 +304,7 @@ LogicalArgumentDescriptor::setToDefaultValue
 
 void
 LogicalArgumentDescriptor::swap
-    (LogicalArgumentDescriptor &   other)
+    (Ref(LogicalArgumentDescriptor)   other)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&other); //####
@@ -327,7 +327,7 @@ LogicalArgumentDescriptor::toString
 
 bool
 LogicalArgumentDescriptor::validate
-    (const std::string &    value)
+    (CRef(std::string)  value)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(value); //####

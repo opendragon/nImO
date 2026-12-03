@@ -94,9 +94,9 @@ namespace nImO
              @param[in] logging @c true if the executing program is to be logged.
              @param[in] startBrowser @c true if the browser thread is to be started. */
             SearchContext // cppcheck-suppress noExplicitConstructor
-                (const std::string &    tagForLogging = ""s,
-                 const bool             logging = false,
-                 const bool             startBrowser = false);
+                (CRef(std::string)  tagForLogging = ""s,
+                 const bool         logging = false,
+                 const bool         startBrowser = false);
 
             /*! @brief The destructor. */
             ~SearchContext
@@ -114,7 +114,7 @@ namespace nImO
              @return @c true if the Registry is located. */
             bool
             findTheRegistry
-                (Connection &   connection);
+                (Ref(Connection)    onnection);
 
             /*! @brief Find the Registry if it's running.
              @return @c true if the Registry is located. */
@@ -129,7 +129,7 @@ namespace nImO
 
             /*! @brief Return the mDNS name of the Registry.
              @return The mDNS name of the Registry. */
-            inline const std::string &
+            inline CRef(std::string)
             getRegistryName
                 (void)
                 const
@@ -172,7 +172,7 @@ namespace nImO
              @return The RegistryMode value corresponding to the name. */
             static RegistryMode
             modeFromName
-                (const std::string &    aName);
+                (CRef(std::string)  aName);
 
             /*! @brief Returns the name corresponding to a RegistryMode value.
              @param[in] aValue The RegistryMode value to be converted.
@@ -214,7 +214,7 @@ namespace nImO
              @param[in,out] owner The owning object for the thread. */
             static void
             executeBrowser
-                (SearchContext &    owner);
+                (Ref(SearchContext) owner);
 
             /*! @brief Collect announcements via mDNS or multicast. */
             void
@@ -225,7 +225,7 @@ namespace nImO
              @param[in,out] timer The active timer object. */
             void
             handleTimerEvent
-                (BAS_t &    timer);
+                (Ref(BAS_t) timer);
 
             /*! @brief Create the sockets to be used. */
             void
@@ -357,10 +357,10 @@ namespace nImO
      @param[in] addrLen The size of the address. */
     mDNS::string_t
     IpAddressToMdnsString
-        (Ptr(char)                  buffer,
-         const size_t               capacity,
-         const struct sockaddr &    addr,
-         const size_t               addrLen);
+        (Ptr(char)              buffer,
+         const size_t           capacity,
+         CRef(struct sockaddr)  addr,
+         const size_t           addrLen);
 
     /*! @brief Convert an IPv4 address to an MDNS string.
      @param[in,out] buffer Temporary buffer to use for conversion.
@@ -371,7 +371,7 @@ namespace nImO
     Ipv4AddressToMdnsString
         (Ptr(char)                  buffer,
          const size_t               capacity,
-         const struct sockaddr_in & addr,
+         CRef(struct sockaddr_in)   addr,
          const size_t               addrLen);
 
     /*! @brief Convert an IPv4 address to a standard string.
@@ -379,7 +379,7 @@ namespace nImO
      @param[in] addrLen The size of the address. */
     std::string
     Ipv4AddressToStdString
-        (const struct sockaddr_in & addr,
+        (CRef(struct sockaddr_in)   addr,
          const size_t               addrLen);
 
     /*! @brief Convert an IPv6 address to an MDNS string.
@@ -389,10 +389,10 @@ namespace nImO
      @param[in] addrLen The size of the address. */
     mDNS::string_t
     Ipv6AddressToMdnsString
-        (Ptr(char)                      buffer,
-         const size_t                   capacity,
-         const struct sockaddr_in6 &    addr,
-         const size_t                   addrLen);
+        (Ptr(char)                  buffer,
+         const size_t               capacity,
+         CRef(struct sockaddr_in6)  addr,
+         const size_t               addrLen);
 
 } // nImO
 

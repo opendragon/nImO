@@ -91,7 +91,7 @@ nImO::Map::Map
 } // nImO::Map::
 
 nImO::Map::Map
-    (const Map &    other) :
+    (CRef(Map)  other) :
         inherited1{}, inherited2{}, _keyKind{Enumerable::Unknown}
 {
     ODL_ENTER(); //####
@@ -126,7 +126,7 @@ nImO::Map::~Map
 
 void
 nImO::Map::addEntries
-    (const Map &    other)
+    (CRef(Map)    other)
 {
     ODL_ENTER(); //####
     ODL_P1(&other); //####
@@ -207,7 +207,7 @@ nImO::Map::clear
 
 bool
 nImO::Map::deeplyEqualTo
-    (const Value &  other,
+    (CRef(Value)    other,
      const bool     ignoreCase)
     const
 {
@@ -260,7 +260,7 @@ nImO::Map::deeplyEqualTo
 
 std::ostream &
 nImO::Map::describe
-    (std::ostream & output)
+    (Ref(std::ostream)  output)
     const
 {
     ODL_OBJENTER(); //####
@@ -315,7 +315,7 @@ nImO::Map::empty
 
 nImO::ComparisonStatus
 nImO::Map::equalTo
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -345,10 +345,10 @@ nImO::Map::equalTo
 
 nImO::SpValue
 nImO::Map::extractValue
-    (const Message &    theMessage,
-     const int          leadByte,
-     size_t &           position,
-     SpValue            parentValue)
+    (CRef(Message)  theMessage,
+     const int      leadByte,
+     Ref(size_t)    position,
+     SpValue        parentValue)
 {
     ODL_ENTER(); //####
     ODL_P3(&theMessage, &position, parentValue.get()); //####
@@ -560,8 +560,8 @@ nImO::Map::extractValue
 
 nImO::Value::Extractor
 nImO::Map::getExtractionInfo
-    (DataKind & aByte,
-     DataKind & aMask)
+    (Ref(DataKind)  aByte,
+     Ref(DataKind)  aMask)
 {
     ODL_ENTER(); //####
     ODL_P2(&aByte, &aMask); //####
@@ -623,7 +623,7 @@ nImO::Map::getTypeTag
 
 nImO::ComparisonStatus
 nImO::Map::greaterThan
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -657,7 +657,7 @@ nImO::Map::greaterThan
 
 nImO::ComparisonStatus
 nImO::Map::greaterThanOrEqual
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -687,7 +687,7 @@ nImO::Map::greaterThanOrEqual
 
 nImO::ComparisonStatus
 nImO::Map::lessThan
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -721,7 +721,7 @@ nImO::Map::lessThan
 
 nImO::ComparisonStatus
 nImO::Map::lessThanOrEqual
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -770,7 +770,7 @@ nImO::Map::operator=
 
 std::ostream &
 nImO::Map::operator<<
-    (std::ostream & out)
+    (Ref(std::ostream)  out)
     const
 {
     ODL_OBJENTER(); //####
@@ -787,8 +787,8 @@ nImO::Map::operator<<
 
 void
 nImO::Map::printToStringBuffer
-    (StringBuffer & outBuffer,
-     const bool     squished)
+    (Ref(StringBuffer)  outBuffer,
+     const bool         squished)
     const
 {
     ODL_OBJENTER(); //####
@@ -830,9 +830,9 @@ nImO::Map::printToStringBuffer
 
 void
 nImO::Map::printToStringBufferAsJSON
-    (StringBuffer & outBuffer,
-     const bool     asKey,
-     const bool     squished)
+    (Ref(StringBuffer)  outBuffer,
+     const bool         asKey,
+     const bool         squished)
     const
 {
     NIMO_UNUSED_VAR_(asKey);
@@ -916,8 +916,8 @@ nImO::Map::random
 
 nImO::SpValue
 nImO::Map::readFromStringBuffer // cppcheck-suppress duplInheritedMember
-    (const StringBuffer &   inBuffer,
-     size_t &               position)
+    (CRef(StringBuffer) inBuffer,
+     Ref(size_t)        position)
 {
     ODL_ENTER(); //####
     ODL_P2(&inBuffer, &position); //####
@@ -1059,7 +1059,7 @@ nImO::Map::size
 
 void
 nImO::Map::writeToMessage
-    (Message &  outMessage)
+    (Ref(Message)   outMessage)
     const
 {
     ODL_OBJENTER(); //####

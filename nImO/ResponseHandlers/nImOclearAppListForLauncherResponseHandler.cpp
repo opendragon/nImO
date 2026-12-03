@@ -92,7 +92,7 @@ nImO::ClearAppListForLauncherResponseHandler::ClearAppListForLauncherResponseHan
 
 bool
 nImO::ClearAppListForLauncherResponseHandler::doIt
-    (const Array &  stuff)
+    (CRef(Array)    stuff)
 {
     ODL_OBJENTER(); //####
     bool    okSoFar{false};

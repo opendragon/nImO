@@ -76,8 +76,8 @@ namespace nImO
      @c false otherwise. */
     bool
     DecodeMIMEToBytes
-        (const StdStringVector &    inValue,
-         ByteVector &               outBytes);
+        (CRef(StdStringVector)  inValue,
+         Ref(ByteVector)        outBytes);
 
     /*! @brief Convert a MIME-encoded string into the corresponding bytes.
      @param[in] inValue The MIME-encoding of the bytes to be converted.
@@ -86,8 +86,8 @@ namespace nImO
      @c false otherwise. */
     bool
     DecodeMIMEToBytes
-        (const std::string &    inValue,
-         ByteVector &           outBytes);
+        (CRef(std::string)  inValue,
+         Ref(ByteVector)    outBytes);
 
     /*! @brief Convert a sequence of bytes into a sequence of MIME-encoded strings.
      @param[out] outValue The MIME encoding of the sequence of bytes.
@@ -95,17 +95,17 @@ namespace nImO
      @param[in] numBytes The number of bytes to be encoded. */
     void
     EncodeBytesAsMIME
-        (StdStringVector &  outValue,
-         CPtr(void)         inBytes,
-         const size_t       numBytes);
+        (Ref(StdStringVector)   outValue,
+         CPtr(void)             inBytes,
+         const size_t           numBytes);
 
     /*! @brief Convert a string into a sequence of MIME-encoded strings.
      @param[out] outValue The MIME encoding of the sequence of bytes.
      @param[in] inString The characters to be encoded. */
     inline void
     EncodeBytesAsMIME
-        (StdStringVector &      outValue,
-         const std::string &    inString)
+        (Ref(StdStringVector)   outValue,
+         CRef(std::string)      inString)
     {
         EncodeBytesAsMIME(outValue, inString.data(), inString.length());
     }

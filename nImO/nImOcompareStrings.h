@@ -77,7 +77,7 @@ namespace nImO
             /*! @brief The copy constructor.
             @param[in] other The object to be copied. */
             inline CompareStrings
-                (const CompareStrings &	other)
+                (CRef(CompareStrings)   other)
             {
                 NIMO_UNUSED_VAR_(other);
             }
@@ -102,8 +102,8 @@ namespace nImO
             @return @c true if the first string is less than the second. */
             bool
             operator()
-                (const std::string &    lhs,
-                 const std::string &    rhs)
+                (CRef(std::string)  lhs,
+                 CRef(std::string)  rhs)
                 const;
 
             /*! @brief Compare two Values, returning @c true if the first is less than the second.

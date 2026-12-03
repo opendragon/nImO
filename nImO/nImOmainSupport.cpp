@@ -117,11 +117,11 @@ nImO::CatchSignal
 bool
 nImO::CloseConnection
     (SpNetworkingContext    context,
-     const std::string &    nodeName,
+     CRef(std::string)      nodeName,
      SpRegistryProxy        proxy,
-     const std::string &    path,
+     CRef(std::string)      path,
      const bool             isFrom,
-     bool &                 reported)
+     Ref(bool)              reported)
 {
     ODL_ENTER(); //####
     ODL_P2(context.get(), proxy.get()); //####
@@ -132,7 +132,7 @@ nImO::CloseConnection
 
     if (statusWithInfo.first.first)
     {
-        const auto &    theConnection{statusWithInfo.second};
+        auto &  theConnection{statusWithInfo.second};
 
         if (theConnection._found)
         {
@@ -264,8 +264,8 @@ nImO::GetPathToExecutable
 
 std::string
 nImO::MakeOption
-    (const std::string &    shortForm,
-     const std::string &    longForm)
+    (CRef(std::string)  shortForm,
+     CRef(std::string)  longForm)
 {
     ODL_ENTER(); //####
     ODL_S2s(shortForm, longForm); //####
@@ -296,7 +296,7 @@ nImO::MakeOption
 
 void
 nImO::SetBreakHandler
-    (const SimpleLambda &   sigFunctor)
+    (CRef(SimpleLambda) sigFunctor)
 {
     lSpecialSignalLambda = sigFunctor;
 } // nImO::SetBreakHandler
@@ -304,12 +304,12 @@ nImO::SetBreakHandler
 void
 nImO::StopConnection
     (SpNetworkingContext    ourContext,
-     Connection &           fromConnection,
-     const std::string &    fromNode,
-     const std::string &    fromPath,
-     Connection &           toConnection,
-     const std::string &    toNode,
-     const std::string &    toPath)
+     Ref(Connection)        fromConnection,
+     CRef(std::string)      fromNode,
+     CRef(std::string)      fromPath,
+     Ref(Connection)        toConnection,
+     CRef(std::string)      toNode,
+     CRef(std::string)      toPath)
 {
     auto    argArray1{std::make_shared<nImO::Array>()};
     auto    handler1{std::make_unique<nImO::StopSenderResponseHandler>()};

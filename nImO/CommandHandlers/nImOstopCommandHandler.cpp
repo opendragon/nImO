@@ -81,7 +81,7 @@
 
 nImO::StopCommandHandler::StopCommandHandler
     (SpServiceContext       owner,
-     const SimpleLambda &   callback) :
+     CRef(SimpleLambda)   callback) :
         inherited{owner}, _callback(callback)
 {
     ODL_ENTER(); //####
@@ -95,9 +95,9 @@ nImO::StopCommandHandler::StopCommandHandler
 
 bool
 nImO::StopCommandHandler::doIt
-    (BTCP::socket & socket,
-     const Array &  arguments,
-     std::string &  reason)
+    (Ref(BTCP::socket)  socket,
+     CRef(Array)        arguments,
+     Ref(std::string)   reason)
     const
 {
     NIMO_UNUSED_VAR_(arguments);

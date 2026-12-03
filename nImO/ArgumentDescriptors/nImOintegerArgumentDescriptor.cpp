@@ -87,14 +87,14 @@ using namespace nImO;
 #endif // defined(__APPLE__)
 
 IntegerArgumentDescriptor::IntegerArgumentDescriptor
-    (const std::string &    argName,
-     const std::string &    argDescription,
-     const ArgumentMode     argMode,
-     const int              defaultValue,
-     const bool             hasMinimumValue,
-     const int              minimumValue,
-     const bool             hasMaximumValue,
-     const int              maximumValue) :
+    (CRef(std::string)  argName,
+     CRef(std::string)  argDescription,
+     const ArgumentMode argMode,
+     const int          defaultValue,
+     const bool         hasMinimumValue,
+     const int          minimumValue,
+     const bool         hasMaximumValue,
+     const int          maximumValue) :
         inherited{argName, argDescription, argMode}, _defaultValue{defaultValue}, _hasMaximumValue{hasMaximumValue},
         _hasMinimumValue{hasMinimumValue}, _maximumValue{maximumValue}, _minimumValue{minimumValue}
 {
@@ -107,7 +107,7 @@ IntegerArgumentDescriptor::IntegerArgumentDescriptor
 } // IntegerArgumentDescriptor::IntegerArgumentDescriptor
 
 IntegerArgumentDescriptor::IntegerArgumentDescriptor
-    (const IntegerArgumentDescriptor &  other) :
+    (CRef(IntegerArgumentDescriptor)    other) :
         inherited{other}, _currentValue{other._currentValue}, _defaultValue{other._defaultValue}, _hasMaximumValue{other._hasMaximumValue},
         _hasMinimumValue{other._hasMinimumValue}, _maximumValue{other._maximumValue}, _minimumValue{other._minimumValue}
 {
@@ -236,7 +236,7 @@ IntegerArgumentDescriptor::getType
 
 IntegerArgumentDescriptor &
 IntegerArgumentDescriptor::operator=
-    (const IntegerArgumentDescriptor &  other)
+    (CRef(IntegerArgumentDescriptor)    other)
 {
     if (this != &other)
     {
@@ -270,7 +270,7 @@ IntegerArgumentDescriptor::operator=
 
 SpBaseArgumentDescriptor
 IntegerArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
-    (const std::string &    inString)
+    (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
     ODL_S1s(inString); //####
@@ -363,7 +363,7 @@ IntegerArgumentDescriptor::setToDefaultValue
 
 void
 IntegerArgumentDescriptor::swap
-    (IntegerArgumentDescriptor &    other)
+    (Ref(IntegerArgumentDescriptor) other)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&other); //####
@@ -400,7 +400,7 @@ IntegerArgumentDescriptor::toString
 
 bool
 IntegerArgumentDescriptor::validate
-    (const std::string &    value)
+    (CRef(std::string)  value)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(value); //####

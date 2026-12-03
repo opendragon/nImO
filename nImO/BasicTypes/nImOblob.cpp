@@ -194,7 +194,7 @@ nImO::Blob::Blob
 } // nImO::Blob::Blob
 
 nImO::Blob::Blob
-    (const Blob &   other) :
+    (CRef(Blob) other) :
         inherited{}, _size{0}, _value{}
 {
     ODL_ENTER(); //####
@@ -254,7 +254,7 @@ nImO::Blob::basicType
 
 bool
 nImO::Blob::deeplyEqualTo
-    (const Value &  other,
+    (CRef(Value)    other,
      const bool     ignoreCase)
     const
 {
@@ -277,7 +277,7 @@ nImO::Blob::deeplyEqualTo
 
 std::ostream &
 nImO::Blob::describe
-    (std::ostream & output)
+    (Ref(std::ostream)  output)
     const
 {
     ODL_OBJENTER(); //####
@@ -289,7 +289,7 @@ nImO::Blob::describe
 
 nImO::ComparisonStatus
 nImO::Blob::equalTo
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -320,10 +320,10 @@ nImO::Blob::equalTo
 
 nImO::SpValue
 nImO::Blob::extractValue
-    (const Message &    theMessage,
-     const int          leadByte,
-     size_t &           position,
-     SpValue            parentValue)
+    (CRef(Message)  theMessage,
+     const int      leadByte,
+     Ref(size_t)    position,
+     SpValue        parentValue)
 {
     ODL_ENTER(); //####
     ODL_P3(&theMessage, &position, parentValue.get()); //####
@@ -414,8 +414,8 @@ nImO::Blob::extractValue
 
 nImO::Value::Extractor
 nImO::Blob::getExtractionInfo
-    (DataKind & aByte,
-     DataKind & aMask)
+    (Ref(DataKind)  aByte,
+     Ref(DataKind)  aMask)
 {
     ODL_ENTER(); //####
     ODL_P2(&aByte, &aMask); //####
@@ -439,7 +439,7 @@ nImO::Blob::getTypeTag
 
 nImO::ComparisonStatus
 nImO::Blob::greaterThan
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -474,7 +474,7 @@ nImO::Blob::greaterThan
 
 nImO::ComparisonStatus
 nImO::Blob::greaterThanOrEqual
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -505,7 +505,7 @@ nImO::Blob::greaterThanOrEqual
 
 nImO::ComparisonStatus
 nImO::Blob::lessThan
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -540,7 +540,7 @@ nImO::Blob::lessThan
 
 nImO::ComparisonStatus
 nImO::Blob::lessThanOrEqual
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -571,7 +571,7 @@ nImO::Blob::lessThanOrEqual
 
 nImO::Blob &
 nImO::Blob::operator=
-    (const Blob &   other)
+    (CRef(Blob) other)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&other); //####
@@ -608,7 +608,7 @@ nImO::Blob::operator=
 
 std::ostream &
 nImO::Blob::operator<<
-    (std::ostream & out)
+    (Ref(std::ostream)  out)
     const
 {
     ODL_OBJENTER(); //####
@@ -620,8 +620,8 @@ nImO::Blob::operator<<
 
 void
 nImO::Blob::printToStringBuffer
-    (StringBuffer & outBuffer,
-     const bool     squished)
+    (Ref(StringBuffer)  outBuffer,
+     const bool         squished)
     const
 {
     NIMO_UNUSED_VAR_(squished);
@@ -634,9 +634,9 @@ nImO::Blob::printToStringBuffer
 
 void
 nImO::Blob::printToStringBufferAsJSON
-    (StringBuffer & outBuffer,
-     const bool     asKey,
-     const bool     squished)
+    (Ref(StringBuffer)  outBuffer,
+     const bool         asKey,
+     const bool         squished)
     const
 {
     NIMO_UNUSED_VAR_(asKey);
@@ -650,7 +650,7 @@ nImO::Blob::printToStringBufferAsJSON
 
 void
 nImO::Blob::writeToMessage
-    (Message &  outMessage)
+    (Ref(Message)   outMessage)
     const
 {
     ODL_OBJENTER(); //####

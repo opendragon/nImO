@@ -108,10 +108,10 @@ catchSignal
  @return Zero on success and non-zero on failure. */
 static int
 attemptExtractValueAndCheck
-    (Message &              stuff,
-     CPtr(DataKind)         insertedContents,
-     const size_t           insertedSize,
-     const std::string &    expectedFlawString)
+    (Ref(Message)       stuff,
+     CPtr(DataKind)     insertedContents,
+     const size_t       insertedSize,
+     CRef(std::string)  expectedFlawString)
 {
     ODL_ENTER(); //####
     ODL_P2(&stuff, insertedContents); //####
@@ -160,7 +160,7 @@ static int
 doTestMessageInitialEndTag
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -214,7 +214,7 @@ static int
 doTestMessageTerminalStartTag
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -269,7 +269,7 @@ static int
 doTestEmptyMessageWithContent
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -327,7 +327,7 @@ static int
 doTestNonEmptyMessageWithoutContent
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -386,7 +386,7 @@ static int
 doTestNonEmptyMessageWithMismatchedInitialStartTag
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -448,7 +448,7 @@ static int
 doTestNonEmptyMessageWithMismatchedTerminalEndTag
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -510,7 +510,7 @@ static int
 doTestNonEmptyMessageWithInvalidContentTag
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -571,7 +571,7 @@ static int
 doTestNonEmptyMessageWithZeroDoubleCount
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -634,7 +634,7 @@ static int
 doTestNonEmptyMessageWithStringWithInvalidLength
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -698,7 +698,7 @@ static int
 doTestNonEmptyMessageWithBlobWithInvalidLength
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -762,7 +762,7 @@ static int
 doTestNonEmptyMessageWithArrayWithInitialEndTag
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -829,7 +829,7 @@ static int
 doTestNonEmptyMessageWithArrayWithTerminalStartTag
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -896,7 +896,7 @@ static int
 doTestNonEmptyMessageWithEmptyArrayWithContent
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -966,7 +966,7 @@ static int
 doTestNonEmptyMessageWithNonEmptyArrayWithoutContent
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1038,7 +1038,7 @@ static int
 doTestNonEmptyMessageWithNonEmptyArrayWithInvalidCount
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1109,7 +1109,7 @@ static int
 doTestNonEmptyMessageWithNonEmptyArrayWithTooFewValues
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1187,7 +1187,7 @@ static int
 doTestNonEmptyMessageWithNonEmptyArrayWithTooManyValues
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1268,7 +1268,7 @@ static int
 doTestNonEmptyMessageWithNonEmptyArrayWithTooManyDoubles
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1359,7 +1359,7 @@ static int
 doTestNonEmptyMessageWithMapWithInitialEndTag
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1426,7 +1426,7 @@ static int
 doTestNonEmptyMessageWithMapWithTerminalStartTag
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1493,7 +1493,7 @@ static int
 doTestNonEmptyMessageWithEmptyMapWithContent
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1563,7 +1563,7 @@ static int
 doTestNonEmptyMessageWithNonEmptyMapWithoutContent
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1635,7 +1635,7 @@ static int
 doTestNonEmptyMessageWithNonEmptyMapWithInvalidCount
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1706,7 +1706,7 @@ static int
 doTestNonEmptyMessageWithNonEmptyMapWithTooFewValues
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1790,7 +1790,7 @@ static int
 doTestNonEmptyMessageWithNonEmptyMapWithTooManyValues
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1874,7 +1874,7 @@ static int
 doTestNonEmptyMessageWithNonEmptyMapWithIncompletePair
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -1955,7 +1955,7 @@ static int
 doTestNonEmptyMessageWithSetWithInitialEndTag
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2022,7 +2022,7 @@ static int
 doTestNonEmptyMessageWithSetWithTerminalStartTag
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2089,7 +2089,7 @@ static int
 doTestNonEmptyMessageWithEmptySetWithContent
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2159,7 +2159,7 @@ static int
 doTestNonEmptyMessageWithNonEmptySetWithoutContent
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2231,7 +2231,7 @@ static int
 doTestNonEmptyMessageWithNonEmptySetWithInvalidCount
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2302,7 +2302,7 @@ static int
 doTestNonEmptyMessageWithNonEmptySetWithTooFewValues
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2380,7 +2380,7 @@ static int
 doTestNonEmptyMessageWithNonEmptySetWithTooManyValues
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2461,7 +2461,7 @@ static int
 doTestNonEmptyMessageWithVectorWithInitialEndTag
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2528,7 +2528,7 @@ static int
 doTestNonEmptyMessageWithVectorWithTerminalStartTag
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2595,7 +2595,7 @@ static int
 doTestNonEmptyMessageWithEmptyVectorWithContent
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2665,7 +2665,7 @@ static int
 doTestNonEmptyMessageWithNonEmptyVectorWithoutContent
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2737,7 +2737,7 @@ static int
 doTestNonEmptyMessageWithNonEmptyVectorWithInvalidCount
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2808,7 +2808,7 @@ static int
 doTestNonEmptyMessageWithNonEmptyVectorWithTooFewValues
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2886,7 +2886,7 @@ static int
 doTestNonEmptyMessageWithNonEmptyVectorWithTooManyValues
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -2967,7 +2967,7 @@ static int
 doTestNonEmptyMessageWithNonEmptyVectorWithTooManyDoubles
     (CPtr(char)     launchPath,
      const int      argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     NIMO_UNUSED_VAR_(launchPath);
     NIMO_UNUSED_VAR_(argc);
@@ -3059,7 +3059,7 @@ doTestNonEmptyMessageWithNonEmptyVectorWithTooManyDoubles
 int
 main
     (int            argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     std::string progName{*argv};
     int         result{1};
@@ -3266,7 +3266,7 @@ main
             ODL_LOG("! (0 < --argc)"); //####
         }
     }
-    catch (const std::string &  fault)
+    catch (CRef(std::string) fault)
     {
         std::cerr << "Exception: " << fault << "\n";
         result = -1;

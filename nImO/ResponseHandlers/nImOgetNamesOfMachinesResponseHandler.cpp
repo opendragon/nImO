@@ -92,7 +92,7 @@ nImO::GetNamesOfMachinesResponseHandler::GetNamesOfMachinesResponseHandler
 
 bool
 nImO::GetNamesOfMachinesResponseHandler::doIt
-    (const Array &  stuff)
+    (CRef(Array)    stuff)
 {
     ODL_OBJENTER(); //####
     bool    okSoFar{false};

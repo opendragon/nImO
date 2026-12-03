@@ -160,13 +160,13 @@ checkFilePath
 #endif // defined(__APPLE__)
 
 FilePathArgumentDescriptor::FilePathArgumentDescriptor
-    (const std::string &    argName,
-     const std::string &    argDescription,
-     const ArgumentMode     argMode,
-     const std::string &    pathPrefix,
-     const std::string &    pathSuffix,
-     const bool             forOutput,
-     const bool             useRandomPath) :
+    (CRef(std::string)  argName,
+     CRef(std::string)  argDescription,
+     const ArgumentMode argMode,
+     CRef(std::string)  pathPrefix,
+     CRef(std::string)  pathSuffix,
+     const bool         forOutput,
+     const bool         useRandomPath) :
         inherited{argName, argDescription, argMode, pathPrefix}, _defaultSet{false}, _forOutput{forOutput}, _pathPrefix{pathPrefix}, _pathSuffix{pathSuffix},
         _useRandomPath{useRandomPath}
 {
@@ -179,7 +179,7 @@ FilePathArgumentDescriptor::FilePathArgumentDescriptor
 } // FilePathArgumentDescriptor::FilePathArgumentDescriptor
 
 FilePathArgumentDescriptor::FilePathArgumentDescriptor
-    (const FilePathArgumentDescriptor & other) :
+    (CRef(FilePathArgumentDescriptor)   other) :
         inherited{other}, _defaultSet{false}, _forOutput{other._forOutput}, _pathPrefix{other._pathPrefix}, _pathSuffix{other._pathSuffix},
         _useRandomPath{other._useRandomPath}
 {
@@ -285,7 +285,7 @@ FilePathArgumentDescriptor::getType
 
 bool
 FilePathArgumentDescriptor::isForFiles
-    (bool & isForOutput)
+    (Ref(bool)  isForOutput)
     const
 {
     ODL_OBJENTER(); //####
@@ -297,7 +297,7 @@ FilePathArgumentDescriptor::isForFiles
 
 FilePathArgumentDescriptor &
 FilePathArgumentDescriptor::operator=
-    (const FilePathArgumentDescriptor & other)
+    (CRef(FilePathArgumentDescriptor)   other)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&other); //####
@@ -333,7 +333,7 @@ FilePathArgumentDescriptor::operator=
 
 SpBaseArgumentDescriptor
 FilePathArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
-    (const std::string &    inString)
+    (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
     ODL_S1s(inString); //####
@@ -414,7 +414,7 @@ FilePathArgumentDescriptor::setToDefaultValue
 
 void
 FilePathArgumentDescriptor::swap
-    (FilePathArgumentDescriptor &   other)
+    (Ref(FilePathArgumentDescriptor)    other)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&other); //####
@@ -444,7 +444,7 @@ FilePathArgumentDescriptor::toString
 
 bool
 FilePathArgumentDescriptor::validate
-    (const std::string &    value)
+    (CRef(std::string)  value)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(value); //####

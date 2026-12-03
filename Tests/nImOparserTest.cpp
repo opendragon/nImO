@@ -103,7 +103,7 @@ catchSignal
  the object representation as a string. */
 static int
 compareValueWithString
-    (const Value &  aValue,
+    (CRef(Value)    aValue,
      CPtr(char)     aString)
 {
     ODL_ENTER(); //####
@@ -949,7 +949,7 @@ doTestParseVectorValue
 int
 main
     (int            argc,
-     Ptr(Ptr(char)) argv)
+     Handle(char)   argv)
 {
     std::string progName{*argv};
     int         result{1};
@@ -1039,7 +1039,7 @@ main
             ODL_LOG("! (3 < --argc)"); //####
         }
     }
-    catch (const std::string &  fault)
+    catch (CRef(std::string) fault)
     {
         std::cerr << "Exception: " << fault << "\n";
         result = -1;

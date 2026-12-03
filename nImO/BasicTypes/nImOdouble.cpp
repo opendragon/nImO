@@ -100,7 +100,7 @@ nImO::Double::Double
 } // nImO::Double::Double
 
 nImO::Double::Double
-    (const Double & other) :
+    (CRef(Double)   other) :
         inherited{}, _floatValue{other._floatValue}
 {
     ODL_ENTER(); //####
@@ -146,7 +146,7 @@ nImO::Double::basicType
 
 bool
 nImO::Double::deeplyEqualTo
-    (const Value &  other,
+    (CRef(Value)    other,
      const bool     ignoreCase)
     const
 {
@@ -169,7 +169,7 @@ nImO::Double::deeplyEqualTo
 
 std::ostream &
 nImO::Double::describe
-    (std::ostream & output)
+    (Ref(std::ostream)  output)
     const
 {
     ODL_OBJENTER(); //####
@@ -193,7 +193,7 @@ nImO::Double::enumerationType
 
 nImO::ComparisonStatus
 nImO::Double::equalTo
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -231,10 +231,10 @@ nImO::Double::equalTo
 
 nImO::SpValue
 nImO::Double::extractValue
-    (const Message &    theMessage,
-     const int          leadByte,
-     size_t &           position,
-     SpValue            parentValue)
+    (CRef(Message)  theMessage,
+     const int      leadByte,
+     Ref(size_t)    position,
+     SpValue        parentValue)
 {
     ODL_ENTER(); //####
     ODL_P3(&theMessage, &position, parentValue.get()); //####
@@ -326,8 +326,8 @@ nImO::Double::extractValue
 
 nImO::Value::Extractor
 nImO::Double::getExtractionInfo
-    (DataKind & aByte,
-     DataKind & aMask)
+    (Ref(DataKind)  aByte,
+     Ref(DataKind)  aMask)
 {
     ODL_ENTER(); //####
     ODL_P2(&aByte, &aMask); //####
@@ -351,7 +351,7 @@ nImO::Double::getTypeTag
 
 nImO::ComparisonStatus
 nImO::Double::greaterThan
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -393,7 +393,7 @@ nImO::Double::greaterThan
 
 nImO::ComparisonStatus
 nImO::Double::greaterThanOrEqual
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -431,7 +431,7 @@ nImO::Double::greaterThanOrEqual
 
 nImO::ComparisonStatus
 nImO::Double::lessThan
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -473,7 +473,7 @@ nImO::Double::lessThan
 
 nImO::ComparisonStatus
 nImO::Double::lessThanOrEqual
-    (const Value &  other)
+    (CRef(Value)    other)
     const
 {
     ODL_OBJENTER(); //####
@@ -527,7 +527,7 @@ nImO::Double::operator=
 
 std::ostream &
 nImO::Double::operator<<
-    (std::ostream & out)
+    (Ref(std::ostream)  out)
     const
 {
     ODL_OBJENTER(); //####
@@ -539,8 +539,8 @@ nImO::Double::operator<<
 
 void
 nImO::Double::printToStringBuffer
-    (StringBuffer & outBuffer,
-     const bool     squished)
+    (Ref(StringBuffer)  outBuffer,
+     const bool         squished)
     const
 {
     NIMO_UNUSED_VAR_(squished);
@@ -553,9 +553,9 @@ nImO::Double::printToStringBuffer
 
 void
 nImO::Double::printToStringBufferAsJSON
-    (StringBuffer & outBuffer,
-     const bool     asKey,
-     const bool     squished)
+    (Ref(StringBuffer)  outBuffer,
+     const bool         asKey,
+     const bool         squished)
     const
 {
     NIMO_UNUSED_VAR_(asKey);
@@ -569,7 +569,7 @@ nImO::Double::printToStringBufferAsJSON
 
 void
 nImO::Double::writeToMessage
-    (Message &  outMessage)
+    (Ref(Message)   outMessage)
     const
 {
     ODL_OBJENTER(); //####
@@ -587,8 +587,8 @@ nImO::Double::writeToMessage
 
 void
 nImO::Double::writeValuesToMessage
-    (std::queue<double> &   values,
-     nImO::Message &        outMessage)
+    (Ref(std::queue<double>)    values,
+     Ref(nImO::Message)         outMessage)
 {
     ODL_ENTER(); //####
     ODL_P2(&values, &outMessage); //####

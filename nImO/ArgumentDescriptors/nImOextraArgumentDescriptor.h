@@ -88,13 +88,13 @@ namespace nImO
             @param[in] argName The name of the command-line argument.
             @param[in] argDescription A description of the command-line argument. */
             ExtraArgumentDescriptor
-                (const std::string &    argName,
-                 const std::string &    argDescription);
+                (CRef(std::string)  argName,
+                 CRef(std::string)  argDescription);
 
             /*! @brief The copy constructor.
             @param[in] other The object to be copied. */
             ExtraArgumentDescriptor
-                (const ExtraArgumentDescriptor &    other);
+                (CRef(ExtraArgumentDescriptor)  other);
 
             /*! @brief The move constructor.
             @param[in] other The object to be moved. */
@@ -114,7 +114,7 @@ namespace nImO
              @return The updated object. */
             ExtraArgumentDescriptor &
             operator=
-                (const ExtraArgumentDescriptor &    other);
+                (CRef(ExtraArgumentDescriptor)  other);
 
             /*! @brief The move assignment operator.
              @param[in] other The object to be moved.
@@ -129,13 +129,13 @@ namespace nImO
             @return A valid descriptor or @c nullptr if the input is not recognized. */
             static SpBaseArgumentDescriptor
             parseArgString // cppcheck-suppress duplInheritedMember
-                (const std::string &    inString);
+                (CRef(std::string)  inString);
 
             /*! @brief Exchanges the contents of the object with those of other.
             @param[in,out] other The object to be swapped with. */
             void
             swap
-                (ExtraArgumentDescriptor &  other);
+                (Ref(ExtraArgumentDescriptor)   other);
 
         protected :
             // Protected methods.
@@ -209,7 +209,7 @@ namespace nImO
             otherwise. */
             bool
             validate
-                (const std::string &    value)
+                (CRef(std::string)  value)
                 override;
 
         public :

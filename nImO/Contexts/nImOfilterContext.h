@@ -82,11 +82,11 @@ namespace nImO
              @param[in] nodeName The @nImO-visible name of the executing program. */
             FilterContext
                 (const int              argc,
-                 Ptr(Ptr(char))         argv,
+                 Handle(char)           argv,
                  const MissingModeType  missingMode = MissingModeType::kIgnore,
-                 const std::string &    tagForLogging = ""s,
+                 CRef(std::string)      tagForLogging = ""s,
                  const bool             logging = false,
-                 const std::string &    nodeName = ""s);
+                 CRef(std::string)      nodeName = ""s);
 
         protected :
             // Protected methods.

@@ -92,7 +92,7 @@ nImO::GetChannelLimitsResponseHandler::GetChannelLimitsResponseHandler
 
 bool
 nImO::GetChannelLimitsResponseHandler::doIt
-    (const Array &  stuff)
+    (CRef(Array)    stuff)
 {
     ODL_OBJENTER(); //####
     bool    okSoFar{false};

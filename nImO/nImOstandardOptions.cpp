@@ -92,7 +92,7 @@ static nImO::SpValue    lConfigurationValues;
 
 void
 nImO::CheckArgumentDescriptions
-    (const DescriptorVector &   argumentList)
+    (CRef(DescriptorVector) argumentList)
 {
     ODL_ENTER(); //####
     ODL_P1(&argumentList); //####
@@ -128,7 +128,7 @@ nImO::CheckArgumentDescriptions
 
 boost::optional<nImO::SpValue>
 nImO::GetConfiguredValue
-    (const std::string &    key)
+    (CRef(std::string)  key)
 {
     ODL_ENTER(); //####
     ODL_S1s(key); //####
@@ -150,7 +150,7 @@ nImO::GetConfiguredValue
 
 void
 nImO::LoadConfiguration
-    (const std::string &    configFilePath)
+    (CRef(std::string)  configFilePath)
 {
     ODL_ENTER(); //####
     ODL_S1s(configFilePath); //####
@@ -197,17 +197,17 @@ nImO::LoadConfiguration
 
 bool
 nImO::ProcessStandardOptions
-    (const int                  argc,
-     Ptr(Ptr(char))             argv,
-     const DescriptorVector &   argumentDescriptions,
-     const std::string &        utilityDescription,
-     const std::string &        utilityExample,
-     const int                  year,
-     const std::string &        copyrightHolder,
-     StandardOptions &          optionValues,
-     HelpFunction               helper,
-     const OptionsMask          optionsToIgnore,
-     Ptr(StdStringVector)       arguments)
+    (const int              argc,
+     Handle(char)           argv,
+     CRef(DescriptorVector) argumentDescriptions,
+     CRef(std::string)      utilityDescription,
+     CRef(std::string)      utilityExample,
+     const int              year,
+     CRef(std::string)      copyrightHolder,
+     Ref(StandardOptions)   optionValues,
+     HelpFunction           helper,
+     const OptionsMask      optionsToIgnore,
+     Ptr(StdStringVector)   arguments)
 {
     ODL_ENTER(); //####
     ODL_I2(argc, year); //####
@@ -268,7 +268,7 @@ nImO::ProcessStandardOptions
     Option_::Descriptor         usage[13]; // first, autolaunch, config, describe, expanded, help, json, log, machine, nimo, tabs, version, last
     Ptr(Option_::Descriptor)    usageWalker{usage};
     int                         argcWork{argc};
-    Ptr(Ptr(char))              argvWork{argv};
+    Handle(char)                argvWork{argv};
     auto                        usageString{"USAGE: "s};
     auto                        argList{ArgumentsToArgString(argumentDescriptions)};
 

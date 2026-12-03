@@ -85,15 +85,15 @@ namespace nImO
              @param[in] argMode The mode of the command-line argument.
              @param[in] defaultValue The default value for the command-line argument. */
             LogicalArgumentDescriptor
-                (const std::string &    argName,
-                 const std::string &    argDescription,
-                 const ArgumentMode     argMode,
-                 const bool             defaultValue = false);
+                (CRef(std::string)  argName,
+                 CRef(std::string)  argDescription,
+                 const ArgumentMode argMode,
+                 const bool         defaultValue = false);
 
             /*! @brief The copy constructor.
              @param[in] other The object to be copied. */
             LogicalArgumentDescriptor
-                (const LogicalArgumentDescriptor & other);
+                (CRef(LogicalArgumentDescriptor)    other);
 
             /*! @brief The move constructor.
              @param[in] other The object to be moved. */
@@ -153,7 +153,7 @@ namespace nImO
              @return The updated object. */
             LogicalArgumentDescriptor &
             operator=
-                (const LogicalArgumentDescriptor &  other);
+                (CRef(LogicalArgumentDescriptor)    other);
 
             /*! @brief The move assignment operator.
              @param[in] other The object to be moved.
@@ -168,13 +168,13 @@ namespace nImO
              @return A valid descriptor or @c nullptr if the input is not recognized. */
             static SpBaseArgumentDescriptor
             parseArgString // cppcheck-suppress duplInheritedMember
-                (const std::string &    inString);
+                (CRef(std::string)  inString);
 
             /*! @brief Exchanges the contents of the object with those of other.
              @param[in,out] other The object to be swapped with. */
             void
             swap
-                (LogicalArgumentDescriptor &   other);
+                (Ref(LogicalArgumentDescriptor) other);
 
         protected :
             // Protected methods.
@@ -223,7 +223,7 @@ namespace nImO
              otherwise. */
             bool
             validate
-                (const std::string &    value)
+                (CRef(std::string)  value)
                 override;
 
         public :

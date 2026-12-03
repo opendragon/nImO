@@ -119,14 +119,14 @@ namespace nImO
              @return @c true if a channel was created and added. */
             bool
             addInputChannel
-                (const std::string &    path);
+                (CRef(std::string)  path);
 
             /*! @brief Add an output channel.
              @param[in] path The path for the channel.
              @return @c true is a channel was created and added. */
             bool
             addOutputChannel
-                (const std::string &    path);
+                (CRef(std::string)  path);
 
             /*! @brief Check for connected input channels.
              @return @c true if (at least) one input channel is connected. */
@@ -161,7 +161,7 @@ namespace nImO
              @peram[out] outChannels A vector which will contain all the available output channels. */
             void
             collectOutputChannels
-                (OutChannelVector & outChannels)
+                (Ref(OutChannelVector)  outChannels)
                 const;
 
             /*! @brief Retrieve the maximum number of allowed input and output channels.
@@ -169,8 +169,8 @@ namespace nImO
              @param[out] maxOutputChannels The maximum number of allowed output channels, @c -1 if unrestricted. */
             inline void
             getChannelLimits
-                (int64_t &  maxInputChannels,
-                 int64_t &  maxOutputChannels)
+                (Ref(int64_t)   maxInputChannels,
+                 Ref(int64_t)   maxOutputChannels)
                 const
             {
                 maxInputChannels = _maxInputChannels;
@@ -193,14 +193,14 @@ namespace nImO
              @return The input channel with the provided name. */
             SpInChannel
             getInputChannel
-                (const std::string &    path)
+                (CRef(std::string)  path)
                 const;
 
             /*! @brief Generate a list of the names of the input channels.
              @param[out] names A list of the names of the input channels. */
             void
             getInputChannelNames
-                (StdStringVector &  names)
+                (Ref(StdStringVector)   names)
                 const;
 
             /*! @brief Return the next available message in the queue if there is one.
@@ -248,14 +248,14 @@ namespace nImO
              @return The output channel with the provided name. */
             SpOutChannel
             getOutputChannel
-                (const std::string &    path)
+                (CRef(std::string)  path)
                 const;
 
             /*! @brief Generate a list of the names of the output channels.
              @param[out] names A list of the names of the output channels. */
             void
             getOutputChannelNames
-                (StdStringVector &  names)
+                (Ref(StdStringVector)   names)
                 const;
 
             /*! @brief Return @c true if there is a message in the queue.
@@ -282,7 +282,7 @@ namespace nImO
              @return The MissingMode value corresponding to the name. */
             static MissingModeType
             missingModeFromName
-                (const std::string &    aName);
+                (CRef(std::string)  aName);
 
             /*! @brief Returns the set of names for MissingModeType values.
              @return The standard names for the MissingMode values. */
@@ -326,11 +326,11 @@ namespace nImO
              @param[in] nodeName The @nImO-visible name of the executing program. */
             InputOutputContext
                 (const int              argc,
-                 Ptr(Ptr(char))         argv,
+                 Handle(char)           argv,
                  const MissingModeType  missingMode,
-                 const std::string &    tagForLogging = ""s,
+                 CRef(std::string)      tagForLogging = ""s,
                  const bool             logging = false,
-                 const std::string &    nodeName = ""s);
+                 CRef(std::string)      nodeName = ""s);
 
         private :
             // Private methods.
@@ -377,8 +377,8 @@ namespace nImO
     void
     AddInputOutputHandlers
         (SpInputOutputContext   context,
-         DescriptorVector &     argumentList,
-         const SimpleLambda &   stopCallback = kDoNothingCallback,
+         Ref(DescriptorVector)  argumentList,
+         CRef(SimpleLambda)     stopCallback = kDoNothingCallback,
          Ptr(CallbackFunction)  addInputChannelCallback = nullptr,
          Ptr(CallbackFunction)  addOutputChannelCallback = nullptr);
 

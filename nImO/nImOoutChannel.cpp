@@ -92,9 +92,9 @@
 #endif // defined(__APPLE__)
 
 nImO::OutChannel::OutChannel
-    (InputOutputContext &   context,
-     const std::string &    path,
-     const int              index) :
+    (Ref(InputOutputContext)    context,
+     CRef(std::string)          path,
+     const int                  index) :
         inherited{context, path, index}
 {
     ODL_ENTER(); //####
@@ -191,8 +191,8 @@ nImO::OutChannel::send
                             {
                                 BA::async_write(*_tcpSocket, BA::buffer(*outString),
                                                          [this, outString]
-                                                         (const BSErr &        ec,
-                                                          const std::size_t    bytes_transferred)
+                                                         (CRef(BSErr)       ec,
+                                                          const std::size_t bytes_transferred)
                                                          {
                                                             if (ec)
                                                             {

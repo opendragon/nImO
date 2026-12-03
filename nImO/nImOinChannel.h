@@ -80,10 +80,10 @@ namespace nImO
              @param[in] path The path for the channel.
              @param[in] index The index of the channel. */
             InChannel
-                (ReceiveQueue &         inQueue,
-                 InputOutputContext &   context,
-                 const std::string &    path,
-                 const int              index = 0);
+                (Ref(ReceiveQueue)          inQueue,
+                 Ref(InputOutputContext)    context,
+                 CRef(std::string)          path,
+                 const int                  index = 0);
 
             /*! @brief The move constructor.
              @param[in] other The object to be moved. */
@@ -161,7 +161,7 @@ namespace nImO
             // Private fields.
 
             /*! @brief The destination for incoming messages. */
-            ReceiveQueue &  _inQueue;
+            Ref(ReceiveQueue)   _inQueue;
 
             /*! @brief The source IP address to match against. */
             IPv4Address _matchAddress{0};

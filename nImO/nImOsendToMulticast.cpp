@@ -92,8 +92,8 @@
 #endif // defined(__APPLE__)
 
 nImO::SendToMulticast::SendToMulticast
-    (nImO::SPservice            service,
-     const nImO::Connection &   theConnection) :
+    (nImO::SPservice        service,
+     CRef(nImO::Connection) theConnection) :
         _connection{theConnection}, _endpoint{BAIP::address_v4(_connection._address), _connection._port},
         _socket{*service, _endpoint.protocol()}
 {

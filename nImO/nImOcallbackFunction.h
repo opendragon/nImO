@@ -76,7 +76,7 @@ namespace nImO
 
             /*! @brief Return the reason for a failure.
              @return The reason for a failure. */
-            const std::string &
+            inline CRef(std::string)
             failureReason
                 (void)
                 const

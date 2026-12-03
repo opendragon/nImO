@@ -85,10 +85,10 @@ using namespace nImO;
 #endif // defined(__APPLE__)
 
 TimeArgumentDescriptor::TimeArgumentDescriptor
-    (const std::string &    argName,
-     const std::string &    argDescription,
-     const ArgumentMode     argMode,
-     const std::string &    defaultValue) :
+    (CRef(std::string)  argName,
+     CRef(std::string)  argDescription,
+     const ArgumentMode argMode,
+     CRef(std::string)  defaultValue) :
         inherited{argName, argDescription, argMode}
 {
     ODL_ENTER(); //####
@@ -100,7 +100,7 @@ TimeArgumentDescriptor::TimeArgumentDescriptor
 } // TimeArgumentDescriptor::TimeArgumentDescriptor
 
 TimeArgumentDescriptor::TimeArgumentDescriptor
-    (const TimeArgumentDescriptor &  other) :
+    (CRef(TimeArgumentDescriptor)   other) :
         inherited{other}, _currentValue{other._currentValue}, _defaultValue{other._defaultValue}
 {
     ODL_ENTER(); //####
@@ -200,7 +200,7 @@ TimeArgumentDescriptor::getType
 
 TimeArgumentDescriptor &
 TimeArgumentDescriptor::operator=
-    (const TimeArgumentDescriptor &   other)
+    (CRef(TimeArgumentDescriptor)   other)
 {
     if (this != &other)
     {
@@ -230,7 +230,7 @@ TimeArgumentDescriptor::operator=
 
 SpBaseArgumentDescriptor
 TimeArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
-    (const std::string &    inString)
+    (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
     ODL_S1s(inString); //####
@@ -259,7 +259,7 @@ TimeArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
 
 bool
 TimeArgumentDescriptor::setCurrentValue
-    (const std::string &    newValue)
+    (CRef(std::string)  newValue)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(newValue); //####
@@ -277,7 +277,7 @@ TimeArgumentDescriptor::setCurrentValue
 
 bool
 TimeArgumentDescriptor::setDefaultValue
-    (const std::string &    newValue)
+    (CRef(std::string)  newValue)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(newValue); //####
@@ -305,7 +305,7 @@ TimeArgumentDescriptor::setToDefaultValue
 
 void
 TimeArgumentDescriptor::swap
-    (TimeArgumentDescriptor &    other)
+    (Ref(TimeArgumentDescriptor)    other)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&other); //####
@@ -327,7 +327,7 @@ TimeArgumentDescriptor::toString
 
 bool
 TimeArgumentDescriptor::validate
-    (const std::string &    value)
+    (CRef(std::string)  value)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(value); //####

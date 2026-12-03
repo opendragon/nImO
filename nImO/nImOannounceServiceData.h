@@ -84,8 +84,8 @@ namespace nImO
 
             /*! @brief The constructor. */
             AnnounceServiceData
-                (const struct sockaddr_in &     addressIpv4,
-                 const struct sockaddr_in6 &    addressIpv6);
+                (CRef(struct sockaddr_in)   addressIpv4,
+                 CRef(struct sockaddr_in6)  addressIpv6);
 
             /*! @brief The destructor. */
             ~AnnounceServiceData
@@ -100,11 +100,11 @@ namespace nImO
              @return @c true if the mDNS announcement was constructed. */
             bool
             setServiceData
-                (const IPv4Port         port,
-                 const std::string &    serviceName,
-                 const std::string &    hostName,
-                 const std::string &    dataKey,
-                 const std::string &    hostAddress);
+                (const IPv4Port     port,
+                 CRef(std::string)  serviceName,
+                 CRef(std::string)  hostName,
+                 CRef(std::string)  dataKey,
+                 CRef(std::string)  hostAddress);
 
         protected :
             // Protected methods.

@@ -77,11 +77,11 @@
 #endif // defined(__APPLE__)
 
 nImO::SourceContext::SourceContext
-    (const int              argc,
-     Ptr(Ptr(char))         argv,
-     const std::string &    tagForLogging,
-     const bool             logging,
-     const std::string &    nodeName) :
+    (const int          argc,
+     Handle(char)       argv,
+     CRef(std::string)  tagForLogging,
+     const bool         logging,
+     CRef(std::string)  nodeName) :
         inherited{argc, argv, MissingModeType::kIgnore, tagForLogging, logging, nodeName}
 {
     ODL_ENTER(); //####

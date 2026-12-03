@@ -74,7 +74,7 @@ namespace nImO
             /*! @brief The copy constructor.
              @param[in] other The object to be copied. */
             RegistryProxy
-                (const RegistryProxy &  other) = delete;
+                (CRef(RegistryProxy)    other) = delete;
 
             /*! @brief The move constructor.
              @param[in] other The object to be moved. */
@@ -90,10 +90,10 @@ namespace nImO
              @return @c true and an empty error message if the operation was successfully performed and @c false and an error string otherwise. */
             BoolOrFailure
             addAppToList
-                (const std::string &    nodeName,
-                 const std::string &    applicationName,
-                 const std::string &    applicationCategory,
-                 const std::string &    applicationDescription);
+                (CRef(std::string)  nodeName,
+                 CRef(std::string)  applicationName,
+                 CRef(std::string)  applicationCategory,
+                 CRef(std::string)  applicationDescription);
 
             /*! @brief Add a channel to the Registry.
              @param[in] nodeName The node for the channel to be added.
@@ -104,10 +104,10 @@ namespace nImO
              @return @c true and an empty error message if the operation was successfully performed and @c false and an error string otherwise. */
             BoolOrFailure
             addChannel
-                (const std::string &    nodeName,
-                 const std::string &    path,
+                (CRef(std::string)      nodeName,
+                 CRef(std::string)      path,
                  const bool             isOutput = false,
-                 const std::string &    dataType = ""s,
+                 CRef(std::string)      dataType = ""s,
                  const TransportType    modes = TransportType::kAny);
 
             /*! @brief Add a connection to the Registry.
@@ -120,11 +120,11 @@ namespace nImO
              @return @c true and an empty error message if the operation was successfully performed and @c false and an error string otherwise. */
             BoolOrFailure
             addConnection
-                (const std::string &    fromNodeName,
-                 const std::string &    fromPath,
-                 const std::string &    toNodeName,
-                 const std::string &    toPath,
-                 const std::string &    dataType = ""s,
+                (CRef(std::string)      fromNodeName,
+                 CRef(std::string)      fromPath,
+                 CRef(std::string)      toNodeName,
+                 CRef(std::string)      toPath,
+                 CRef(std::string)      dataType = ""s,
                  const TransportType    mode = TransportType::kAny);
     
             /*! @brief Add a node to the Registry.
@@ -136,18 +136,18 @@ namespace nImO
              @return @c true and the information for each node if the operation was successfully performed and @c false and an error string otherwise. */
             BoolOrFailure
             addNode
-                (const std::string &    nodeName,
-                 const int              argc,
-                 Ptr(Ptr(char))         argv,
-                 const ServiceType      serviceType = ServiceType::GenericService,
-                 const Connection &     nodeConnection = Connection());
+                (CRef(std::string)  nodeName,
+                 const int          argc,
+                 Handle(char)       argv,
+                 const ServiceType  serviceType = ServiceType::GenericService,
+                 CRef(Connection)   nodeConnection = Connection());
 
             /*! @brief Clear the applications recorded in the Registry for the specified Launcher.
              @param[in] nodeName The name of the Launcher node to be updated.
              @return @c true and an empty error message if the operation was successfully performed and @c false and an error string otherwise. */
             BoolOrFailure
             clearAppListForLauncher
-                (const std::string &    nodeName);
+                (CRef(std::string)  nodeName);
 
             /*! @brief Mark a channel is in the Registry as not in use.
              @param[in] nodeName The name of the node to be updated.
@@ -155,8 +155,8 @@ namespace nImO
              @return @c true and an empty error message if the operation was successfully performed and @c false and an error string otherwise. */
             BoolOrFailure
             clearChannelInUse
-                (const std::string &    nodeName,
-                 const std::string &    path);
+                (CRef(std::string)  nodeName,
+                 CRef(std::string)  path);
 
 
             /*! @brief Creates a new RegistryProxy.
@@ -165,7 +165,7 @@ namespace nImO
             inline static SpRegistryProxy
             create
                 (SpNetworkingContext    context,
-                 const Connection &     connection)
+                 CRef(Connection)       connection)
             {
                 SpRegistryProxy newProxy{new RegistryProxy{context, connection}};
 
@@ -178,8 +178,8 @@ namespace nImO
              @return @c true and if the channel was found and the operation was successfully performed, its data,  and @c false and an error string otherwise. */
             ChannelInfoOrFailure
             getChannelInformation
-                (const std::string &    nodeName,
-                 const std::string &    path);
+                (CRef(std::string)  nodeName,
+                 CRef(std::string)  path);
         
             /*! @brief Check if a channel is in the Registry and is in use.
              @param[in] nodeName The name of the node to be checked.
@@ -187,8 +187,8 @@ namespace nImO
              @return @c true and if the channel was found,  if the operation was successfully performed and @c false and an error string otherwise. */
             BoolOrFailure
             getChannelInUse
-                (const std::string &    nodeName,
-                 const std::string &    path);
+                (CRef(std::string)  nodeName,
+                 CRef(std::string)  path);
 
             /*! @brief Get the current value of the in-use state of a channel in the Registry and set it, returning the state prior to setting it.
              @param[in] nodeName The name of the node to be checked.
@@ -196,8 +196,8 @@ namespace nImO
              @return @c true and if the channel was found and the operation was successfully performed, if it was in use,  and @c false and an error string otherwise. */
             BoolOrFailure
             getChannelInUseAndSet
-                (const std::string &    nodeName,
-                 const std::string &    path);
+                (CRef(std::string)  nodeName,
+                 CRef(std::string)  path);
 
             /*! @brief Get information for a connection in the Registry.
              @param[in] nodeName The name of the node for the connection to be removed.
@@ -206,9 +206,9 @@ namespace nImO
              @return @c true and the information for the connection if the operation was successfully performed and @c false and an error string otherwise. */
             ConnectionInfoOrFailure
             getConnectionInformation
-                (const std::string &    nodeName,
-                 const std::string &    path,
-                 const bool             fromIsSpecified);
+                (CRef(std::string)  nodeName,
+                 CRef(std::string)  path,
+                 const bool         fromIsSpecified);
 
             /*! @brief Get information on the available applications.
              @return @c true and the list of applications if the operation was successfully performed and @c false and an error string otherwise. */
@@ -221,7 +221,7 @@ namespace nImO
              @return @c true and the list of applications if the operation was successfully performed and @c false and an error string otherwise. */
             ApplicationInfoVectorOrFailure
             getInformationForAllApplicationsOnNode
-                (const std::string &    nodeName);
+                (CRef(std::string)  nodeName);
 
             /*! @brief Get information for all channels in the Registry.
              @return @c true and the information for each channel if the operation was successfully performed and @c false and an error string otherwise. */
@@ -234,14 +234,14 @@ namespace nImO
              @return @c true and the information for each node if the operation was successfully performed and @c false and an error string otherwise. */
             ChannelInfoVectorOrFailure
             getInformationForAllChannelsOnMachine
-                (const std::string &    machineName);
+                (CRef(std::string)  machineName);
 
             /*! @brief Get information for all channels on a node in the Registry.
              @param[in] nodeName The name of the node for the channels to be located in the Registry.
              @return @c true and the information for each node if the operation was successfully performed and @c false and an error string otherwise. */
             ChannelInfoVectorOrFailure
             getInformationForAllChannelsOnNode
-                (const std::string &    nodeName);
+                (CRef(std::string)  nodeName);
 
             /*! @brief Get information for all connections in the Registry.
              @return @c true and the information for each channel if the operation was successfully performed and @c false and an error string otherwise. */
@@ -254,14 +254,14 @@ namespace nImO
              @return @c true and the information for each machine if the operation was successfully performed and @c false and an error string otherwise. */
             ConnectionInfoVectorOrFailure
             getInformationForAllConnectionsOnMachine
-                (const std::string &    machineName);
+                (CRef(std::string)  machineName);
 
             /*! @brief Get information for all connections to a node in the Registry.
              @param[in] nodeName The name of the node for the connections to be located in the Registry.
              @return @c true and the information for each node if the operation was successfully performed and @c false and an error string otherwise. */
             ConnectionInfoVectorOrFailure
             getInformationForAllConnectionsOnNode
-                (const std::string &    nodeName);
+                (CRef(std::string)  nodeName);
 
             /*! @brief Get information for all machines in the Registry.
              @return @c true and the information for each machine if the operation was successfully performed and @c false and an error string otherwise. */
@@ -280,7 +280,7 @@ namespace nImO
              @return @c true and the information for each node if the operation was successfully performed and @c false and an error string otherwise. */
             NodeInfoVectorOrFailure
             getInformationForAllNodesOnMachine
-                (const std::string &    machineName);
+                (CRef(std::string)  machineName);
 
             /*! @brief Get keys for all unconnected channels in the Registry.
              @return @c true and the keys for each channel if the operation was successfully performed and @c false and an error string otherwise. */
@@ -293,28 +293,28 @@ namespace nImO
              @return @c true and the keys for each node if the operation was successfully performed and @c false and an error string otherwise. */
             ChannelKeysVectorOrFailure
             getKeysForAllUnconnectedChannelsOnMachine
-                (const std::string &    machineName);
+                (CRef(std::string)  machineName);
 
             /*! @brief Get keys for all unconnected channels on a node in the Registry.
              @param[in] nodeName The name of the node for the channels to be located in the Registry.
              @return @c true and the keys for each node if the operation was successfully performed and @c false and an error string otherwise. */
             ChannelKeysVectorOrFailure
             getKeysForAllUnconnectedChannelsOnNode
-                (const std::string &    nodeName);
+                (CRef(std::string)  nodeName);
 
             /*! @brief Get information on how the node was launched.
              @param[in] nodeName The name of the node to be located in the Registry.
              @return @c true and if the node was found and the operation was successfully performed, its data, and @c false and an error string otherwise. */
             LaunchDetailsOrFailure
             getLaunchDetails
-                (const std::string &    nodeName);
+                (CRef(std::string)  nodeName);
 
             /*! @brief Get information on the machine stored in the Registry.
              @param[in] machineName The name of the machine to be located in the Registry.
              @return @c true and if the machine was found its data,  if the operation was successfully performed and @c false and an error string otherwise. */
             MachineInfoOrFailure
             getMachineInformation
-                (const std::string &    machineName);
+                (CRef(std::string)  machineName);
 
             /*! @brief Get the set of machines in the Registry.
              @return @c true and the set of machines if the operation was successfully performed and @c false and an error string otherwise. */
@@ -333,21 +333,21 @@ namespace nImO
              @return @c true and the set of nodes if the operation was successfully performed and @c false and an error string otherwise. */
             StdStringSetOrFailure
             getNamesOfNodesOnMachine
-                (const std::string &    machineName);
+                (CRef(std::string)  machineName);
 
             /*! @brief Get information on the node stored in the Registry.
              @param[in] nodeName The name of the node to be located in the Registry.
              @return @c true and if the node was found its data,  if the operation was successfully performed and @c false and an error string otherwise. */
             NodeInfoOrFailure
             getNodeInformation
-                (const std::string &    nodeName);
+                (CRef(std::string)  nodeName);
 
             /*! @brief Get the set of nodes containing an application in the Registry.
              @param[in] applicationName The name of the application to be located in the Registry.
              @return @c true and the set of nodes if the operation was successfully performed and @c false and an error string otherwise. */
             StdStringSetOrFailure
             getNodesWithApplication
-                (const std::string &    applicationName);
+                (CRef(std::string)  applicationName);
 
             /*! @brief Return the number of applications in the Registry.
              @return @c true and the number of applications if the operation was successfully performed and @c false and an error string otherwise. */
@@ -360,7 +360,7 @@ namespace nImO
              @return @c true and the number of applications if the operation was successfully performed and @c false and an error string otherwise. */
             IntOrFailure
             getNumberOfApplicationsOnNode
-                (const std::string &    nodeName);
+                (CRef(std::string)  nodeName);
 
             /*! @brief Return the number of channels in the Registry.
              @return @c true and the number of channels if the operation was successfully performed and @c false and an error string otherwise. */
@@ -373,7 +373,7 @@ namespace nImO
              @return @c true and the number of channels if the operation was successfully performed and @c false and an error string otherwise. */
             IntOrFailure
             getNumberOfChannelsOnNode
-                (const std::string &    nodeName);
+                (CRef(std::string)  nodeName);
 
             /*! @brief Return the number of connections in the Registry.
              @return @c true and the number of connections if the operation was successfully performed and @c false and an error string otherwise. */
@@ -386,7 +386,7 @@ namespace nImO
              @return @c true and the number of input channels if the operation was successfully performed and @c false and an error string otherwise. */
             IntOrFailure
             getNumberOfInputChannelsOnNode
-                (const std::string &    nodeName);
+                (CRef(std::string)  nodeName);
 
             /*! @brief Return the number of machines in the Registry.
              @return @c true and the number of machines if the operation was successfully performed and @c false and an error string otherwise. */
@@ -405,14 +405,14 @@ namespace nImO
              @return @c true and the number of nodes if the operation was successfully performed and @c false and an error string otherwise. */
             IntOrFailure
             getNumberOfNodesOnMachine
-                (const std::string &    machineName);
+                (CRef(std::string)  machineName);
 
             /*! @brief Return the number of output channels associated with a node in the Registry.
              @param[in] nodeName The name of the node to be located in the Registry.
              @return @c true and the number of output channels if the operation was successfully performed and @c false and an error string otherwise. */
             IntOrFailure
             getNumberOfOutputChannelsOnNode
-                (const std::string &    nodeName);
+                (CRef(std::string)  nodeName);
 
             /*! @brief Check if a channel is in the Registry.
              @param[in] nodeName The name of the node to be checked.
@@ -420,29 +420,29 @@ namespace nImO
              @return @c true and if the channel was found,  if the operation was successfully performed and @c false and an error string otherwise. */
             BoolOrFailure
             isChannelPresent
-                (const std::string &    nodeName,
-                 const std::string &    path);
+                (CRef(std::string)  nodeName,
+                 CRef(std::string)  path);
 
             /*! @brief Check if a machine is in the Registry.
              @param[in] machineName The name of the machine to be checked.
              @return @c true and if the machine was found,  if the operation was successfully performed and @c false and an error string otherwise. */
             BoolOrFailure
             isMachinePresent
-                (const std::string &    machineName);
+                (CRef(std::string)  machineName);
 
             /*! @brief Check if a node is in the Registry.
              @param[in] nodeName The name of the node to be checked.
              @return @c true and if the node was found,  if the operation was successfully performed and @c false and an error string otherwise. */
             BoolOrFailure
             isNodePresent
-                (const std::string &    nodeName);
+                (CRef(std::string)  nodeName);
 
             /*! @brief The copy assignment operator.
              @param[in] other The object to be copied.
              @return The updated object. */
             RegistryProxy &
             operator=
-                (const RegistryProxy &  other) = delete;
+                (CRef(RegistryProxy)    other) = delete;
 
             /*! @brief The move assignment operator.
              @param[in] other The object to be moved.
@@ -458,15 +458,15 @@ namespace nImO
              @return @c true and an empty error message if the operation was successfully performed and @c false and an error string otherwise. */
             BoolOrFailure
             removeChannel
-                (const std::string &    nodeName,
-                 const std::string &    path);
+                (CRef(std::string)  nodeName,
+                 CRef(std::string)  path);
 
             /*! @brief Remove all channels for a node from the Registry.
              @param[in] nodeName The name of the node.
              @return @c true and an empty error message if the operation was successfully performed and @c false and an error string otherwise. */
             BoolOrFailure
             removeChannelsForNode
-                (const std::string &    nodeName);
+                (CRef(std::string)  nodeName);
 
             /*! @brief Remove a connection from the Registry.
              @param[in] nodeName The name of the node for the connection to be removed.
@@ -475,16 +475,16 @@ namespace nImO
              @return @c true and an empty error message if the operation was successfully performed and @c false and an error string otherwise. */
             BoolOrFailure
             removeConnection
-                (const std::string &    nodeName,
-                 const std::string &    path,
-                 const bool             fromIsSpecified);
+                (CRef(std::string)  nodeName,
+                 CRef(std::string)  path,
+                 const bool         fromIsSpecified);
 
             /*! @brief Remove a node from the Registry.
              @param[in] nodeName The name of the node to be removed.
              @return @c true and the information for each node if the operation was successfully performed and @c false and an error string otherwise. */
             BoolOrFailure
             removeNode
-                (const std::string &    nodeName);
+                (CRef(std::string)  nodeName);
 
             /*! @brief Mark a channel is in the Registry in use.
              @param[in] nodeName The name of the node to be updated.
@@ -492,8 +492,8 @@ namespace nImO
              @return @c true and an empty error message if the operation was successfully performed and @c false and an error string otherwise. */
             BoolOrFailure
             setChannelInUse
-                (const std::string &    nodeName,
-                 const std::string &    path);
+                (CRef(std::string)  nodeName,
+                 CRef(std::string)  path);
 
         protected :
             // Protected methods.
@@ -506,7 +506,7 @@ namespace nImO
              @param[in] connection The IP address and port of the Registry. */
             RegistryProxy
                 (SpNetworkingContext    context,
-                 const Connection &     connection);
+                 CRef(Connection)       connection);
 
         public :
             // Public fields.
@@ -530,7 +530,7 @@ namespace nImO
      @return The application info list as a map. */
     SpMap
     ConvertApplicationListToMap
-        (const ApplicationInfoVector &  applications);
+        (CRef(ApplicationInfoVector)    applications);
 
 } // nImO
 

@@ -82,7 +82,7 @@
 
 nImO::SetParameterValueCommandHandler::SetParameterValueCommandHandler
     (SpInputOutputContext   owner,
-     DescriptorVector &     argumentList) :
+     Ref(DescriptorVector)  argumentList) :
         inherited{owner}, _argumentList(argumentList)
 {
     ODL_ENTER(); //####
@@ -96,9 +96,9 @@ nImO::SetParameterValueCommandHandler::SetParameterValueCommandHandler
 
 bool
 nImO::SetParameterValueCommandHandler::doIt
-    (BTCP::socket & socket,
-     const Array &  arguments,
-     std::string &  reason)
+    (Ref(BTCP::socket)  socket,
+     CRef(Array)        arguments,
+     Ref(std::string)   reason)
     const
 {
     ODL_OBJENTER(); //####

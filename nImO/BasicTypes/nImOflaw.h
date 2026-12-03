@@ -107,7 +107,7 @@ namespace nImO
             @return The modified stream. */
             std::ostream &
             operator<<
-                (std::ostream & out)
+                (Ref(std::ostream)  out)
                 const
                 override;
 

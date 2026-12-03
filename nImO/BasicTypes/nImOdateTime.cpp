@@ -80,7 +80,7 @@
 
 void
 nImO::DateTime::convertToByteArray
-    (DateTimeBytes &        outValue,
+    (Ref(DateTimeBytes)     outValue,
      const DateTimeValue    inValue)
 {
     outValue[0] = StaticCast(uint8_t, (inValue >> 24) & 0x0FF);
@@ -111,7 +111,7 @@ nImO::DateTime::DateTime
 } // nImO::DateTime::DateTime
 
 nImO::DateTime::DateTime
-    (const DateTimeBytes &  initialValue) :
+    (CRef(DateTimeBytes)    initialValue) :
         inherited{}
 {
     ODL_ENTER(); //####
@@ -122,7 +122,7 @@ nImO::DateTime::DateTime
 } // nImO::DateTime::DateTime
 
 nImO::DateTime::DateTime
-    (const DateTime &    other) :
+    (CRef(DateTime) other) :
         inherited{}, _dateTimeValue{other._dateTimeValue}
 {
     ODL_ENTER(); //####
@@ -185,8 +185,8 @@ nImO::DateTime::operator=
 
 nImO::SpValue
 nImO::DateTime::readFromStringBuffer // cppcheck-suppress duplInheritedMember
-    (const StringBuffer &   inBuffer,
-     size_t &               position)
+    (CRef(StringBuffer) inBuffer,
+     Ref(size_t)        position)
 {
     ODL_ENTER(); //####
     ODL_P2(&inBuffer, &position); //####

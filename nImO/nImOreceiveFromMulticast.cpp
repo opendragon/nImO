@@ -78,8 +78,8 @@
 
 nImO::ReceiveFromMulticast::ReceiveFromMulticast
     (nImO::SPservice            service,
-     const nImO::Connection &   theConnection,
-     nImO::ReceiveQueue &       theQueue,
+     CRef(nImO::Connection)     theConnection,
+     Ref(nImO::ReceiveQueue)    theQueue,
      const int                  theTag) :
         _queue{theQueue}, _socket{*service}, _tag{theTag}
 {

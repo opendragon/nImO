@@ -106,9 +106,9 @@ const std::string   nImO::kTagKey{"tag"s};
 #endif // defined(__APPLE__)
 
 nImO::Logger::Logger
-    (SPservice              service,
-     const std::string &    tagForLogging,
-     const Connection &     logConnection):
+    (SPservice          service,
+     CRef(std::string)  tagForLogging,
+     CRef(Connection)   logConnection):
         _commandPort{nullptr}, _computerName{std::make_shared<String>(GetShortComputerName())}, _connection{logConnection},
         _loggerPort{std::make_shared<SendToMulticast>(service, _connection)}, _tag{std::make_shared<String>(tagForLogging)}
 {
@@ -145,7 +145,7 @@ nImO::Logger::report
 
 bool
 nImO::Logger::report
-    (const std::string &    stringToSend)
+    (CRef(std::string)  stringToSend)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(stringToSend); //####
@@ -167,7 +167,7 @@ nImO::Logger::report
 
 bool
 nImO::Logger::report
-    (const StdStringVector &    stringsToSend)
+    (CRef(StdStringVector)  stringsToSend)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&stringsToSend); //####
@@ -246,7 +246,7 @@ nImO::Logger::setCommandPort
 
 void
 nImO::Logger::setTag
-    (const std::string &    newTag)
+    (CRef(std::string)  newTag)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(newTag); //####

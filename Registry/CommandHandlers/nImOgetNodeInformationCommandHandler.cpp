@@ -99,9 +99,9 @@ nImO::GetNodeInformationCommandHandler::GetNodeInformationCommandHandler
 
 bool
 nImO::GetNodeInformationCommandHandler::doIt
-    (BTCP::socket & socket,
-     const Array &  arguments,
-     std::string &  reason)
+    (Ref(BTCP::socket)  socket,
+     CRef(Array)        arguments,
+     Ref(std::string)   reason)
     const
 {
     NIMO_UNUSED_VAR_(arguments);
@@ -123,8 +123,8 @@ nImO::GetNodeInformationCommandHandler::doIt
 
             if (statusWithInfo.first.first)
             {
-                NodeInfo &  theInfo{statusWithInfo.second};
-                auto        infoArray{std::make_shared<Array>()};
+                Ref(NodeInfo)   theInfo{statusWithInfo.second};
+                auto            infoArray{std::make_shared<Array>()};
 
                 infoArray->addValue(std::make_shared<Logical>(theInfo._found));
                 infoArray->addValue(std::make_shared<String>(theInfo._name));

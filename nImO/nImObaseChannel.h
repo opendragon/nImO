@@ -89,7 +89,7 @@ namespace nImO
 
             /*! @brief Return the name.
              @return The name. */
-            inline const std::string &
+            inline CRef(std::string)
             getName
                 (void)
                 const
@@ -102,8 +102,8 @@ namespace nImO
              @param[out] numberOfMessage The number of messages transferred. */
             inline void
             getStatistics
-                (int64_t &  numberOfBytes,
-                 int64_t &  numberOfMessages)
+                (Ref(int64_t)   numberOfBytes,
+                 Ref(int64_t)   numberOfMessages)
                 const
             {
                 _statistics.get(numberOfBytes, numberOfMessages);
@@ -130,9 +130,9 @@ namespace nImO
              @param[in] path The path for the channel.
              @param[in] index The index of the channel. */
             BaseChannel
-                (InputOutputContext &   context,
-                 const std::string &    path,
-                 const int              index = 0);
+                (Ref(InputOutputContext)    context,
+                 CRef(std::string)          path,
+                 const int                  index = 0);
 
             /*! @brief The move constructor.
              @param[in] other The object to be moved. */
@@ -161,7 +161,7 @@ namespace nImO
             Connection  _connection;
 
             /*! @brief The owning context. */
-            InputOutputContext &    _context;
+            Ref(InputOutputContext) _context;
 
             /*! @brief The index for the channel. */
             int _index{0};

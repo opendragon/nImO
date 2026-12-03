@@ -80,10 +80,10 @@
 #endif // defined(__APPLE__)
 
 nImO::InChannel::InChannel
-    (ReceiveQueue &         inQueue,
-     InputOutputContext &   context,
-     const std::string &    path,
-     const int              index) :
+    (Ref(ReceiveQueue)          inQueue,
+     Ref(InputOutputContext)    context,
+     CRef(std::string)          path,
+     const int                  index) :
         inherited{context, path, index}, _inQueue(inQueue)
 {
     ODL_ENTER(); //####
@@ -117,7 +117,7 @@ nImO::InChannel::receiveTcpMessages
 
         BA::async_read_until(*_tcpSocket, *rB, nImO::MatchMessageSeparator,
                                     [this, rB]
-                                    (const BSErr &      ec,
+                                    (CRef(BSErr)        ec,
                                      const std::size_t  size)
                                     {
                                         NIMO_UNUSED_VAR_(size);

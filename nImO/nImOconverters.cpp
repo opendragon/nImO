@@ -230,7 +230,7 @@ size_t
 nImO::ConvertPacketOrderToDouble
     (CPtr(uint8_t)  start,
      CPtr(uint8_t)  end,
-     double &       value)
+     Ref(double)    value)
 {
     size_t  result;
 
@@ -260,7 +260,7 @@ size_t
 nImO::ConvertPacketOrderToInt64
     (CPtr(uint8_t)  start,
      CPtr(uint8_t)  end,
-     int64_t &      value)
+     Ref(int64_t)   value)
 {
     size_t  result;
 

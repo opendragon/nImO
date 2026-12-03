@@ -88,11 +88,11 @@ using namespace nImO;
 #endif // defined(__APPLE__)
 
 StringsArgumentDescriptor::StringsArgumentDescriptor
-    (const std::string &    argName,
-     const std::string &    argDescription,
-     const ArgumentMode     argMode,
-     const std::string &    defaultValue,
-     const StdStringSet &   allowedValues) :
+    (CRef(std::string)  argName,
+     CRef(std::string)  argDescription,
+     const ArgumentMode argMode,
+     CRef(std::string)  defaultValue,
+     CRef(StdStringSet) allowedValues) :
         inherited{argName, argDescription, argMode}, _caseInsensitive{ArgumentMode::CaseInsensitive == (argMode & ArgumentMode::CaseInsensitive)},
         _defaultValue{defaultValue}
 {
@@ -114,7 +114,7 @@ StringsArgumentDescriptor::StringsArgumentDescriptor
 } // StringsArgumentDescriptor::StringsArgumentDescriptor
 
 StringsArgumentDescriptor::StringsArgumentDescriptor
-    (const StringsArgumentDescriptor &   other) :
+    (CRef(StringsArgumentDescriptor)    other) :
         inherited{other}, _allowedValues{other._allowedValues}, _caseInsensitive{other._caseInsensitive}, _currentValue{other._currentValue},
         _defaultValue{other._defaultValue}
 {
@@ -235,7 +235,7 @@ StringsArgumentDescriptor::getType
 
 StringsArgumentDescriptor &
 StringsArgumentDescriptor::operator=
-    (const StringsArgumentDescriptor &  other)
+    (CRef(StringsArgumentDescriptor)    other)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&other); //####
@@ -270,7 +270,7 @@ StringsArgumentDescriptor::operator=
 
 SpBaseArgumentDescriptor
 StringsArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
-    (const std::string &    inString)
+    (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
     ODL_S1s(inString); //####
@@ -333,7 +333,7 @@ StringsArgumentDescriptor::setToDefaultValue
 
 void
 StringsArgumentDescriptor::swap
-    (StringsArgumentDescriptor & other)
+    (Ref(StringsArgumentDescriptor) other)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&other); //####
@@ -375,7 +375,7 @@ StringsArgumentDescriptor::toString
 
 bool
 StringsArgumentDescriptor::validate
-    (const std::string &    value)
+    (CRef(std::string)  value)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(value); //####

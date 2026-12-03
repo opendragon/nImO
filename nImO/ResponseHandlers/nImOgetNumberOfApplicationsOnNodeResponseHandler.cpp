@@ -92,7 +92,7 @@ nImO::GetNumberOfApplicationsOnNodeResponseHandler::GetNumberOfApplicationsOnNod
 
 bool
 nImO::GetNumberOfApplicationsOnNodeResponseHandler::doIt
-    (const Array &  stuff)
+    (CRef(Array)    stuff)
 {
     ODL_OBJENTER(); //####
     bool    okSoFar{false};

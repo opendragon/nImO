@@ -90,7 +90,7 @@ namespace nImO
              @return The modified stream. */
             std::ostream &
             describe
-                (std::ostream & output)
+                (Ref(std::ostream)  output)
                 const
                 override;
 
@@ -106,8 +106,8 @@ namespace nImO
             @return A new object if there is a valid object in the buffer and @c nullptr otherwise. */
             static SpValue
             readFromStringBuffer // cppcheck-suppress duplInheritedMember
-                (const StringBuffer &   inBuffer,
-                 size_t &               position);
+                (CRef(StringBuffer) inBuffer,
+                 Ref(size_t)        position);
 
         protected :
             // Protected methods.

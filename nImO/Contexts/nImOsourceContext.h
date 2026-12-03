@@ -80,11 +80,11 @@ namespace nImO
              @param[in] logging @c true if the executing program is to be logged.
              @param[in] nodeName The @nImO-visible name of the executing program. */
             SourceContext
-                (const int              argc,
-                 Ptr(Ptr(char))         argv,
-                 const std::string &    tagForLogging = ""s,
-                 const bool             logging = false,
-                 const std::string &    nodeName = ""s);
+                (const int          argc,
+                 Handle(char)       argv,
+                 CRef(std::string)  tagForLogging = ""s,
+                 const bool         logging = false,
+                 CRef(std::string)  nodeName = ""s);
 
         protected :
             // Protected methods.

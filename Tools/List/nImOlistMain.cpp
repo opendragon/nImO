@@ -129,8 +129,8 @@ struct ChoiceInfo final
      @param[in] choice The choice value associated with the description.
      @param[in] description The text describing the choice. */
     ChoiceInfo
-        (const Choice           choice,
-         const std::string &    description) :
+        (const Choice       choice,
+         CRef(std::string)  description) :
             _choice(choice), _description(description)
     {
     }
@@ -153,7 +153,7 @@ static ChoiceMap  lChoiceMap;
  @param[in,out] outStream The stream to write to. */
 static void
 helpForList
-    (std::ostream & outStream)
+    (Ref(std::ostream)  outStream)
 {
     size_t  choiceWidth{0};
 
@@ -186,7 +186,7 @@ helpForList
 static bool
 listApplications
     (nImO::SpRegistryProxy          proxy,
-     const nImO::StandardOptions &  options,
+     CRef(nImO::StandardOptions)    options,
      const bool                     shouldSanitize,
      const Placement                thePlacement = Placement::kSolitary)
 {
@@ -496,7 +496,7 @@ static bool
 listChannels
     (nImO::SpUtilityContext         ourContext,
      nImO::SpRegistryProxy          proxy,
-     const nImO::StandardOptions &  options,
+     CRef(nImO::StandardOptions)    options,
      const bool                     shouldSanitize,
      const Placement                thePlacement = Placement::kSolitary)
 {
@@ -840,7 +840,7 @@ listChannels
 static bool
 listConnections
     (nImO::SpRegistryProxy          proxy,
-     const nImO::StandardOptions &  options,
+     CRef(nImO::StandardOptions)    options,
      const bool                     shouldSanitize,
      const Placement                thePlacement = Placement::kSolitary)
 {
@@ -1109,7 +1109,7 @@ listConnections
 static bool
 listMachines
     (nImO::SpRegistryProxy          proxy,
-     const nImO::StandardOptions &  options,
+     CRef(nImO::StandardOptions)    options,
      const bool                     shouldSanitize,
      const Placement                thePlacement = Placement::kSolitary)
 {
@@ -1362,7 +1362,7 @@ mapServiceTypeToString
 static bool
 listNodes
     (nImO::SpRegistryProxy          proxy,
-     const nImO::StandardOptions &  options,
+     CRef(nImO::StandardOptions)    options,
      const bool                     shouldSanitize,
      const Placement                thePlacement = Placement::kSolitary)
 {
@@ -1643,8 +1643,8 @@ listNodes
  @return @c 0. */
 int
 main
-    (int            argc,
-     Ptr(Ptr(char)) argv)
+    (const int      argc,
+     Handle(char)   argv)
 {
     std::string progName{*argv};
 
@@ -1755,7 +1755,7 @@ main
             }
             ourContext->report("Exiting."s, false);
         }
-        catch (const std::string &  fault)
+        catch (CRef(std::string) fault)
         {
             std::cerr << "Exception: " << fault << "\n";
             exitCode = -1;

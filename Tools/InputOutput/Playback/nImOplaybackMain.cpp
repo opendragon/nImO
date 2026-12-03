@@ -96,8 +96,8 @@ using namespace std::chrono_literals;
  @return @c 0. */
 int
 main
-    (int            argc,
-     Ptr(Ptr(char)) argv)
+    (const int      argc,
+     Handle(char)   argv)
 {
     std::string             progName{*argv};
     auto                    firstArg{std::make_shared<nImO::FilePathArgumentDescriptor>("input"s, "File to read from"s, nImO::ArgumentMode::Required)};
@@ -280,7 +280,7 @@ main
 
                                                             aTimer->expires_after(std::chrono::milliseconds(numMilliseconds));
                                                             aTimer->async_wait([&doneFlag, aTimer]
-                                                                               (const BSErr & error)
+                                                                               (CRef(BSErr) error)
                                                                                {
                                                                                     NIMO_UNUSED_VAR_(error);
                                                                                     doneFlag = true;
@@ -392,7 +392,7 @@ main
             }
             ourContext->report("Exiting."s);
         }
-        catch (const std::string &  fault)
+        catch (CRef(std::string) fault)
         {
             std::cerr << "Exception: " << fault << "\n";
             exitCode = -1;

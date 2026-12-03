@@ -77,8 +77,8 @@ namespace nImO
              @param[in] tagForLogging The symbolic name for the current process.
              @param[in] logging @c true if the executing program is to be logged. */
             UtilityContext // cppcheck-suppress noExplicitConstructor
-                (const std::string &    tagForLogging = ""s,
-                 const bool             logging = false);
+                (CRef(std::string)  tagForLogging = ""s,
+                 const bool         logging = false);
 
             /*! @brief Is this a UtilityContext?
              @return @c this. */
@@ -111,8 +111,8 @@ namespace nImO
              @return @c true if the message was successfully logged. */
             bool
             report
-                (const std::string &    stringToSend,
-                 const bool             andCerr = true)
+                (CRef(std::string)  stringToSend,
+                 const bool         andCerr = true)
                 const;
 
         protected :

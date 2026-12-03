@@ -85,18 +85,18 @@ namespace nImO
              @param[in] receivedAsString The raw data as a string. */
             void
             addRawBytesAsMessage
-                (const int              tag,
-                 const IPv4Address      senderAddress,
-                 const IPv4Port         senderPort,
-                 const std::string &    receivedAsString);
+                (const int          tag,
+                 const IPv4Address  senderAddress,
+                 const IPv4Port     senderPort,
+                 CRef(std::string)  receivedAsString);
 
             /*! @brief Convert raw bytes to a message and add to the queue.
              @param[in] tag The input channel index.
              @param[in] receivedAsString The raw data as a string. */
-            void
+            inline void
             addRawBytesAsMessage
-                (const int              tag,
-                 const std::string &    receivedAsString)
+                (const int          tag,
+                 CRef(std::string)  receivedAsString)
             {
                 addRawBytesAsMessage(tag, 0, 0, receivedAsString);
             }

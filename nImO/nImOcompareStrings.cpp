@@ -94,8 +94,8 @@ nImO::CompareStrings::operator=
 
 bool
 nImO::CompareStrings::operator()
-    (const std::string &    lhs,
-     const std::string &    rhs)
+    (CRef(std::string)  lhs,
+     CRef(std::string)  rhs)
     const
 {
     ODL_OBJENTER(); //####

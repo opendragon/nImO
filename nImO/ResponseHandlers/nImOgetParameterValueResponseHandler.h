@@ -84,12 +84,12 @@ namespace nImO
              @return @c true if the response was correctly structured. */
             bool
             doIt
-                (const Array &  stuff)
+                (CRef(Array)    stuff)
                 override;
 
             /*! @brief Return the received value.
              @return The received value. */
-            inline const std::string &
+            inline CRef(std::string)
             result
                 (void)
                 const

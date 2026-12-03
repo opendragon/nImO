@@ -232,7 +232,7 @@ nImO::ChunkArray::atEnd
 int
 nImO::ChunkArray::getByte
     (const size_t   index,
-     bool &         atEnd)
+     Ref(bool)      atEnd)
     const
 {
     ODL_OBJENTER(); //####

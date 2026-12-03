@@ -112,12 +112,12 @@ namespace nImO
             /*! @brief The constructor.
              @param[in] initialValue The initial value for the object. */
             explicit Time
-                (const DateTimeBytes &  initialValue);
+                (CRef(DateTimeBytes)    initialValue);
 
             /*! @brief The copy constructor.
              @param[in] other The object to be copied. */
             Time
-                (const Time &   other);
+                (CRef(Time) other);
 
             /*! @brief The move constructor.
              @param[in] other The object to be moved. */
@@ -147,7 +147,7 @@ namespace nImO
              @return @c true if the two Values are structurally identical. */
             bool
             deeplyEqualTo
-                (const Value &  other,
+                (CRef(Value)    other,
                  const bool     ignoreCase = false)
                 const
                 override;
@@ -157,7 +157,7 @@ namespace nImO
              @return The modified stream. */
             std::ostream &
             describe
-                (std::ostream & output)
+                (Ref(std::ostream)  output)
                 const
                 override;
 
@@ -174,7 +174,7 @@ namespace nImO
              @return The relative ordering of the two Values. */
             ComparisonStatus
             equalTo
-                (const Value &  other)
+                (CRef(Value)    other)
                 const
                 override;
 
@@ -184,15 +184,15 @@ namespace nImO
              @return The function to perform when the lead byte is seen. */
             static Extractor
             getExtractionInfo
-                (DataKind & aByte,
-                 DataKind & aMask);
+                (Ref(DataKind)  aByte,
+                 Ref(DataKind)  aMask);
 
             /*! @brief Return the relative ordering of two Values.
              @param[in] other The Value to be compared with.
              @return The relative ordering of the two Values. */
             ComparisonStatus
             greaterThan
-                (const Value &  other)
+                (CRef(Value)    other)
                 const
                 override;
 
@@ -201,7 +201,7 @@ namespace nImO
              @return The relative ordering of the two Values. */
             ComparisonStatus
             greaterThanOrEqual
-                (const Value &  other)
+                (CRef(Value)    other)
                 const
                 override;
 
@@ -217,7 +217,7 @@ namespace nImO
              @return The relative ordering of the two Values. */
             ComparisonStatus
             lessThan
-                (const Value &  other)
+                (CRef(Value)    other)
                 const
                 override;
 
@@ -226,7 +226,7 @@ namespace nImO
              @return The relative ordering of the two Values. */
             ComparisonStatus
             lessThanOrEqual
-                (const Value &  other)
+                (CRef(Value)    other)
                 const
                 override;
 
@@ -249,7 +249,7 @@ namespace nImO
              @return The updated object. */
             inline Time &
             operator=
-                (const Time &    other)
+                (CRef(Time)    other)
             {
                 if (this != &other)
                 {
@@ -279,8 +279,8 @@ namespace nImO
             is as readable as possible. */
             void
             printToStringBuffer
-                (StringBuffer & outBuffer,
-                 const bool     squished = false)
+                (Ref(StringBuffer)  outBuffer,
+                 const bool         squished = false)
                 const
                 override;
 
@@ -291,9 +291,9 @@ namespace nImO
              is as readable as possible. */
             void
             printToStringBufferAsJSON
-                (StringBuffer & outBuffer,
-                 const bool     asKey = false,
-                 const bool     squished = false)
+                (Ref(StringBuffer)  outBuffer,
+                 const bool         asKey = false,
+                 const bool         squished = false)
                 const
                 override;
 
@@ -308,7 +308,7 @@ namespace nImO
              @param[in,out] outMessage The Message to be appended to. */
             void
             writeToMessage
-                (Message &  outMessage)
+                (Ref(Message)   outMessage)
                 const
                 override;
 
@@ -321,7 +321,7 @@ namespace nImO
              @return The modified stream. */
             std::ostream &
             operator<<
-                (std::ostream & out)
+                (Ref(std::ostream)  out)
                 const
                 override;
 
@@ -343,10 +343,10 @@ namespace nImO
              a non-Flaw Value if extraction was successful. */
             static SpValue
             extractValue
-                (const Message &    theMessage,
-                 const int          leadByte,
-                 size_t &           position,
-                 SpValue            parentValue);
+                (CRef(Message)  theMessage,
+                 const int      leadByte,
+                 Ref(size_t)    position,
+                 SpValue        parentValue);
 
         public :
             // Public fields.
@@ -373,8 +373,8 @@ namespace nImO
      @return @c true on success and @c false on failure. */
     bool
     GetTimePieces
-        (Time::TimePieces &     pieces,
-         const std::string &    inString,
+        (Ref(Time::TimePieces)  pieces,
+         CRef(std::string)      inString,
          Ptr(size_t)            processedLength = nullptr);
 
     /*! @brief Generate a value that can be used to initialize a Time value.
@@ -400,7 +400,7 @@ namespace nImO
      @return The pieces combined to make a suitable initialization value for a Time. */
     inline constexpr DateTime::DateTimeValue
     MakeTimeValue
-        (const Time::TimePieces &   thePieces)
+        (CRef(Time::TimePieces)   thePieces)
     {
         return StaticCast(DateTime::DateTimeValue, (thePieces[0] * (kMaxMinutes + 1) * (kMaxSeconds + 1) * (kMaxMilliseconds + 1)) +
                                                     (thePieces[1] * (kMaxSeconds + 1) * (kMaxMilliseconds + 1)) +
@@ -428,7 +428,7 @@ namespace nImO
      @return The first byte of a Time value in network order. */
     inline constexpr uint8_t
     FirstTimeByte
-        (const Time::TimePieces &   thePieces)
+        (CRef(Time::TimePieces) thePieces)
     {
         return ((MakeTimeValue(thePieces) >> 24) & 0x0FF);
     }
@@ -454,7 +454,7 @@ namespace nImO
      @return The second byte of a Time value in network order. */
     inline constexpr uint8_t
     SecondTimeByte
-        (const Time::TimePieces &   thePieces)
+        (CRef(Time::TimePieces)   thePieces)
     {
         return ((MakeTimeValue(thePieces) >> 16) & 0x0FF);
     }
@@ -480,7 +480,7 @@ namespace nImO
      @return The third byte of a Time value in network order. */
     inline constexpr uint8_t
     ThirdTimeByte
-        (const Time::TimePieces &   thePieces)
+        (CRef(Time::TimePieces) thePieces)
     {
         return ((MakeTimeValue(thePieces) >> 8) & 0x0FF);
     }
@@ -506,7 +506,7 @@ namespace nImO
      @return The fourth byte of a Time value in network order. */
     inline constexpr uint8_t
     FourthTimeByte
-        (const Time::TimePieces &   thePieces)
+        (CRef(Time::TimePieces) thePieces)
     {
         return (MakeTimeValue(thePieces) & 0x0FF);
     }

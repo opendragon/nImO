@@ -94,7 +94,7 @@ nImO::StartSenderResponseHandler::StartSenderResponseHandler
 
 bool
 nImO::StartSenderResponseHandler::doIt
-    (const Array &  stuff)
+    (CRef(Array)    stuff)
 {
     ODL_OBJENTER(); //####
     bool    okSoFar{false};

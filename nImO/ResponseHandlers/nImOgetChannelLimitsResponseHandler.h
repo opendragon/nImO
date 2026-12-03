@@ -82,7 +82,7 @@ namespace nImO
              @return @c true if the response was correctly structured. */
             bool
             doIt
-                (const Array &  stuff)
+                (CRef(Array)    stuff)
                 override;
 
             /*! @brief Return the received values.
@@ -90,8 +90,8 @@ namespace nImO
              @param[out] maxOutputChannels The maximum number of allowed output channels, @c -1 if unrestricted. */
             inline void
             result
-                (int64_t &  maxInputChannels,
-                 int64_t &  maxOutputChannels)
+                (Ref(int64_t)   maxInputChannels,
+                 Ref(int64_t)   maxOutputChannels)
                 const
             {
                 maxInputChannels = _maxInputChannels;

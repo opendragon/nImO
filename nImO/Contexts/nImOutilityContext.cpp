@@ -77,8 +77,8 @@
 #endif // defined(__APPLE__)
 
 nImO::UtilityContext::UtilityContext
-    (const std::string &    tagForLogging,
-     const bool             logging) :
+    (CRef(std::string)  tagForLogging,
+     const bool         logging) :
         inherited{tagForLogging, logging, true}
 {
     ODL_ENTER(); //####
@@ -143,8 +143,8 @@ nImO::UtilityContext::report
 
 bool
 nImO::UtilityContext::report
-    (const std::string &    stringToSend,
-     const bool             andCerr)
+    (CRef(std::string)  stringToSend,
+     const bool         andCerr)
     const
 {
     ODL_OBJENTER(); //####

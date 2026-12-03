@@ -99,9 +99,9 @@ nImO::GetConnectionInformationCommandHandler::GetConnectionInformationCommandHan
 
 bool
 nImO::GetConnectionInformationCommandHandler::doIt
-    (BTCP::socket & socket,
-     const Array &  arguments,
-     std::string &  reason)
+    (Ref(BTCP::socket)  socket,
+     CRef(Array)        arguments,
+     Ref(std::string)   reason)
     const
 {
     NIMO_UNUSED_VAR_(arguments);
@@ -122,7 +122,7 @@ nImO::GetConnectionInformationCommandHandler::doIt
 
             if (statusWithInfo.first.first)
             {
-                ConnectionInfo &    theInfo{statusWithInfo.second};
+                Ref(ConnectionInfo)    theInfo{statusWithInfo.second};
                 auto                infoArray{std::make_shared<Array>()};
 
                 infoArray->addValue(std::make_shared<Logical>(theInfo._found));

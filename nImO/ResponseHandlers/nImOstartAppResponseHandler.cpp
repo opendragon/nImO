@@ -92,7 +92,7 @@ nImO::StartAppResponseHandler::StartAppResponseHandler
 
 bool
 nImO::StartAppResponseHandler::doIt
-    (const Array &  stuff)
+    (CRef(Array)    stuff)
 {
     ODL_OBJENTER(); //####
     bool    okSoFar{false};

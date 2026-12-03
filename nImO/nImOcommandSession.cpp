@@ -85,9 +85,9 @@
 static bool
 processRequest
     (nImO::SpServiceContext owner,
-     nImO::SpSocketTCP      socket,
-     const std::string &    incoming,
-     std::string &          reason)
+     nImO::SpSocketTCP  socket,
+     CRef(std::string)  incoming,
+     Ref(std::string)   reason)
 {
     ODL_ENTER(); //####
     ODL_P3(owner.get(), socket.get(), &reason); //####
@@ -213,7 +213,7 @@ nImO::CommandSession::start
 #endif /* defined(nImO_ChattyTcpUdpLogging) */
     BA::async_read_until(*_socket, _buffer, MatchMessageSeparator,
                                     [this, &keepGoing]
-                                    (const BSErr &      ec,
+                                    (CRef(BSErr)        ec,
                                      const std::size_t  size)
                                     {
                                         NIMO_UNUSED_VAR_(size);

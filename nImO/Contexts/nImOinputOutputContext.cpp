@@ -99,11 +99,11 @@ const std::string   nImO::kMissingModeUnknown{"unknown"s};
 
 nImO::InputOutputContext::InputOutputContext
     (const int              argc,
-     Ptr(Ptr(char))         argv,
+     Handle(char)           argv,
      const MissingModeType  missingMode,
-     const std::string &    tagForLogging,
+     CRef(std::string)      tagForLogging,
      const bool             logging,
-     const std::string &    nodeName) :
+     CRef(std::string)      nodeName) :
         inherited{argc, argv, tagForLogging, logging, true, nodeName}, _missingMode{missingMode}
 {
     ODL_ENTER(); //####
@@ -127,7 +127,7 @@ nImO::InputOutputContext::InputOutputContext
 
 bool
 nImO::InputOutputContext::addInputChannel
-    (const std::string &    path)
+    (CRef(std::string)  path)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(path); //####
@@ -145,7 +145,7 @@ nImO::InputOutputContext::addInputChannel
 
 bool
 nImO::InputOutputContext::addOutputChannel
-    (const std::string &    path)
+    (CRef(std::string)  path)
 {
     ODL_OBJENTER(); //####
     ODL_S1s(path); //####
@@ -224,7 +224,7 @@ nImO::InputOutputContext::anOutputChannelIsConnected
 
 void
 nImO::InputOutputContext::collectOutputChannels
-    (OutChannelVector & outChannels)
+    (Ref(OutChannelVector)  outChannels)
     const
 {
     ODL_OBJENTER(); //####
@@ -240,7 +240,7 @@ nImO::InputOutputContext::collectOutputChannels
 
 nImO::SpInChannel
 nImO::InputOutputContext::getInputChannel
-    (const std::string &    path)
+    (CRef(std::string)  path)
     const
 {
     ODL_OBJENTER(); //####
@@ -257,7 +257,7 @@ nImO::InputOutputContext::getInputChannel
 
 void
 nImO::InputOutputContext::getInputChannelNames
-    (nImO::StdStringVector &    names)
+    (Ref(StdStringVector)   names)
     const
 {
     ODL_OBJENTER(); //####
@@ -273,7 +273,7 @@ nImO::InputOutputContext::getInputChannelNames
 
 nImO::SpOutChannel
 nImO::InputOutputContext::getOutputChannel
-    (const std::string &    path)
+    (CRef(std::string)  path)
     const
 {
     ODL_OBJENTER(); //####
@@ -290,7 +290,7 @@ nImO::InputOutputContext::getOutputChannel
 
 void
 nImO::InputOutputContext::getOutputChannelNames
-    (nImO::StdStringVector &    names)
+    (Ref(StdStringVector)   names)
     const
 {
     ODL_OBJENTER(); //####
@@ -306,7 +306,7 @@ nImO::InputOutputContext::getOutputChannelNames
 
 nImO::MissingModeType
 nImO::InputOutputContext::missingModeFromName
-    (const std::string &    aName)
+    (CRef(std::string)  aName)
 {
     ODL_ENTER(); //####
     ODL_S1s(aName); //####
@@ -382,8 +382,8 @@ nImO::InputOutputContext::stopInputQueue
 void
 nImO::AddInputOutputHandlers
     (SpInputOutputContext   context,
-     DescriptorVector &     argumentList,
-     const SimpleLambda &   stopCallback,
+     Ref(DescriptorVector)  argumentList,
+     CRef(SimpleLambda)     stopCallback,
      Ptr(CallbackFunction)  addInputChannelCallback,
      Ptr(CallbackFunction)  addOutputChannelCallback)
 {

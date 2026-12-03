@@ -94,7 +94,7 @@ nImO::StopReceiverResponseHandler::StopReceiverResponseHandler
 
 bool
 nImO::StopReceiverResponseHandler::doIt
-    (const Array &  stuff)
+    (CRef(Array)    stuff)
 {
     ODL_OBJENTER(); //####
     bool    okSoFar{false};

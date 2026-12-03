@@ -93,16 +93,16 @@ namespace nImO
              @param[in] defaultValue The default value for the command-line argument.
              @param[in] allowedValues The set of values that can be entered. */
             StringsArgumentDescriptor
-                (const std::string &    argName,
-                 const std::string &    argDescription,
-                 const ArgumentMode     argMode,
-                 const std::string &    defaultValue,
-                 const StdStringSet &   allowedValues);
+                (CRef(std::string)  argName,
+                 CRef(std::string)  argDescription,
+                 const ArgumentMode argMode,
+                 CRef(std::string)  defaultValue,
+                 CRef(StdStringSet) allowedValues);
 
             /*! @brief The copy constructor.
             @param[in] other The object to be copied. */
             StringsArgumentDescriptor
-                (const StringsArgumentDescriptor &   other);
+                (CRef(StringsArgumentDescriptor)    other);
 
             /*! @brief The move constructor.
             @param[in] other The object to be moved. */
@@ -126,7 +126,7 @@ namespace nImO
 
             /*! @brief Return the current value.
             @return The current value. */
-            inline const std::string &
+            inline CRef(std::string)
             getCurrentValue
                 (void)
                 const
@@ -154,7 +154,7 @@ namespace nImO
              @return The updated object. */
             StringsArgumentDescriptor &
             operator=
-                (const StringsArgumentDescriptor &  other);
+                (CRef(StringsArgumentDescriptor)    other);
 
             /*! @brief The move assignment operator.
              @param[in] other The object to be moved.
@@ -169,13 +169,13 @@ namespace nImO
             @return A valid descriptor or @c nullptr if the input is not recognized. */
             static SpBaseArgumentDescriptor
             parseArgString // cppcheck-suppress duplInheritedMember
-                (const std::string &    inString);
+                (CRef(std::string)  inString);
 
             /*! @brief Exchanges the contents of the object with those of other.
             @param[in,out] other The object to be swapped with. */
             void
             swap
-                (StringsArgumentDescriptor & other);
+                (Ref(StringsArgumentDescriptor) other);
 
         protected :
             // Protected methods.
@@ -224,7 +224,7 @@ namespace nImO
             otherwise. */
             bool
             validate
-                (const std::string &    value)
+                (CRef(std::string)  value)
                 override;
 
         public :

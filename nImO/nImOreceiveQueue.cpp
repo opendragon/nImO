@@ -86,10 +86,10 @@
 
 void
 nImO::ReceiveQueue::addRawBytesAsMessage
-    (const int              tag,
-     const IPv4Address      senderAddress,
-     const IPv4Port         senderPort,
-     const std::string &    receivedAsString)
+    (const int          tag,
+     const IPv4Address  senderAddress,
+     const IPv4Port     senderPort,
+     CRef(std::string)  receivedAsString)
 {
     ODL_OBJENTER(); //####
     if ((! _stop) && gKeepRunning)

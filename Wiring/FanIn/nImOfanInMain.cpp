@@ -112,7 +112,14 @@ main
         {
             nImO::CheckArgumentDescriptions(argumentList);
             nImO::LoadConfiguration(optionValues._configFilePath);
-            nImO::SetSignalHandlers(nImO::CatchSignal);
+            if (optionValues._suppressTerminalKill)
+            {
+                nImO::SetSignalHandlers(nImO::IgnoreSignal);
+            }
+            else
+            {
+                nImO::SetSignalHandlers(nImO::CatchSignal);
+            }
             std::string         thisService{"FanIn"s};
             auto                nodeName{nImO::ConstructNodeName(optionValues._node, optionValues._randomNodeName, thisService, optionValues._tag,
                                                                  ! optionValues._suppressStandardSuffix)};
@@ -141,7 +148,7 @@ main
             ourContext->setChannelLimits(nImO::kUnlimitedChannels, 1);
             if (optionValues._autolaunch)
             {
-                ourContext->findAndLaunchTheRegistry();
+                ourContext->findAndLaunchTheRegistry(nImO::kDoCerrStringCallback);
             }
             nImO::AddInputOutputHandlers(ourContext, argumentList, cleanup, addInputChannelCallback);
             if (ourContext->findTheRegistry(registryConnection))
@@ -299,7 +306,7 @@ main
                                             nImO::StdStringVector   inChannelPaths;
 
                                             ourContext->getInputChannelNames(inChannelPaths);
-                                            for (const auto & walker : inChannelPaths)
+                                            for (CRef(auto) walker : inChannelPaths)
                                             {
                                                 nImO::CloseConnection(ourContext, nodeName, proxy, walker, false, alreadyReported);
                                             }
@@ -330,7 +337,7 @@ main
                                 nImO::StdStringVector   inChannelPaths;
 
                                 ourContext->getInputChannelNames(inChannelPaths);
-                                for (const auto & walker : inChannelPaths)
+                                for (CRef(auto) walker : inChannelPaths)
                                 {
                                     statusWithBool = proxy->removeChannel(nodeName, walker);
                                     if (statusWithBool.first.first)

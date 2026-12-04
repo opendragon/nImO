@@ -159,7 +159,14 @@ main
         {
             nImO::CheckArgumentDescriptions(argumentList);
             nImO::LoadConfiguration(optionValues._configFilePath);
-            nImO::SetSignalHandlers(nImO::CatchSignal);
+            if (optionValues._suppressTerminalKill)
+            {
+                nImO::SetSignalHandlers(nImO::IgnoreSignal);
+            }
+            else
+            {
+                nImO::SetSignalHandlers(nImO::CatchSignal);
+            }
             nImO::DisableWaitForRegistry(true);
             std::string thisService{"Registry"s};
             auto        ourContext{std::make_shared<nImO::RegistryContext>(argc, argv, thisService + "-"s, optionValues._logging, true)};

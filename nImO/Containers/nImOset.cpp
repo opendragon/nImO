@@ -132,7 +132,7 @@ nImO::Set::addEntries
     ODL_P1(&other); //####
     if ((other._keyKind == _keyKind) || (Enumerable::Unknown == _keyKind))
     {
-        for (const auto & walker : other)
+        for (CRef(auto) walker : other)
         {
             addValue(walker);
         }
@@ -302,7 +302,7 @@ nImO::Set::equalTo
         }
         else
         {
-            for (const auto & walker : *this)
+            for (CRef(auto) walker : *this)
             {
                 if (walker)
                 {
@@ -562,7 +562,7 @@ nImO::Set::greaterThan
         }
         else
         {
-            for (const auto & walker : *this)
+            for (CRef(auto) walker : *this)
             {
                 if (walker)
                 {
@@ -592,7 +592,7 @@ nImO::Set::greaterThanOrEqual
         }
         else
         {
-            for (const auto & walker : *this)
+            for (CRef(auto) walker : *this)
             {
                 if (nullptr != walker)
                 {
@@ -626,7 +626,7 @@ nImO::Set::lessThan
         }
         else
         {
-            for (const auto & walker : *this)
+            for (CRef(auto) walker : *this)
             {
                 if (walker)
                 {
@@ -656,7 +656,7 @@ nImO::Set::lessThanOrEqual
         }
         else
         {
-            for (const auto & walker : *this)
+            for (CRef(auto) walker : *this)
             {
                 if (walker)
                 {
@@ -696,7 +696,7 @@ nImO::Set::operator<<
     ODL_OBJENTER(); //####
     ODL_P1(&out); //####
     out << kStartSetChar;
-    for (const auto & walker : *this)
+    for (CRef(auto) walker : *this)
     {
         if (walker)
         {
@@ -720,7 +720,7 @@ nImO::Set::printToStringBuffer
     bool first{true};
 
     outBuffer.appendChar(kStartSetChar);
-    for (const auto & walker : *this)
+    for (CRef(auto) walker : *this)
     {
         if (walker)
         {
@@ -758,7 +758,7 @@ nImO::Set::printToStringBufferAsJSON
     bool first{true};
 
     outBuffer.appendChar(kStartArrayChar);
-    for (const auto & walker : *this)
+    for (CRef(auto) walker : *this)
     {
         if (walker)
         {
@@ -951,7 +951,7 @@ nImO::Set::writeToMessage
 
         outMessage.appendBytes(&startSet, sizeof(startSet));
         writeInt64ToMessage(outMessage, StaticCast(int, inherited2::size()) + kDataKindIntegerShortValueMinValue - 1);
-        for (const auto & walker : *this)
+        for (CRef(auto) walker : *this)
         {
             if (walker)
             {

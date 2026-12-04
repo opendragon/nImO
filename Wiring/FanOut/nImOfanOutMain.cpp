@@ -112,7 +112,14 @@ main
         {
             nImO::CheckArgumentDescriptions(argumentList);
             nImO::LoadConfiguration(optionValues._configFilePath);
-            nImO::SetSignalHandlers(nImO::CatchSignal);
+            if (optionValues._suppressTerminalKill)
+            {
+                nImO::SetSignalHandlers(nImO::IgnoreSignal);
+            }
+            else
+            {
+                nImO::SetSignalHandlers(nImO::CatchSignal);
+            }
             std::string         thisService{"FanOut"s};
             auto                nodeName{nImO::ConstructNodeName(optionValues._node, optionValues._randomNodeName, thisService, optionValues._tag,
                                                                  ! optionValues._suppressStandardSuffix)};
@@ -141,7 +148,7 @@ main
             ourContext->setChannelLimits(1, nImO::kUnlimitedChannels);
             if (optionValues._autolaunch)
             {
-                ourContext->findAndLaunchTheRegistry();
+                ourContext->findAndLaunchTheRegistry(nImO::kDoCerrStringCallback);
             }
             nImO::AddInputOutputHandlers(ourContext, argumentList, cleanup, nullptr, addOutputChannelCallback);
             if (ourContext->findTheRegistry(registryConnection))
@@ -279,7 +286,7 @@ main
 
                                                     if (contents)
                                                     {
-                                                        for (const auto & walker : outChannels)
+                                                        for (CRef(auto) walker : outChannels)
                                                         {
                                                             if (! walker->send(contents))
                                                             {
@@ -305,7 +312,7 @@ main
                                             bool    alreadyReported{false};
 
                                             nImO::gKeepRunning = true; // So that the calls to 'CloseConnection' and 'getInputChannelNames' won't fail...
-                                            for (const auto & walker : outChannels)
+                                            for (CRef(auto) walker : outChannels)
                                             {
                                                 nImO::CloseConnection(ourContext, nodeName, proxy, walker->getName(), true, alreadyReported);
                                             }
@@ -320,7 +327,7 @@ main
                                 nImO::gKeepRunning = true; // So that the call to 'getOutputChannelNames', 'removeChannel' and
                                                            // 'getInputChannelNames'won't fail...
                                 ourContext->getOutputChannelNames(outChannelPaths);
-                                for (const auto & walker : outChannelPaths)
+                                for (CRef(auto) walker : outChannelPaths)
                                 {
                                     statusWithBool = proxy->removeChannel(nodeName, walker);
                                     if (statusWithBool.first.first)

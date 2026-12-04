@@ -132,7 +132,7 @@ nImO::Vector::addEntries
     ODL_P1(&other); //####
     if ((other._dataKind == _dataKind) || (BasicType::Unknown == _dataKind))
     {
-        for (const auto & walker : other)
+        for (CRef(auto) walker : other)
         {
             addValue(walker);
         }
@@ -309,7 +309,7 @@ nImO::Vector::equalTo
     }
     else
     {
-        for (const auto & walker : *this)
+        for (CRef(auto) walker : *this)
         {
             if (walker)
             {
@@ -553,7 +553,7 @@ nImO::Vector::greaterThan
         }
         else
         {
-            for (const auto & walker : *this)
+            for (CRef(auto) walker : *this)
             {
                 if (walker)
                 {
@@ -583,7 +583,7 @@ nImO::Vector::greaterThanOrEqual
         }
         else
         {
-            for (const auto & walker : *this)
+            for (CRef(auto) walker : *this)
             {
                 if (walker)
                 {
@@ -617,7 +617,7 @@ nImO::Vector::lessThan
         }
         else
         {
-            for (const auto & walker : *this)
+            for (CRef(auto) walker : *this)
             {
                 if (walker)
                 {
@@ -647,7 +647,7 @@ nImO::Vector::lessThanOrEqual
         }
         else
         {
-            for (const auto & walker : *this)
+            for (CRef(auto) walker : *this)
             {
                 if (walker)
                 {
@@ -687,7 +687,7 @@ nImO::Vector::operator<<
     ODL_OBJENTER(); //####
     ODL_P1(&out); //####
     out << kStartVectorChar;
-    for (const auto & walker : *this)
+    for (CRef(auto) walker : *this)
     {
         if (walker)
         {
@@ -711,7 +711,7 @@ nImO::Vector::printToStringBuffer
     bool    first{true};
 
     outBuffer.appendChar(kStartVectorChar);
-    for (const auto & walker : *this)
+    for (CRef(auto) walker : *this)
     {
         if (walker)
         {
@@ -749,7 +749,7 @@ nImO::Vector::printToStringBufferAsJSON
     bool    first{true};
 
     outBuffer.appendChar(kStartArrayChar);
-    for (const auto & walker : *this)
+    for (CRef(auto) walker : *this)
     {
         if (walker)
         {
@@ -946,7 +946,7 @@ nImO::Vector::writeToMessage
         {
             std::queue<double>  doublesSeen;
 
-            for (const auto & walker : *this)
+            for (CRef(auto) walker : *this)
             {
                 if (walker)
                 {
@@ -959,7 +959,7 @@ nImO::Vector::writeToMessage
         }
         else
         {
-            for (const auto & walker : *this)
+            for (CRef(auto) walker : *this)
             {
                 if (walker)
                 {

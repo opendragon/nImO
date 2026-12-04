@@ -1013,7 +1013,7 @@ nImO::ConvertApplicationListToMap
     auto        applicationSubMap{std::make_shared<Map>()};
     std::string nodeName;
 
-    for (const auto & walker : applications)
+    for (CRef(auto) walker : applications)
     {
         if (walker._found)
         {

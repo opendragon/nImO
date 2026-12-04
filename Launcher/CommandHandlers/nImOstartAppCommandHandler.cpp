@@ -161,7 +161,7 @@ nImO::StartAppCommandHandler::doIt
                                     // Prepend a default node name.
                                     commandLine.push_back(MakeOption("n"));
                                     commandLine.push_back(ConstructNodeName(_ownerForLauncher->getName(), false, appName->getValue(), ""s, true));
-                                    for (const auto & walker : *appOptionsArray)
+                                    for (CRef(auto) walker : *appOptionsArray)
                                     {
                                         if (auto anOptionString{walker->asString()}; nullptr == anOptionString)
                                         {
@@ -188,7 +188,7 @@ nImO::StartAppCommandHandler::doIt
                                             }
                                         }
                                     }
-                                    for (const auto & walker : *appParametersArray)
+                                    for (CRef(auto) walker : *appParametersArray)
                                     {
                                         if (auto aParameterString{walker->asString()}; nullptr == aParameterString)
                                         {

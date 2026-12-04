@@ -101,7 +101,7 @@ constructNodeNameFromOptions
     std::string nodeName{initialName};
     std::string tag;
 
-    for (const auto & walker : theOptions)
+    for (CRef(auto) walker : theOptions)
     {
         if (0 < walker.length())
         {
@@ -182,7 +182,7 @@ main
 
             if (optionValues._autolaunch)
             {
-                ourContext->findAndLaunchTheRegistry();
+                ourContext->findAndLaunchTheRegistry(nImO::kDoCerrStringCallback);
             }
             if (ourContext->asUtilityContext()->findTheRegistry(registryConnection))
             {
@@ -200,7 +200,7 @@ main
                         nImO::StdStringSet  launchers;
                         auto                nodes{statusWithAllNodes.second};
 
-                        for (const auto & walker : nodes)
+                        for (CRef(auto) walker : nodes)
                         {
                             if (walker._found && (nImO::ServiceType::LauncherService == walker._serviceType))
                             {
@@ -219,7 +219,7 @@ main
                             int selection{0};
 
                             std::cout << "\t0 : <select none and leave>\n";
-                            for (const auto & walker : launchers)
+                            for (CRef(auto) walker : launchers)
                             {
                                 ++count;
                                 std::cout << "\t" << count << " : " << walker << "\n";
@@ -240,7 +240,7 @@ main
                             else
                             {
                                 count = 0;
-                                for (const auto & walker : launchers)
+                                for (CRef(auto) walker : launchers)
                                 {
                                     ++count;
                                     if (selection == count)
@@ -313,7 +313,7 @@ main
                             int selection{0};
 
                             std::cout << "\t0 : <select none and leave>\n";
-                            for (const auto & walker : applicationsInfo)
+                            for (CRef(auto) walker : applicationsInfo)
                             {
                                 if (walker._found)
                                 {
@@ -337,7 +337,7 @@ main
                             else
                             {
                                 count = 0;
-                                for (const auto & walker : applicationsInfo)
+                                for (CRef(auto) walker : applicationsInfo)
                                 {
                                     ++count;
                                     if (selection == count)
@@ -352,7 +352,7 @@ main
                         else
                         {
                             if (! std::any_of(applicationsInfo.begin(), applicationsInfo.end(),
-                                                [serviceName](const auto & walker)
+                                                [serviceName](CRef(auto) walker)
                                                 {
                                                     return (walker._found && (walker._appName == serviceName));
                                                 }))
@@ -382,7 +382,7 @@ main
                     {
                         std::set<char>  availableOptions;
 
-                        for (const auto & walker : handler1->result())
+                        for (CRef(auto) walker : handler1->result())
                         {
                             auto    aChar{std::tolower(walker)};
 
@@ -404,7 +404,7 @@ main
                         {
                             nImO::DescriptorVector  appDescriptors;
 
-                            for (const auto & walker : handler2->result())
+                            for (CRef(auto) walker : handler2->result())
                             {
                                 auto    descriptor{nImO::ConvertStringToDescriptor(walker)};
 
@@ -612,7 +612,7 @@ main
                                             if (! appDescriptors.empty())
                                             {
                                                 std::cout << "Parameters for '" << serviceName << "' on '" << launcherName << "':\n";
-                                                for (const auto & walker : appDescriptors)
+                                                for (CRef(auto) walker : appDescriptors)
                                                 {
                                                     std::cout << "\t" << walker->describe() << "\n";
                                                 }
@@ -633,11 +633,11 @@ main
                                             auto    optionsArray{std::make_shared<nImO::Array>()};
                                             auto    parametersArray{std::make_shared<nImO::Array>()};
 
-                                            for (const auto & option : optionsToApply)
+                                            for (CRef(auto) option : optionsToApply)
                                             {
                                                 optionsArray->addValue(std::make_shared<nImO::String>(option));
                                             }
-                                            for (const auto & walker : appDescriptors)
+                                            for (CRef(auto) walker : appDescriptors)
                                             {
                                                 parametersArray->addValue(std::make_shared<nImO::String>(walker->getProcessedValue()));
                                             }

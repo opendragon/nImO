@@ -130,7 +130,7 @@ nImO::Array::addEntries
 {
     ODL_OBJENTER(); //####
     ODL_P1(&other); //####
-    for (const auto & walker : other)
+    for (CRef(auto) walker : other)
     {
         addValue(walker);
     }
@@ -240,7 +240,7 @@ nImO::Array::equalTo
     ComparisonStatus    result{inherited2::begin() != inherited2::end()};
 
     // Note that all the values must be validated.
-    for (const auto & walker : *this)
+    for (CRef(auto) walker : *this)
     {
         if (walker)
         {
@@ -475,7 +475,7 @@ nImO::Array::greaterThan
     ComparisonStatus    result{inherited2::begin() != inherited2::end()};
 
     // Note that all the values must be validated.
-    for (const auto & walker : *this)
+    for (CRef(auto) walker : *this)
     {
         if (walker)
         {
@@ -496,7 +496,7 @@ nImO::Array::greaterThanOrEqual
     ComparisonStatus    result{inherited2::begin() != inherited2::end()};
 
     // Note that all the values must be validated.
-    for (const auto & walker : *this)
+    for (CRef(auto) walker : *this)
     {
         if (walker)
         {
@@ -517,7 +517,7 @@ nImO::Array::lessThan
     ComparisonStatus    result{inherited2::begin() != inherited2::end()};
 
     // Note that all the values must be validated.
-    for (const auto & walker : *this)
+    for (CRef(auto) walker : *this)
     {
         if (walker)
         {
@@ -538,7 +538,7 @@ nImO::Array::lessThanOrEqual
     ComparisonStatus    result{inherited2::begin() != inherited2::end()};
 
     // Note that all the values must be validated.
-    for (const auto & walker : *this)
+    for (CRef(auto) walker : *this)
     {
         if (walker)
         {
@@ -575,7 +575,7 @@ nImO::Array::operator<<
     ODL_OBJENTER(); //####
     ODL_P1(&out); //####
     out << kStartArrayChar;
-    for (const auto & walker : *this)
+    for (CRef(auto) walker : *this)
     {
         if (walker)
         {
@@ -599,7 +599,7 @@ nImO::Array::printToStringBuffer
     bool    first{true};
 
     outBuffer.appendChar(kStartArrayChar);
-    for (const auto & walker : *this)
+    for (CRef(auto) walker : *this)
     {
         if (walker)
         {
@@ -637,7 +637,7 @@ nImO::Array::printToStringBufferAsJSON
     bool    first{true};
 
     outBuffer.appendChar(kStartArrayChar);
-    for (const auto & walker : *this)
+    for (CRef(auto) walker : *this)
     {
         if (walker)
         {
@@ -804,7 +804,7 @@ nImO::Array::writeToMessage
 
         outMessage.appendBytes(&startArray, sizeof(startArray));
         writeInt64ToMessage(outMessage, StaticCast(int, inherited2::size()) + kDataKindIntegerShortValueMinValue - 1);
-        for (const auto & walker : *this)
+        for (CRef(auto) walker : *this)
         {
             if (walker)
             {

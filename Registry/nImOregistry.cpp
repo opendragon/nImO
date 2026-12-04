@@ -2672,7 +2672,7 @@ nImO::Registry::getInformationForAllApplications
         {
             ApplicationInfo info;
 
-            for (const auto & walker : results)
+            for (CRef(auto) walker : results)
             {
                 extractApplicationInfoFromVector(info, walker);
                 if (info._found)
@@ -2718,7 +2718,7 @@ nImO::Registry::getInformationForAllApplicationsOnNode
         {
             ApplicationInfo info;
 
-            for (const auto & walker : results)
+            for (CRef(auto) walker : results)
             {
                 extractApplicationInfoFromVector(info, walker);
                 if (info._found)
@@ -2762,7 +2762,7 @@ nImO::Registry::getInformationForAllChannels
         {
             ChannelInfo info;
 
-            for (const auto & walker : results)
+            for (CRef(auto) walker : results)
             {
                 extractChannelInfoFromVector(info, walker);
                 if (info._found)
@@ -2810,7 +2810,7 @@ nImO::Registry::getInformationForAllChannelsOnMachine
         {
             ChannelInfo info;
 
-            for (const auto & walker : results)
+            for (CRef(auto) walker : results)
             {
                 extractChannelInfoFromVector(info, walker);
                 if (info._found)
@@ -2859,7 +2859,7 @@ nImO::Registry::getInformationForAllChannelsOnNode
         {
             ChannelInfo info;
 
-            for (const auto & walker : results)
+            for (CRef(auto) walker : results)
             {
                 extractChannelInfoFromVector(info, walker);
                 if (info._found)
@@ -2905,7 +2905,7 @@ nImO::Registry::getInformationForAllConnections
         status = performSQLstatementWithMultipleColumnResults(_owner, _dbHandle, results, searchConnections);
         if (status.first)
         {
-            for (const auto & walker : results)
+            for (CRef(auto) walker : results)
             {
                 if (5 < walker.size())
                 {
@@ -2971,7 +2971,7 @@ nImO::Registry::getInformationForAllConnectionsOnMachine
         status = performSQLstatementWithMultipleColumnResults(_owner, _dbHandle, results, searchConnections, setupSearchMachines, &machineName);
         if (status.first)
         {
-            for (const auto & walker : results)
+            for (CRef(auto) walker : results)
             {
                 if (5 < walker.size())
                 {
@@ -3036,7 +3036,7 @@ nImO::Registry::getInformationForAllConnectionsOnNode
         status = performSQLstatementWithMultipleColumnResults(_owner, _dbHandle, results, searchConnections, setupSearchNodeConnections, &nodeName);
         if (status.first)
         {
-            for (const auto & walker : results)
+            for (CRef(auto) walker : results)
             {
                 if (5 < walker.size())
                 {
@@ -3096,7 +3096,7 @@ nImO::Registry::getInformationForAllMachines
         status = performSQLstatementWithMultipleColumnResults(_owner, _dbHandle, results, searchMachines);
         if (status.first)
         {
-            for (const auto & walker : results)
+            for (CRef(auto) walker : results)
             {
                 if (1 < walker.size())
                 {
@@ -3155,7 +3155,7 @@ nImO::Registry::getInformationForAllNodes
         {
             NodeInfo    info;
 
-            for (const auto & walker : results)
+            for (CRef(auto) walker : results)
             {
                 extractNodeInfoFromVector(info, walker);
                 if (info._found)
@@ -3201,7 +3201,7 @@ nImO::Registry::getInformationForAllNodesOnMachine
         {
             NodeInfo    info;
 
-            for (const auto & walker : results)
+            for (CRef(auto) walker : results)
             {
                 extractNodeInfoFromVector(info, walker);
                 if (info._found)
@@ -3244,7 +3244,7 @@ nImO::Registry::getKeysForAllUnconnectedChannels
         {
             ChannelKeys info;
 
-            for (const auto & walker : results)
+            for (CRef(auto) walker : results)
             {
                 extractChannelKeysFromVector(info, walker);
                 if (info._found)
@@ -3291,7 +3291,7 @@ nImO::Registry::getKeysForAllUnconnectedChannelsOnMachine
         {
             ChannelKeys info;
 
-            for (const auto & walker : results)
+            for (CRef(auto) walker : results)
             {
                 extractChannelKeysFromVector(info, walker);
                 if (info._found)
@@ -3339,7 +3339,7 @@ nImO::Registry::getKeysForAllUnconnectedChannelsOnNode
         {
             ChannelKeys info;
 
-            for (const auto & walker : results)
+            for (CRef(auto) walker : results)
             {
                 extractChannelKeysFromVector(info, walker);
                 if (info._found)
@@ -3517,7 +3517,7 @@ nImO::Registry::getNamesOfMachines
         status = performSQLstatementWithSingleColumnResults(_owner, _dbHandle, results, searchMachines);
         if (status.first)
         {
-            for (const auto & walker : results)
+            for (CRef(auto) walker : results)
             {
                 strings.insert(walker);
             }
@@ -3549,7 +3549,7 @@ nImO::Registry::getNamesOfNodes
         status = performSQLstatementWithSingleColumnResults(_owner, _dbHandle, results, searchNodes);
         if (status.first)
         {
-            for (const auto & walker : results)
+            for (CRef(auto) walker : results)
             {
                 strings.insert(walker);
             }
@@ -3584,7 +3584,7 @@ nImO::Registry::getNamesOfNodesOnMachine
         status = performSQLstatementWithMultipleColumnResults(_owner, _dbHandle, results, searchNodesAndMachines, setupSearchMachines, &machineName);
         if (status.first)
         {
-            for (const auto & walker : results)
+            for (CRef(auto) walker : results)
             {
                 if (0 < walker.size())
                 {
@@ -3705,7 +3705,7 @@ nImO::Registry::getNodesWithApplication
                                                             &applicationName);
         if (status.first)
         {
-            for (const auto & walker : results)
+            for (CRef(auto) walker : results)
             {
                 strings.insert(walker);
             }

@@ -135,7 +135,7 @@ loadApplicationInformation
                         auto    descriptionKey{std::make_shared<nImO::String>(nImO::kDescriptionKey)};
                         auto    pathKey{std::make_shared<nImO::String>(nImO::kPathKey)};
 
-                        for (const auto & walker : *asMap)
+                        for (CRef(auto) walker : *asMap)
                         {
                             if (auto readSubMap{walker.second->asMap()}; nullptr == readSubMap)
                             {
@@ -297,7 +297,14 @@ main
         {
             nImO::CheckArgumentDescriptions(argumentList);
             nImO::LoadConfiguration(optionValues._configFilePath);
-            nImO::SetSignalHandlers(nImO::CatchSignal);
+            if (optionValues._suppressTerminalKill)
+            {
+                nImO::SetSignalHandlers(nImO::IgnoreSignal);
+            }
+            else
+            {
+                nImO::SetSignalHandlers(nImO::CatchSignal);
+            }
             std::string         thisService{"Launcher"s};
             auto                nodeName{nImO::ConstructNodeName(optionValues._node, optionValues._randomNodeName, thisService, optionValues._tag, false)};
             auto                ourContext{std::make_shared<nImO::LauncherContext>(argc, argv, thisService, optionValues._logging, nodeName)};
@@ -308,7 +315,7 @@ main
             nImO::AddLauncherHandlers(ourContext);
             if (optionValues._autolaunch)
             {
-                ourContext->findAndLaunchTheRegistry();
+                ourContext->findAndLaunchTheRegistry(nImO::kDoCerrStringCallback);
             }
             if (ourContext->findTheRegistry(registryConnection))
             {
@@ -337,7 +344,7 @@ main
                                     statusWithBool = proxy->clearAppListForLauncher(nodeName);
                                     if (statusWithBool.first.first)
                                     {
-                                        for (const auto & walker : *ourContext->getAppList()->asMap())
+                                        for (CRef(auto) walker : *ourContext->getAppList()->asMap())
                                         {
                                             auto    keyValue{walker.first->asString()};
                                             auto    readSubMap{walker.second->asMap()};

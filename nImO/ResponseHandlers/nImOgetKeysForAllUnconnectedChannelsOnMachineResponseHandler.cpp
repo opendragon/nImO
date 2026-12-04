@@ -110,7 +110,7 @@ nImO::GetKeysForAllUnconnectedChannelsOnMachineResponseHandler::doIt
         {
             okSoFar = true;
             ODL_B1(okSoFar); //####
-            for (const auto & walker : *keysVector)
+            for (CRef(auto) walker : *keysVector)
             {
                 if (auto keysArray{walker->asArray()}; nullptr == keysArray)
                 {

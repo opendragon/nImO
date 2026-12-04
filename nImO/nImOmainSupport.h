@@ -85,6 +85,12 @@ namespace nImO
     GetPathToExecutable
         (void);
 
+    /*! @brief The signal handler to catch requests to stop the application.
+     @param[in] signal The signal being handled. */
+    void
+    IgnoreSignal
+        (const int  signal);
+
     /* @brief Generate a platform-specific representation of a command-line option.
      @param[in] shortForm The short form of the option, usually a single character.
      @param[in] longForm The longer form of the option.

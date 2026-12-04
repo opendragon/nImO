@@ -123,7 +123,14 @@ main
         {
             nImO::CheckArgumentDescriptions(argumentList);
             nImO::LoadConfiguration(optionValues._configFilePath);
-            nImO::SetSignalHandlers(nImO::CatchSignal);
+            if (optionValues._suppressTerminalKill)
+            {
+                nImO::SetSignalHandlers(nImO::IgnoreSignal);
+            }
+            else
+            {
+                nImO::SetSignalHandlers(nImO::CatchSignal);
+            }
             std::string         thisService{"Pulse"s};
             auto                nodeName{nImO::ConstructNodeName(optionValues._node, optionValues._randomNodeName, thisService, optionValues._tag,
                                                                  ! optionValues._suppressStandardSuffix)};
@@ -143,7 +150,7 @@ main
             ourContext->setChannelLimits(0, 1);
             if (optionValues._autolaunch)
             {
-                ourContext->findAndLaunchTheRegistry();
+                ourContext->findAndLaunchTheRegistry(nImO::kDoCerrStringCallback);
             }
             nImO::AddInputOutputHandlers(ourContext, argumentList, cleanup);
             if (ourContext->findTheRegistry(registryConnection))
@@ -287,7 +294,7 @@ main
                                                                     });
                                            }
                                         }
-                                        for (const auto & walker : timers)
+                                        for (CRef(auto) walker : timers)
                                         {
                                             walker->cancel();
                                         }

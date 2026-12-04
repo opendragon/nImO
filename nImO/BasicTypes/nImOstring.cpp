@@ -324,9 +324,7 @@ nImO::String::extractValue
         }
         if (okSoFar)
         {
-ODL_LOG("got here"); //####
             holder[numBytes] = kEndOfString;
-ODL_LOG("got here"); //####
             result = std::make_shared<String>(holder.get());
             ODL_P1(result.get()); //####
         }

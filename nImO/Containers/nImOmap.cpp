@@ -132,7 +132,7 @@ nImO::Map::addEntries
     ODL_P1(&other); //####
     if ((other._keyKind == _keyKind) || (Enumerable::Unknown == _keyKind))
     {
-        for (const auto & walker : other)
+        for (CRef(auto) walker : other)
         {
             SpValue key{walker.first};
             SpValue mappedValue{walker.second};
@@ -330,7 +330,7 @@ nImO::Map::equalTo
         }
         else
         {
-            for (const auto & walker : *this)
+            for (CRef(auto) walker : *this)
             {
                 if (walker.first)
                 {
@@ -590,7 +590,7 @@ nImO::Map::getKeys
     ODL_OBJENTER(); //####
     auto    result{std::make_shared<Set>()};
 
-    for (const auto & walker : *this)
+    for (CRef(auto) walker : *this)
     {
         result->addValue(walker.first);
     }
@@ -642,7 +642,7 @@ nImO::Map::greaterThan
         }
         else
         {
-            for (const auto & walker : *this)
+            for (CRef(auto) walker : *this)
             {
                 if (walker.first)
                 {
@@ -672,7 +672,7 @@ nImO::Map::greaterThanOrEqual
         }
         else
         {
-            for (const auto & walker : *this)
+            for (CRef(auto) walker : *this)
             {
                 if (walker.first)
                 {
@@ -706,7 +706,7 @@ nImO::Map::lessThan
         }
         else
         {
-            for (const auto & walker : *this)
+            for (CRef(auto) walker : *this)
             {
                 if (walker.first)
                 {
@@ -736,7 +736,7 @@ nImO::Map::lessThanOrEqual
         }
         else
         {
-            for (const auto & walker : *this)
+            for (CRef(auto) walker : *this)
             {
                 if (walker.first)
                 {
@@ -776,7 +776,7 @@ nImO::Map::operator<<
     ODL_OBJENTER(); //####
     ODL_P1(&out); //####
     out << kStartMapChar;
-    for (const auto & walker : *this)
+    for (CRef(auto) walker : *this)
     {
         out << " " << *walker.first << " " << kKeyValueSeparator << " " << *walker.second;
     }
@@ -797,7 +797,7 @@ nImO::Map::printToStringBuffer
     bool    first{true};
 
     outBuffer.appendChar(kStartMapChar);
-    for (const auto & walker : *this)
+    for (CRef(auto) walker : *this)
     {
         if (! first)
         {
@@ -842,7 +842,7 @@ nImO::Map::printToStringBufferAsJSON
     bool    first{true};
 
     outBuffer.appendChar(kStartMapChar);
-    for (const auto & walker : *this)
+    for (CRef(auto) walker : *this)
     {
         if (! first)
         {
@@ -1076,7 +1076,7 @@ nImO::Map::writeToMessage
 
         outMessage.appendBytes(&startMap, sizeof(startMap));
         writeInt64ToMessage(outMessage, StaticCast(int, inherited2::size()) + kDataKindIntegerShortValueMinValue - 1);
-        for (const auto & walker : *this)
+        for (CRef(auto) walker : *this)
         {
             walker.first->writeToMessage(outMessage);
             walker.second->writeToMessage(outMessage);

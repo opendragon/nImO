@@ -97,7 +97,7 @@ helpForConnect
     nImO::StdStringSet  modes{nImO::ChannelName::transportNames()};
 
     outStream << "Available modes:\n";
-    for (const auto & walker : modes)
+    for (CRef(auto) walker : modes)
     {
         outStream << "  " << walker << "\n";
     }

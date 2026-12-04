@@ -71,7 +71,7 @@
 # pragma mark Private structures, constants and variables
 #endif // defined(__APPLE__)
 
-static nImO::SimpleLambda   lSpecialSignalLambda = [](){std::cerr << "got here\n";};
+static nImO::SimpleLambda   lSpecialSignalLambda = [](){};
 
 #if defined(__APPLE__)
 # pragma mark Global constants and variables
@@ -112,6 +112,7 @@ nImO::CatchSignal
         ODL_EXIT_EXIT(1); //####
         exit(1);
     }
+    ODL_EXIT(); //####
 } // nImO::CatchSignal
 
 bool
@@ -132,7 +133,7 @@ nImO::CloseConnection
 
     if (statusWithInfo.first.first)
     {
-        auto &  theConnection{statusWithInfo.second};
+        Ref(auto)   theConnection{statusWithInfo.second};
 
         if (theConnection._found)
         {
@@ -261,6 +262,16 @@ nImO::GetPathToExecutable
     ODL_EXIT_s(result); //####
     return result;
 } // nImO::GetPathToExecutable
+
+void
+nImO::IgnoreSignal
+    (const int  signal)
+{
+    NIMO_UNUSED_VAR_(signal);
+    ODL_ENTER(); //####
+    ODL_I1(signal); //####
+    ODL_EXIT(); //####
+} // nImO::IgnoreSignal
 
 std::string
 nImO::MakeOption

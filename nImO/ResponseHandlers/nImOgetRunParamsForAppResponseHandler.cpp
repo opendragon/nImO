@@ -107,7 +107,7 @@ nImO::GetRunParamsForAppResponseHandler::doIt
         {
             okSoFar = true;
             ODL_B1(okSoFar); //####
-            for (const auto & walker : *asArray)
+            for (CRef(auto) walker : *asArray)
             {
                 if (walker)
                 {

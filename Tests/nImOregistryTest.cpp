@@ -3206,7 +3206,7 @@ doTestNodeInfoWithRegistryWithOneNode
 
                         if (1 == infoVector.size())
                         {
-                            const auto &    firstElem{infoVector[0]};
+                            CRef(auto)  firstElem{infoVector[0]};
 
                             if ((firstElem._name == kNodeName1) && (randomAddress == firstElem._connection._address) &&
                                 (randomPort == firstElem._connection._port) && (nImO::ServiceType::FilterService == firstElem._serviceType))
@@ -3324,8 +3324,8 @@ doTestNodeInfoWithRegistryWithTwoNodes
 
                                 if (2 == infoVector.size())
                                 {
-                                    const auto &    firstElem{infoVector[0]};
-                                    const auto &    secondElem{infoVector[1]};
+                                    CRef(auto)  firstElem{infoVector[0]};
+                                    CRef(auto)  secondElem{infoVector[1]};
 
                                     if (firstElem._name == kNodeName1)
                                     {
@@ -4271,7 +4271,7 @@ doTestNodeInfoWithRegistryWithOneNodeViaMachineName
 
                         if (1 == infoVector.size())
                         {
-                            const auto &    firstElem{infoVector[0]};
+                            CRef(auto)  firstElem{infoVector[0]};
 
                             if ((firstElem._name == kNodeName1) && (randomAddress == firstElem._connection._address) &&
                                 (randomPort == firstElem._connection._port) && (nImO::ServiceType::FilterService == firstElem._serviceType))
@@ -4389,7 +4389,7 @@ doTestNodeInfoWithRegistryWithTwoNodesViaMachineName
 
                                 if (1 == infoVector.size())
                                 {
-                                    const auto &    firstElem{infoVector[0]};
+                                    CRef(auto)  firstElem{infoVector[0]};
 
                                     if (firstElem._name == kNodeName1)
                                     {
@@ -7232,7 +7232,7 @@ doTestGetChannelSetFromEmptyRegistry
 
             if (statusWithInfo.first.first)
             {
-                const auto &    infoVector{statusWithInfo.second};
+                CRef(auto)  infoVector{statusWithInfo.second};
 
                 if (0 == infoVector.size())
                 {
@@ -7316,11 +7316,11 @@ doTestGetChannelSetForNodeFromRegistryWithOneChannel
 
                         if (statusWithInfo.first.first)
                         {
-                            auto &  infoVector{statusWithInfo.second};
+                            CRef(auto)  infoVector{statusWithInfo.second};
 
                             if (1 == infoVector.size())
                             {
-                                const auto &    theChannel{infoVector[0]};
+                                CRef(auto)  theChannel{infoVector[0]};
 
                                 if (theChannel._found && (theChannel._node == kNodeName1) && (theChannel._path == kChannelPath1) &&
                                     (! theChannel._isOutput) && (theChannel._dataType == "<chuckles>"s) &&
@@ -7432,12 +7432,12 @@ doTestGetChannelSetForNodeFromRegistryWithTwoChannels
 
                             if (statusWithInfo.first.first)
                             {
-                                auto &  infoVector{statusWithInfo.second};
+                                CRef(auto)  infoVector{statusWithInfo.second};
 
                                 if (2 == infoVector.size())
                                 {
-                                    const auto &    theChannel1{infoVector[0]};
-                                    const auto &    theChannel2{infoVector[1]};
+                                    CRef(auto)  theChannel1{infoVector[0]};
+                                    CRef(auto)  theChannel2{infoVector[1]};
 
                                     if (theChannel1._found && (theChannel1._node == kNodeName1) && (theChannel1._path == kChannelPath1) &&
                                         (! theChannel1._isOutput) && (theChannel1._dataType == "<chuckles>"s) &&
@@ -7578,12 +7578,12 @@ doTestGetChannelSetForNodesFromRegistryWithTwoNodesWithChannels
 
                                 if (statusWithInfo.first.first)
                                 {
-                                    auto &  infoVector{statusWithInfo.second};
+                                    CRef(auto)  infoVector{statusWithInfo.second};
 
                                     if (2 == infoVector.size())
                                     {
-                                        const auto &    theChannel1{infoVector[0]};
-                                        const auto &    theChannel2{infoVector[1]};
+                                        CRef(auto)  theChannel1{infoVector[0]};
+                                        CRef(auto)  theChannel2{infoVector[1]};
 
                                         if (theChannel1._found && (theChannel1._node == kNodeName1) && (theChannel1._path == kChannelPath1) &&
                                             (! theChannel1._isOutput) && (theChannel1._dataType == "<chuckles>"s) &&
@@ -7724,11 +7724,11 @@ doTestGetChannelSetForMachineFromRegistryWithOneChannel
 
                         if (statusWithInfo.first.first)
                         {
-                            auto &  infoVector{statusWithInfo.second};
+                            CRef(auto)  infoVector{statusWithInfo.second};
 
                             if (1 == infoVector.size())
                             {
-                                const auto &    theChannel{infoVector[0]};
+                                CRef(auto)  theChannel{infoVector[0]};
 
                                 if (theChannel._found && (theChannel._node == kNodeName1) && (theChannel._path == kChannelPath1) &&
                                     (! theChannel._isOutput) && (theChannel._dataType == "<chuckles>"s) &&
@@ -7841,12 +7841,12 @@ doTestGetChannelSetForMachineFromRegistryWithTwoChannels
 
                             if (statusWithInfo.first.first)
                             {
-                                auto &  infoVector{statusWithInfo.second};
+                                CRef(auto)  infoVector{statusWithInfo.second};
 
                                 if (2 == infoVector.size())
                                 {
-                                    const auto &    theChannel1{infoVector[0]};
-                                    const auto &    theChannel2{infoVector[1]};
+                                    CRef(auto)  theChannel1{infoVector[0]};
+                                    CRef(auto)  theChannel2{infoVector[1]};
 
                                     if (theChannel1._found && (theChannel1._node == kNodeName1) && (theChannel1._path == kChannelPath1) &&
                                         (! theChannel1._isOutput) && (theChannel1._dataType == "<chuckles>"s) &&
@@ -7988,12 +7988,12 @@ doTestGetChannelSetForMachineFromRegistryWithTwoNodesWithChannels
 
                                 if (statusWithInfo.first.first)
                                 {
-                                    auto &  infoVector{statusWithInfo.second};
+                                    CRef(auto)  infoVector{statusWithInfo.second};
 
                                     if (2 == infoVector.size())
                                     {
-                                        const auto &    theChannel1{infoVector[0]};
-                                        const auto &    theChannel2{infoVector[1]};
+                                        CRef(auto)  theChannel1{infoVector[0]};
+                                        CRef(auto)  theChannel2{infoVector[1]};
 
                                         if (theChannel1._found && (theChannel1._node == kNodeName1) && (theChannel1._path == kChannelPath1) &&
                                             (! theChannel1._isOutput) && (theChannel1._dataType == "<chuckles>"s) &&
@@ -8133,7 +8133,7 @@ doTestGetChannelSetWithBadNodeNameFromRegistry
 
                         if (statusWithInfo.first.first)
                         {
-                            const auto &    infoVector{statusWithInfo.second};
+                            CRef(auto)  infoVector{statusWithInfo.second};
 
                             if (0 == infoVector.size())
                             {
@@ -8233,7 +8233,7 @@ doTestGetChannelSetWithBadMachineNameFromRegistry
 
                         if (statusWithInfo.first.first)
                         {
-                            const auto &    infoVector{statusWithInfo.second};
+                            CRef(auto)  infoVector{statusWithInfo.second};
 
                             if (0 == infoVector.size())
                             {
@@ -10919,7 +10919,7 @@ doTestGetConnectionsFromEmptyRegistry
 
             if (statusWithInfo.first.first)
             {
-                const auto &    infoVector{statusWithInfo.second};
+                CRef(auto)  infoVector{statusWithInfo.second};
 
                 if (0 == infoVector.size())
                 {
@@ -11017,11 +11017,11 @@ doTestGetConnectionsForNodeFromRegistryWithOneConnection
 
                                     if (statusWithInfo.first.first)
                                     {
-                                        const auto &    infoVector{statusWithInfo.second};
+                                        CRef(auto)  infoVector{statusWithInfo.second};
 
                                         if (1 == infoVector.size())
                                         {
-                                            const auto &    connection{infoVector[0]};
+                                            CRef(auto)  connection{infoVector[0]};
 
                                             if ((connection._fromNode == kNodeName1) && (connection._fromPath == kChannelPath1) &&
                                                 (connection._toNode == kNodeName2) && (connection._toPath == kChannelPath2) &&
@@ -11168,12 +11168,12 @@ doTestGetConnectionsForNodeFromRegistryWithTwoConnections
 
                                                 if (statusWithInfo.first.first)
                                                 {
-                                                    const auto &    infoVector{statusWithInfo.second};
+                                                    CRef(auto)  infoVector{statusWithInfo.second};
 
                                                     if (2 == infoVector.size())
                                                     {
-                                                        const auto &    connection1{infoVector[0]};
-                                                        const auto &    connection2{infoVector[1]};
+                                                        CRef(auto)  connection1{infoVector[0]};
+                                                        CRef(auto)  connection2{infoVector[1]};
 
                                                         if (((connection1._fromNode == kNodeName1) && (connection1._fromPath == kChannelPath1) &&
                                                             (connection1._toNode == kNodeName2) && (connection1._toPath == kChannelPath2) &&
@@ -11364,12 +11364,12 @@ doTestGetConnectionsForNodesFromRegistryWithTwoNodesWithConnections
 
                                                 if (statusWithInfo.first.first)
                                                 {
-                                                    const auto &    infoVector{statusWithInfo.second};
+                                                    CRef(auto)  infoVector{statusWithInfo.second};
 
                                                     if (2 == infoVector.size())
                                                     {
-                                                        const auto &    connection1{infoVector[0]};
-                                                        const auto &    connection2{infoVector[1]};
+                                                        CRef(auto)  connection1{infoVector[0]};
+                                                        CRef(auto)  connection2{infoVector[1]};
 
                                                         if (((connection1._fromNode == kNodeName1) && (connection1._fromPath == kChannelPath1) &&
                                                             (connection1._toNode == kNodeName2) && (connection1._toPath == kChannelPath2) &&
@@ -11551,11 +11551,11 @@ doTestGetConnectionsForMachineFromRegistryWithOneConnection
 
                                     if (statusWithInfo.first.first)
                                     {
-                                        const auto &    infoVector{statusWithInfo.second};
+                                        CRef(auto)  infoVector{statusWithInfo.second};
 
                                         if (1 == infoVector.size())
                                         {
-                                            const auto &    connection{infoVector[0]};
+                                            CRef(auto)  connection{infoVector[0]};
 
                                             if ((connection._fromNode == kNodeName1) && (connection._fromPath == kChannelPath1) &&
                                                 (connection._toNode == kNodeName2) && (connection._toPath == kChannelPath2) &&
@@ -11703,12 +11703,12 @@ doTestGetConnectionsForMachineFromRegistryWithTwoConnections
 
                                                 if (statusWithInfo.first.first)
                                                 {
-                                                    const auto &    infoVector{statusWithInfo.second};
+                                                    CRef(auto)  infoVector{statusWithInfo.second};
 
                                                     if (2 == infoVector.size())
                                                     {
-                                                        const auto &    connection1{infoVector[0]};
-                                                        const auto &    connection2{infoVector[1]};
+                                                        CRef(auto)  connection1{infoVector[0]};
+                                                        CRef(auto)  connection2{infoVector[1]};
 
                                                         if (((connection1._fromNode == kNodeName1) && (connection1._fromPath == kChannelPath1) &&
                                                             (connection1._toNode == kNodeName2) && (connection1._toPath == kChannelPath2) &&
@@ -11869,7 +11869,7 @@ doTestGetConnectionsWithBadNodeNameFromRegistry
 
             if (statusWithInfo.first.first)
             {
-                const auto &    infoVector{statusWithInfo.second};
+                CRef(auto)  infoVector{statusWithInfo.second};
 
                 if (0 == infoVector.size())
                 {
@@ -11946,7 +11946,7 @@ doTestGetConnectionsWithBadMachineNameFromRegistry
 
             if (statusWithInfo.first.first)
             {
-                const auto &    infoVector{statusWithInfo.second};
+                CRef(auto)  infoVector{statusWithInfo.second};
 
                 if (0 == infoVector.size())
                 {
@@ -12023,7 +12023,7 @@ doTestGetConnectionInfoWithEmptyRegistry
 
             if (statusWithInfo.first.first)
             {
-                const auto &    info1{statusWithInfo.second};
+                CRef(auto)  info1{statusWithInfo.second};
 
                 if (info1._found)
                 {
@@ -12034,7 +12034,7 @@ doTestGetConnectionInfoWithEmptyRegistry
                     statusWithInfo = aRegistry->getConnectionInformation(kNodeName1, kChannelPath1, true);
                     if (statusWithInfo.first.first)
                     {
-                        const auto &    info2{statusWithInfo.second};
+                        CRef(auto)  info2{statusWithInfo.second};
 
                         if (info2._found)
                         {
@@ -12138,7 +12138,7 @@ doTestGetConnectionInfoInRegistryWithOneConnection
 
                                     if (statusWithInfo.first.first)
                                     {
-                                        const auto &    connection1{statusWithInfo.second};
+                                        CRef(auto)  connection1{statusWithInfo.second};
 
                                         if (connection1._found)
                                         {
@@ -12149,7 +12149,7 @@ doTestGetConnectionInfoInRegistryWithOneConnection
                                             statusWithInfo = aRegistry->getConnectionInformation(kNodeName1, kChannelPath1, true);
                                             if (statusWithInfo.first.first)
                                             {
-                                                const auto &    connection2{statusWithInfo.second};
+                                                CRef(auto)  connection2{statusWithInfo.second};
 
                                                 if (connection2._found && (connection2._fromNode == kNodeName1) &&
                                                     (connection2._fromPath == kChannelPath1) && (connection2._toNode == kNodeName2) &&
@@ -12888,7 +12888,7 @@ doTestGetUnconnectedChannelsSetFromEmptyRegistry
 
             if (statusWithKeys.first.first)
             {
-                const auto &    keysVector{statusWithKeys.second};
+                CRef(auto)  keysVector{statusWithKeys.second};
 
                 if (0 == keysVector.size())
                 {
@@ -12979,7 +12979,7 @@ doTestGetUnconnectedChannelsSetFromRegistryWithOneNodeAndOneChannel
 
                             if (1 == channels.size())
                             {
-                                const auto &    aChannel{channels[0]};
+                                CRef(auto)  aChannel{channels[0]};
 
                                 if ((aChannel._found) && (aChannel._node == kNodeName1) && (aChannel._path == kChannelPath1))
                                 {
@@ -13093,8 +13093,8 @@ doTestGetUnconnectedChannelsSetFromRegistryWithOneNodeAndTwoChannels
 
                                 if (2 == channels.size())
                                 {
-                                    const auto &    aChannel{channels[0]};
-                                    const auto &    bChannel{channels[1]};
+                                    CRef(auto)  aChannel{channels[0]};
+                                    CRef(auto)  bChannel{channels[1]};
 
                                     if (aChannel._found && bChannel._found && (aChannel._node == kNodeName1) && (bChannel._node == kNodeName1))
                                     {
@@ -13321,8 +13321,8 @@ doTestGetUnconnectedChannelsSetForNodeFromRegistryWithOneNodeAndTwoChannels
 
                                 if (2 == channels.size())
                                 {
-                                    const auto &    aChannel{channels[0]};
-                                    const auto &    bChannel{channels[1]};
+                                    CRef(auto)  aChannel{channels[0]};
+                                    CRef(auto)  bChannel{channels[1]};
 
                                     if (aChannel._found && bChannel._found && (aChannel._node == kNodeName1) && (bChannel._node == kNodeName1))
                                     {
@@ -13739,8 +13739,8 @@ doTestGetUnconnectedChannelsSetForMachineFromRegistryWithOneNodeAndTwoChannels
 
                                 if (2 == channels.size())
                                 {
-                                    const auto &    aChannel{channels[0]};
-                                    const auto &    bChannel{channels[1]};
+                                    CRef(auto)  aChannel{channels[0]};
+                                    CRef(auto)  bChannel{channels[1]};
 
                                     if (aChannel._found && bChannel._found && (aChannel._node == kNodeName1) && (bChannel._node == kNodeName1))
                                     {
@@ -14079,7 +14079,7 @@ doTestGetUnconnectedChannelsSetFromRegistryForNodeWithOneConnectedChannelAndOneU
 
                                                     if (1 == channels.size())
                                                     {
-                                                        const auto &    aChannel{channels[0]};
+                                                        CRef(auto)  aChannel{channels[0]};
 
                                                         if (aChannel._found && (aChannel._node == kNodeName1) && (aChannel._path == kChannelPath3))
                                                         {
@@ -14245,8 +14245,8 @@ doTestGetUnconnectedChannelsSetFromRegistryForNodeWithOneUnconnectedChannelThatW
 
                                                             if (2 == channels.size())
                                                             {
-                                                                const auto &    aChannel{channels[0]};
-                                                                const auto &    bChannel{channels[1]};
+                                                                CRef(auto)  aChannel{channels[0]};
+                                                                CRef(auto)  bChannel{channels[1]};
 
                                                                 if (aChannel._found && bChannel._found)
                                                                 {

@@ -152,26 +152,32 @@ namespace nImO
 
             /*! @brief Log a message.
              @param[in] stringToSend The message to be logged.
+             @param[in] reportCallback A callback to be used to pass on the report.
              @return @c true if the message was successfully logged. */
             bool
             report
-                (CPtr(char) stringToSend)
+                (CPtr(char)         stringToSend,
+                 CRef(StringLambda) reportCallback = kDoNothingStringCallback)
                 const;
 
             /*! @brief Log a message.
              @param[in] stringToSend The message to be logged.
+             @param[in] reportCallback A callback to be used to pass on the report.
              @return @c true if the message was successfully logged. */
             bool
             report
-                (CRef(std::string)  stringToSend)
+                (CRef(std::string)  stringToSend,
+                 CRef(StringLambda) reportCallback = kDoNothingStringCallback)
                 const;
 
             /*! @brief Log a message.
              @param[in] stringsToSend The message to be logged.
+             @param[in] reportCallback A callback to be used to pass on the report.
              @return @c true if the message was successfully logged. */
             bool
             report
-                (CRef(StdStringVector)  stringsToSend)
+                (CRef(StdStringVector)  stringsToSend,
+                 CRef(StringLambda)     reportCallback = kDoNothingStringCallback)
                 const;
 
             /*! @brief Set the symbolic name for the current process.

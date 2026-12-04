@@ -188,7 +188,7 @@ nImO::InputOutputContext::anInputChannelIsConnected
     ODL_OBJENTER(); //####
     bool    result{false};
 
-    for (const auto & walker : _inputChannelMap)
+    for (CRef(auto) walker : _inputChannelMap)
     {
         if (walker.second->isConnected())
         {
@@ -209,7 +209,7 @@ nImO::InputOutputContext::anOutputChannelIsConnected
     ODL_OBJENTER(); //####
     bool    result{false};
 
-    for (const auto & walker : _outputChannelMap)
+    for (CRef(auto) walker : _outputChannelMap)
     {
         if (walker.second->isConnected())
         {
@@ -231,7 +231,7 @@ nImO::InputOutputContext::collectOutputChannels
     ODL_P1(&outChannels); //####
     outChannels.clear();
     std::for_each(_outputChannelMap.begin(), _outputChannelMap.end(),
-                  [&](const auto & walker)
+                  [&](CRef(auto) walker)
                   {
                     outChannels.push_back(walker.second);
                   });
@@ -264,7 +264,7 @@ nImO::InputOutputContext::getInputChannelNames
     ODL_P1(&names); //####
     names.clear();
     std::for_each(_inputChannelMap.begin(), _inputChannelMap.end(),
-                  [&](const auto & walker)
+                  [&](CRef(auto) walker)
                   {
                     names.push_back(walker.second->getName());
                   });
@@ -297,7 +297,7 @@ nImO::InputOutputContext::getOutputChannelNames
     ODL_P1(&names); //####
     names.clear();
     std::for_each(_outputChannelMap.begin(), _outputChannelMap.end(),
-                  [&](const auto & walker)
+                  [&](CRef(auto) walker)
                   {
                     names.push_back(walker.second->getName());
                   });

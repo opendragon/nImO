@@ -125,7 +125,7 @@ nImO::GetInformationForAllConnectionsOnNodeCommandHandler::doIt
             {
                 auto    connectionArray{std::make_shared<Array>()};
 
-                for (const auto & walker : statusWithInfoVector.second)
+                for (CRef(auto) walker : statusWithInfoVector.second)
                 {
                     auto    infoArray{std::make_shared<Array>()};
 

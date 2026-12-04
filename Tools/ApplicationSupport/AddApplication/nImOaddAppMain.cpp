@@ -120,7 +120,7 @@ main
 
             if (optionValues._autolaunch)
             {
-                ourContext->findAndLaunchTheRegistry();
+                ourContext->findAndLaunchTheRegistry(nImO::kDoCerrStringCallback);
             }
             if (ourContext->asUtilityContext()->findTheRegistry(registryConnection))
             {

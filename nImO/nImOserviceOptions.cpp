@@ -201,6 +201,7 @@ nImO::ProcessServiceOptions
         kOptionLOG,
         kOptionMISSING,
         kOptionNODE,
+        kOptionNOKILL,
         kOptionNOSUFFIX,
         kOptionOUTTYPE,
         kOptionRANDOMNODE,
@@ -249,6 +250,9 @@ nImO::ProcessServiceOptions
     auto                nodeHelpString{"  "s + MakeOption("n"s, "node"s) + " <name> \tSpecify a non-default node name to be used"s};
     Option_::Descriptor nodeDescriptor{StaticCast(unsigned int, OptionIndex::kOptionNODE), 0, "n", "node", checkRequiredName,
                                         nodeHelpString.c_str()};
+    auto                noKillHelpString{"  "s + MakeOption(kNoKillShortOptionString, "nokill"s) + " \tThe terminal kill request is ignored"s};
+    Option_::Descriptor noKillDescriptor{StaticCast(unsigned int, OptionIndex::kOptionNOKILL), 0, kNoKillShortOptionString.c_str(), "nokill",
+                                            Option_::Arg::None, noKillHelpString.c_str()};
     auto                noSuffixHelpString{"  "s + MakeOption("x"s, "nosuffix"s) + " \tDon't apply the default suffix to the node name"s};
     Option_::Descriptor noSuffixDescriptor{StaticCast(unsigned int, OptionIndex::kOptionNOSUFFIX), 0, "x", "nosuffix", Option_::Arg::None,
                                             noSuffixHelpString.c_str()};
@@ -348,6 +352,10 @@ nImO::ProcessServiceOptions
         ++descriptorCount;
     }
     if (0 == (skipOptions & kSkipNodeOption))
+    {
+        ++descriptorCount;
+    }
+    if (0 == (skipOptions & kSkipNoKillOption))
     {
         ++descriptorCount;
     }
@@ -461,6 +469,10 @@ nImO::ProcessServiceOptions
     {
         memcpy(usageWalker++, &waitDescriptor, sizeof(waitDescriptor));
     }
+    if (0 == (skipOptions & kSkipNoKillOption))
+    {
+        memcpy(usageWalker++, &noKillDescriptor, sizeof(noKillDescriptor));
+    }
     memcpy(usageWalker++, &lastDescriptor, sizeof(lastDescriptor));
     argcWork -= (argc > 0);
     argvWork += (argc > 0); // skip program name argv[0] if present
@@ -564,6 +576,10 @@ nImO::ProcessServiceOptions
                                     }
                                 }
                             }
+                            if ((0 == (skipOptions & kSkipNoKillOption)) && (nullptr != options[StaticCast(size_t, OptionIndex::kOptionNOKILL)]))
+                            {
+                                optionValues._suppressTerminalKill = true;
+                            }
                             if ((0 == (skipOptions & kSkipNoSuffixOption)) && (nullptr != options[StaticCast(size_t, OptionIndex::kOptionNOSUFFIX)]))
                             {
                                 optionValues._suppressStandardSuffix = true;
@@ -654,7 +670,7 @@ nImO::ProcessServiceOptions
                         }
                         if (0 == (skipOptions & kSkipLoggingOption))
                         {
-                            std::cout << "l";
+                            std::cout << kLoggingShortOptionString;
                         }
                         if (0 == (skipOptions & kSkipMissingOption))
                         {
@@ -687,6 +703,10 @@ nImO::ProcessServiceOptions
                         if (0 == (skipOptions & kSkipNoSuffixOption))
                         {
                             std::cout << "x";
+                        }
+                        if (0 == (skipOptions & kSkipNoKillOption))
+                        {
+                            std::cout << kNoKillShortOptionString;
                         }
                         std::cout << "\t" << serviceDescription << "\n";
                         keepGoing = false;

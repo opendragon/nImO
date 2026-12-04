@@ -104,27 +104,31 @@ namespace nImO
                 override;
 
             /*! @brief Find and launch the Registry if it's not running.
+             @param[in] reportCallback A callback to be used to report the launch activities.
              @return @c true if the Registry was launched. */
             bool
             findAndLaunchTheRegistry
-                (void);
+                (CRef(StringLambda) reportCallback = kDoNothingStringCallback);
 
             /*! @brief Find the Registry if it's running.
              @param[out] connection The IP address and port of the Registry, if found.
+             @param[in] reportCallback A callback to be used to report the launch activities.
              @return @c true if the Registry is located. */
             bool
             findTheRegistry
-                (Ref(Connection)    onnection);
+                (Ref(Connection)    connection,
+                 CRef(StringLambda) reportCallback = kDoNothingStringCallback);
 
             /*! @brief Find the Registry if it's running.
+             @param[in] reportCallback A callback to be used to report the launch activities.
              @return @c true if the Registry is located. */
             inline bool
             findTheRegistry
-                (void)
+                (CRef(StringLambda) reportCallback = kDoNothingStringCallback)
             {
                 Connection  ignoredConnection;
 
-                return findTheRegistry(ignoredConnection);
+                return findTheRegistry(ignoredConnection, reportCallback);
             }
 
             /*! @brief Return the mDNS name of the Registry.
@@ -216,10 +220,11 @@ namespace nImO
             executeBrowser
                 (Ref(SearchContext) owner);
 
-            /*! @brief Collect announcements via mDNS or multicast. */
+            /*! @brief Collect announcements via mDNS or multicast.
+             @param[in] reportCallback A callback to be used to report the announcement activities. */
             void
             gatherAnnouncements
-                (void);
+                (CRef(StringLambda) reportCallback = kDoNothingStringCallback);
 
             /*! @brief The function to call when a timer has expired.
              @param[in,out] timer The active timer object. */

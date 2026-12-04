@@ -109,7 +109,7 @@ nImO::GetInformationForAllApplicationsOnNodeResponseHandler::doIt
         {
             okSoFar = true;
             ODL_B1(okSoFar); //####
-            for (const auto & walker : *infoVector)
+            for (CRef(auto) walker : *infoVector)
             {
                 if (auto infoArray{walker->asArray()}; nullptr == infoArray)
                 {

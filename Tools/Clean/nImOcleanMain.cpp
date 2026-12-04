@@ -146,7 +146,7 @@ main
 
                                 if (statusWithAllConnections.first.first)
                                 {
-                                    for (const auto & walker : statusWithAllConnections.second)
+                                    for (CRef(auto) walker : statusWithAllConnections.second)
                                     {
                                         if (walker._found)
                                         {
@@ -259,7 +259,7 @@ main
                     {
                         auto    nodes{statusWithAllNodes.second};
 
-                        for (const auto & walker : nodes)
+                        for (CRef(auto) walker : nodes)
                         {
                             if (walker._found && (nImO::ServiceType::LauncherService == walker._serviceType))
                             {
@@ -283,7 +283,7 @@ main
 
                         if (statusWithAllConnections.first.first)
                         {
-                            for (const auto & walker : statusWithAllConnections.second)
+                            for (CRef(auto) walker : statusWithAllConnections.second)
                             {
                                 if (walker._found)
                                 {
@@ -361,7 +361,7 @@ main
                                         ".\n";
                             exitCode = 1;
                         }
-                        for (const auto & walker : nodes)
+                        for (CRef(auto) walker : nodes)
                         {
                             if (walker._found && (nImO::ServiceType::LauncherService != walker._serviceType))
                             {

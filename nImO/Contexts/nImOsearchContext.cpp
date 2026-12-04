@@ -411,7 +411,7 @@ getLocalAddresses
         {
             if (AF_INET == address->ifa_addr->sa_family)
             {
-                const auto &    saddr{*ReinterpretCast(Ptr(struct sockaddr_in), address->ifa_addr)};
+                CRef(auto)  saddr{*ReinterpretCast(Ptr(struct sockaddr_in), address->ifa_addr)};
 
                 if (nImO::BytesToIPv4Address(127, 0, 0, 1) != ntohl(saddr.sin_addr.s_addr))
                 {
@@ -427,7 +427,7 @@ getLocalAddresses
             {
                 if (AF_INET6 == address->ifa_addr->sa_family)
                 {
-                    const auto &            saddr{*ReinterpretCast(Ptr(struct sockaddr_in6), address->ifa_addr)};
+                    CRef(auto)              saddr{*ReinterpretCast(Ptr(struct sockaddr_in6), address->ifa_addr)};
                     static const uint8_t    localHost[]{ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 };
                     static const uint8_t    localHostMapped[]{ 0, 0, 0,    0,    0,    0, 0, 0,
                                                                0, 0, 0xff, 0xff, 0x7f, 0, 0, 1 };
@@ -493,7 +493,7 @@ getLocalAddresses
             {
                 if (AF_INET == unicast->Address.lpSockaddr->sa_family)
                 {
-                    const auto &    saddr{*ReinterpretCast(Ptr(struct sockaddr_in), unicast->Address.lpSockaddr)};
+                    CRef(auto)  saddr{*ReinterpretCast(Ptr(struct sockaddr_in), unicast->Address.lpSockaddr)};
 
                     if ((saddr.sin_addr.S_un.S_un_b.s_b1 != 127) || (saddr.sin_addr.S_un.S_un_b.s_b2 != 0) ||
                         (saddr.sin_addr.S_un.S_un_b.s_b3 != 0) || (saddr.sin_addr.S_un.S_un_b.s_b4 != 1))
@@ -510,7 +510,7 @@ getLocalAddresses
                 {
                     if (AF_INET6 == unicast->Address.lpSockaddr->sa_family)
                     {
-                        const auto &        saddr{*ReinterpretCast(Ptr(struct sockaddr_in6), unicast->Address.lpSockaddr)};
+                        CRef(auto)          saddr{*ReinterpretCast(Ptr(struct sockaddr_in6), unicast->Address.lpSockaddr)};
                         static const uchar  localHost[]{ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 };
                         static const uchar  localHostMapped[]{ 0, 0, 0,    0,    0,    0, 0, 0,
                                                                0, 0, 0xff, 0xff, 0x7f, 0, 0, 1 };
@@ -845,7 +845,7 @@ nImO::SearchContext::SearchContext
         }
         else
         {
-            for (const auto & walker : *asArray)
+            for (CRef(auto) walker : *asArray)
             {
                 if (auto anOptionString{walker->asString()}; nullptr == anOptionString)
                 {
@@ -1099,7 +1099,7 @@ nImO::SearchContext::executeBrowser
 
 bool
 nImO::SearchContext::findAndLaunchTheRegistry
-    (void)
+    (CRef(StringLambda) reportCallback)
 {
     ODL_OBJENTER(); //####
     bool    launched{false};
@@ -1115,8 +1115,8 @@ nImO::SearchContext::findAndLaunchTheRegistry
         auto            regOptions{_registryLaunchOptions};
         StdStringVector commandLine;
 
-        report("Registry was not found so it will be launched.");
-        for (const auto & walker : regOptions)
+        report("Registry was not found so it will be launched.", reportCallback);
+        for (CRef(auto) walker : regOptions)
         {
             if (auto anOptionString{walker->asString()}; nullptr == anOptionString)
             {
@@ -1148,6 +1148,8 @@ nImO::SearchContext::findAndLaunchTheRegistry
         {
             commandLine.push_back(MakeOption(kLoggingShortOptionString));
         }
+        // Add the standard terminal quit option!
+        commandLine.push_back(MakeOption(kNoKillShortOptionString));
 #if (CALC_BOOST_VERSION_(1, 85) >= BOOST_VERSION)
         // We need to put the new process in it's own group so that it will be fully detached.
         BP::group   aGroup;
@@ -1176,7 +1178,8 @@ nImO::SearchContext::findAndLaunchTheRegistry
 
 bool
 nImO::SearchContext::findTheRegistry
-    (Ref(Connection)    connection)
+    (Ref(Connection)    connection,
+     CRef(StringLambda) reportCallback)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&connection); //####
@@ -1184,7 +1187,7 @@ nImO::SearchContext::findTheRegistry
 
     if (lWaitForRegistry && ((! _havePort) || (! _haveAddress)))
     {
-        gatherAnnouncements();
+        gatherAnnouncements(reportCallback);
     }
     if (_havePort && _haveAddress)
     {
@@ -1199,7 +1202,7 @@ nImO::SearchContext::findTheRegistry
 
 void
 nImO::SearchContext::gatherAnnouncements
-    (void)
+    (CRef(StringLambda) reportCallback)
 {
     ODL_OBJENTER(); //####
     if (_startBrowser && (RegistryMode::kUnknown != _registrySearchMode))
@@ -1227,7 +1230,7 @@ nImO::SearchContext::gatherAnnouncements
                                                    getRegistryServiceName().length(), _buffer, kBufferCapacity, 0);
                 if (_queryId[isock] < 0)
                 {
-                    report("Failed to send mDNS query: "s + std::string(strerror(errno)) + "."s);
+                    report("Failed to send mDNS query: "s + std::string(strerror(errno)) + "."s, reportCallback);
                     okSoFar = false;
                     ODL_B1(okSoFar); //####
                 }
@@ -1247,7 +1250,7 @@ nImO::SearchContext::gatherAnnouncements
             BAS_t   timeOutTimer{*getService()};
             int     maxTime{_registrySearchTimeout * _registrySearchRetries};
 
-            report("Timeout = "s + std::to_string(maxTime) + " seconds."s);
+            report("Timeout = "s + std::to_string(maxTime) + " seconds."s, reportCallback);
             timeOutTimer.expires_after(std::chrono::seconds(_registrySearchTimeout));
             timeOutTimer.async_wait([this, &timeOutTimer]
                                     (CRef(BSErr)    error)
@@ -1261,7 +1264,7 @@ nImO::SearchContext::gatherAnnouncements
                                             handleTimerEvent(timeOutTimer);
                                         }
                                     });
-            report("Waiting..."s);
+            report("Waiting..."s, reportCallback);
             for ( ; (! _timedOut) && (! lStopRegistryLoop) && ((! _havePort) || (! _haveAddress)); )
             {
                 boost::this_thread::yield();

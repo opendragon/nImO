@@ -367,7 +367,8 @@ nImO::NetworkingContext::asUtilityContext
 
 bool
 nImO::NetworkingContext::report
-    (CPtr(char) stringToSend)
+    (CPtr(char)         stringToSend,
+     CRef(StringLambda) reportCallback)
     const
 {
     ODL_OBJENTER(); //####
@@ -394,13 +395,15 @@ nImO::NetworkingContext::report
         okSoFar = true; // If we aren't set up for logging, ignore this call.
         ODL_B1(okSoFar); //####
     }
+    reportCallback(stringToSend);
     ODL_OBJEXIT_B(okSoFar); //####
     return okSoFar;
 } // nImO::NetworkingContext::report
 
 bool
 nImO::NetworkingContext::report
-    (CRef(std::string)  stringToSend)
+    (CRef(std::string)  stringToSend,
+     CRef(StringLambda) reportCallback)
     const
 {
     ODL_OBJENTER(); //####
@@ -427,13 +430,15 @@ nImO::NetworkingContext::report
         okSoFar = true; // If we aren't set up for logging, ignore this call.
         ODL_B1(okSoFar); //####
     }
+    reportCallback(stringToSend);
     ODL_OBJEXIT_B(okSoFar); //####
     return okSoFar;
 } // nImO::NetworkingContext::report
 
 bool
 nImO::NetworkingContext::report
-    (CRef(StdStringVector)  stringsToSend)
+    (CRef(StdStringVector)  stringsToSend,
+     CRef(StringLambda)     reportCallback)
     const
 {
     ODL_OBJENTER(); //####
@@ -461,6 +466,10 @@ nImO::NetworkingContext::report
         ODL_B1(okSoFar); //####
     }
     ODL_OBJEXIT_B(okSoFar); //####
+    for (size_t ii{0}; ii < stringsToSend.size(); ++ii)
+    {
+        reportCallback(stringsToSend[ii]);
+    }
     return okSoFar;
 } // nImO::NetworkingContext::report
 

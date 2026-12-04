@@ -158,7 +158,7 @@ helpForList
     size_t  choiceWidth{0};
 
     outStream << "Available choices:\n";
-    for (const auto & walker : lChoiceMap)
+    for (CRef(auto) walker : lChoiceMap)
     {
         size_t  thisWidth{walker.first.length()};
 
@@ -168,7 +168,7 @@ helpForList
         }
     }
     choiceWidth += 2;
-    for (const auto & walker : lChoiceMap)
+    for (CRef(auto) walker : lChoiceMap)
     {
         std::string padding;
 
@@ -232,7 +232,7 @@ listApplications
                 std::cout << "Applications:\n";
             }
         }
-        const auto &    applications{statusWithAllApplications.second};
+        CRef(auto)  applications{statusWithAllApplications.second};
 
         if (applications.empty())
         {
@@ -542,7 +542,7 @@ listChannels
                 std::cout << "Channels:\n";
             }
         }
-        const auto &    channels{statusWithAllChannels.second};
+        CRef(auto)  channels{statusWithAllChannels.second};
 
         if (channels.empty())
         {
@@ -886,7 +886,7 @@ listConnections
                 std::cout << "Connections:\n";
             }
         }
-        const auto &    connections{statusWithAllConnections.second};
+        CRef(auto)  connections{statusWithAllConnections.second};
 
         if (connections.empty())
         {
@@ -1155,7 +1155,7 @@ listMachines
                 std::cout << "Machines:\n";
             }
         }
-        const auto &    machines{statusWithAllMachines.second};
+        CRef(auto)  machines{statusWithAllMachines.second};
 
         if (machines.empty())
         {
@@ -1503,7 +1503,7 @@ listNodes
 
                         if (statusWithDetails.first.first)
                         {
-                            const auto &    details{statusWithDetails.second};
+                            CRef(auto)  details{statusWithDetails.second};
 
                             switch (options._flavour)
                             {
@@ -1662,7 +1662,7 @@ main
     lChoiceMap.insert({"all", ChoiceInfo{Choice::kAll, "all"}});
     nImO::StdStringSet  choiceSet;
 
-    for (const auto & walker : lChoiceMap)
+    for (CRef(auto) walker : lChoiceMap)
     {
         choiceSet.insert(walker.first);
     }
@@ -1686,7 +1686,7 @@ main
 
             if (optionValues._autolaunch)
             {
-                ourContext->findAndLaunchTheRegistry();
+                ourContext->findAndLaunchTheRegistry(nImO::kDoCerrStringCallback);
             }
             if (ourContext->asUtilityContext()->findTheRegistry(registryConnection))
             {

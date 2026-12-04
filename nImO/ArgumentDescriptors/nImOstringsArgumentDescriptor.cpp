@@ -101,7 +101,7 @@ StringsArgumentDescriptor::StringsArgumentDescriptor
     ODL_I1(argMode); //####
     if (_caseInsensitive)
     {
-        for (const auto & walker : allowedValues)
+        for (CRef(auto) walker : allowedValues)
         {
             _allowedValues.insert(ConvertToLowerCase(walker));
         }
@@ -178,7 +178,7 @@ StringsArgumentDescriptor::describe
     const int   maxCount{4};
 
     result += ", a string with a default value of "s + getDefaultValue() + " that is found in the set {"s;
-    for (const auto & walker : _allowedValues)
+    for (CRef(auto) walker : _allowedValues)
     {
         result += " "s;
         if (maxCount < ++count)
@@ -353,7 +353,7 @@ StringsArgumentDescriptor::toString
     auto        result{prefixFields(ArgumentTypeTag::StringsTypeTag) + kParameterSeparator};
     std::string scratch;
 
-    for (const auto & walker : _allowedValues)
+    for (CRef(auto) walker : _allowedValues)
     {
         scratch += walker;
     }

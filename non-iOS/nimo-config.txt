@@ -11,8 +11,8 @@
     "registry search do once" > false
     "registry search mode" > "both" # mdns, multicast or both
     "registry search port" > 2263
-    "registry search retries" > 7
-    "registry search timeout" > 1 # seconds
+    "registry search retries" > 3
+    "registry search timeout" > 2 # seconds
     "status address" > @239.55.12.17; # Note that commas and semi-colons are ignored
     "status port" > 2262 # this should not match the logger port
 }

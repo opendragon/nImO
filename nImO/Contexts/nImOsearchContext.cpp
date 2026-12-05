@@ -45,6 +45,7 @@
 #include <Containers/nImOarray.h>
 #include <Containers/nImOmap.h>
 #include <Containers/nImOstringBuffer.h>
+#include <Contexts/nImOrecordHandler.h>
 #include <nImOmainSupport.h>
 #include <nImOreceiveFromMulticast.h>
 #include <nImOregistryCommands.h>
@@ -98,6 +99,9 @@ static const std::string    kDefaultRegistryLaunchPath{"$$/nImOregistry"s};
 /*! @brief The Registry mDNS name value to be used if none is specified in the configuration file. */
 static const std::string    kDefaultRegistryName{"registry_1"s};
 
+/*! @brief The Registry search bail after count  to be used if none is specified in the configuration file. */
+constexpr int   kDefaultRegistrySearchBailAfter{-1};
+
 /*! @brief The multicast connection to be used for the search for the Registry, if none is specified in the configuration file. */
 static nImO::Connection kDefaultRegistrySearchConnection{StaticCast(nImO::IPv4Address, nImO::BytesToIPv4Address(239, 17, 12, 1)), 1956};
 
@@ -136,6 +140,9 @@ static const std::string    kRegistryPathKey{"registry path"s};
 
 /*! @brief The key for the Registry search multicast address in the configuration file. */
 static const std::string    kRegistrySearchAddressKey{"registry search address"s};
+
+/*! @brief The key for the Registry search bail after count  in the configuration file. */
+static const std::string    kRegistrySearchBailAfterKey{"registry search bail after"s};
 
 /*! @brief The key for the Registry search perform once in the configuration file. */
 static const std::string    kRegistrySearchDoOnceKey{"registry search do once"s};
@@ -178,198 +185,6 @@ static mDNS::record_txt_t   lTxtBuffer[128];
 
 /*! @brief @c true if the application should wait for the Registry. */
 static std::atomic_bool    lWaitForRegistry{true};
-
-namespace nImO
-{
-
-    /*! @brief A class to dispatch requests from received mDNS records to the active context. */
-    class RecordHandler
-    {
-        public :
-            // Public type definitions.
-
-        protected :
-            // Protected type definitions.
-
-        private :
-            // Private type definitions.
-
-        public :
-            // Public methods.
-
-            /*! @brief The constructor.
-             @param[in] owner The owning context. */
-            explicit RecordHandler
-                (Ref(nImO::SearchContext)   owner) :
-                    _owner(owner), _processing(false)
-            {
-            }
-
-            /* @brief Extract the first part of a dot-delimited string.
-             @param[in] inString The string to be processed.
-             @return The first segment of the input string, up to but not including the separating period character. */
-            static inline std::string
-            firstPartOfPath
-                (CRef(std::string)  inString)
-            {
-                std::string             outString;
-                std::string::size_type  period{inString.find('.')};
-
-                if (std::string::npos == period)
-                {
-                    outString = inString;
-                }
-                else
-                {
-                    outString = inString.substr(0, period - 1);
-                }
-                return outString;
-            }
-
-            /* @brief Handle the situation when the Registry quits before data is collected. */
-            inline void
-            markDone
-                (void)
-            {
-                if (_processing)
-                {
-                    _owner._havePort = _owner._haveAddress = _processing = false;
-                    ODL_B3(_owner._havePort, _owner._haveAddress, _processing); //####
-                }
-            }
-
-            /* @brief Handle an A record.
-             @param[in] entryData The name of the server.
-             @param[in] aData The IPv4 address of the server. */
-            inline void
-            processAData
-                (CRef(mDNS::string_t)   entryData,
-                 CRef(mDNS::string_t)   aData)
-                const
-            {
-                NIMO_UNUSED_VAR_(entryData);
-                NIMO_UNUSED_VAR_(aData);
-                if (_processing)
-                {
-                    // Note that the A records are ignored.
-                    _owner.report("A Data"s);
-                }
-            }
-
-            /* @brief Handle an AAAA record.
-             @param[in] entryData The name of the server.
-             @param[in] aaaaData The IPv6 address of the server. */
-            inline void
-            processAaaaData
-                (CRef(mDNS::string_t)   entryData,
-                 CRef(mDNS::string_t)   aaaaData)
-                const
-            {
-                NIMO_UNUSED_VAR_(entryData);
-                NIMO_UNUSED_VAR_(aaaaData);
-                if (_processing)
-                {
-                    // Note that the AAAA records are ignored.
-                    _owner.report("AAAA Data"s);
-                }
-            }
-
-            /* @brief Handle a PTR record.
-             @param[in] entryData The name of the server.
-             @param[in] entry The kind of PTR record.
-             @param[in] ptrData The associated data for the PTR record. */
-            inline void
-            processPtrData
-                (CRef(mDNS::string_t)       entryData,
-                 const mDNS::entry_type_t   entry,
-                 CRef(mDNS::string_t)       ptrData)
-            {
-                if (mDNS::kEntryTypeAnswer == entry)
-                {
-                    auto    _entryData{mdns_string_to_std_string(entryData)};
-
-                    if (_owner.getRegistryServiceName() == _entryData)
-                    {
-                        _owner.report("PTR Data"s);
-                        _owner._registryTag = firstPartOfPath(mdns_string_to_std_string(ptrData));
-                        _owner._havePort = _owner._haveAddress = false;
-                        _processing = true;
-                        ODL_B3(_owner._havePort, _owner._haveAddress, _processing); //####
-                    }
-                    else
-                    {
-                        _processing = false;
-                        ODL_B1(_processing); //####
-                    }
-                }
-                else
-                {
-                    _processing = false;
-                    ODL_B1(_processing); //####
-                }
-            }
-
-            /* @brief Handle an SRV record.
-             @param[in] port The IP port for the Registry. */
-            inline void
-            processSrvData
-                (const int  port)
-            {
-                if (_processing)
-                {
-                    _owner.report("SRV Data"s);
-                    _owner._registryPort = port;
-                    _owner._havePort = true;
-                    ODL_B1(_owner._havePort); //####
-                }
-            }
-
-            /* @brief Handle a TXT record.
-             @param[in] keyData The key for the TXT record.
-             @param[in] valueData The value associated with the key. */
-            inline void
-            processTxtData
-                (CRef(mDNS::string_t)   keyData,
-                 CRef(mDNS::string_t)   valueData)
-            {
-                if (_processing)
-                {
-                    auto    keyString{mdns_string_to_std_string(keyData)};
-
-                    if (kRegistryAddressKey == keyString)
-                    {
-                        _owner.report("TXT Data"s);
-                        _owner._registryPreferredAddress = mdns_string_to_std_string(valueData);
-                        _owner._haveAddress = true;
-                        ODL_B1(_owner._haveAddress); //####
-                    }
-                }
-            }
-
-        protected :
-            // Protected methods.
-
-        private :
-            // Private methods.
-
-        public :
-            // Public fields.
-
-        protected :
-            // Protected fields.
-
-        private :
-            // Private fields.
-
-            /*! @brief The owning context. */
-            Ref(nImO::SearchContext)    _owner;
-
-            /*! @brief @c true if this record is to be processed. */
-            bool    _processing;
-
-    }; // RecordHandler
-
-} // nImO
 
 #if defined(__APPLE__)
 # pragma mark Global constants and variables
@@ -763,6 +578,35 @@ nImO::SearchContext::SearchContext
     else
     {
         _registrySearchRetries = kDefaultRegistrySearchRetries;
+    }
+    retValue = GetConfiguredValue(kRegistrySearchBailAfterKey);
+    if (retValue)
+    {
+        SpValue actualValue{*retValue};
+
+        if (auto asInteger{actualValue->asInteger()}; nullptr == asInteger)
+        {
+            std::cerr << "Invalid bail after (" << kRegistrySearchBailAfterKey << ") in configuration file; using default.\n";
+            _registrySearchBailAfter = kDefaultRegistrySearchBailAfter;
+        }
+        else
+        {
+            auto    tempValue{StaticCast(int, asInteger->getIntegerValue())};
+
+            if (0 < tempValue)
+            {
+                _registrySearchBailAfter = tempValue;
+            }
+            else
+            {
+                std::cerr << "Invalid retries (" << kRegistrySearchBailAfterKey << ") in configuration file; using default.\n";
+                _registrySearchBailAfter = kDefaultRegistrySearchBailAfter;
+            }
+        }
+    }
+    else
+    {
+        _registrySearchBailAfter = kDefaultRegistrySearchBailAfter;
     }
     // Get the address and port to use to search for the Registry.
     retValue = GetConfiguredValue(kRegistrySearchAddressKey);
@@ -1246,7 +1090,9 @@ nImO::SearchContext::gatherAnnouncements
         if (okSoFar)
         {
             _timedOut = false;
+            ODL_B1(_timedOut); //####
             _retryCount = 0;
+            ODL_I1(_retryCount); //####
             BAS_t   timeOutTimer{*getService()};
             int     maxTime{_registrySearchTimeout * _registrySearchRetries};
 
@@ -1258,6 +1104,7 @@ nImO::SearchContext::gatherAnnouncements
                                         if (error)
                                         {
                                             _timedOut = true;
+                                            ODL_B1(_timedOut); //####
                                         }
                                         else
                                         {
@@ -1289,10 +1136,13 @@ nImO::SearchContext::handleTimerEvent
 {
     ODL_OBJENTER(); //####
     ODL_P1(&timer); //####
-    if (++_retryCount >= _registrySearchRetries)
+    ++_retryCount;
+    ODL_I1(_retryCount); //####
+    if (_retryCount >= _registrySearchRetries)
     {
         report("Timed out!"s);
         _timedOut = true;
+        ODL_B1(_timedOut); //####
     }
     else
     {
@@ -1307,6 +1157,7 @@ nImO::SearchContext::handleTimerEvent
                                 if (error)
                                 {
                                     _timedOut = true;
+                                    ODL_B1(_timedOut); //####
                                 }
                                 else
                                 {
@@ -1511,12 +1362,21 @@ nImO::SearchContext::waitForRegistry
             wasFound = (_havePort && _haveAddress);
             if (! wasFound)
             {
-                report("Registry was not found - checking again."s);
+                --_registrySearchBailAfter;
+                ODL_I1(_registrySearchBailAfter); //####
+                if (0 == _registrySearchBailAfter)
+                {
+                    report("Registry was not found and the number of retries has been exhausted.");
+                    break;
+
+                }
                 if (_registryDoOnce)
                 {
+                    report("Registry was not found and only one attempt was requested.");
                     break;
                     
                 }
+                report("Registry was not found - checking again."s);
             }
         }
     }
@@ -1526,6 +1386,10 @@ nImO::SearchContext::waitForRegistry
         {
             gatherAnnouncements();
             wasFound = (_havePort && _haveAddress);
+            if (! wasFound)
+            {
+                report("Registry was not found - single check requested."s);
+            }
         }
     }
     ODL_OBJEXIT_B(wasFound); //####

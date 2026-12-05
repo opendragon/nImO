@@ -57,6 +57,7 @@
 #include "Contexts/nImOlauncherContext.h"
 #include "Contexts/nImOmiscellaneousContext.h"
 #include "Contexts/nImOnetworkingContext.h"
+#include "Contexts/nImOrecordHandler.h"
 #include "Contexts/nImOsearchContext.h"
 #include "Contexts/nImOserviceContext.h"
 #include "Contexts/nImOsinkContext.h"

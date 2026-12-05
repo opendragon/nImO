@@ -114,6 +114,7 @@ add_library(${THIS_TARGET}
             "${THIS_SOURCE_DIR}/Contexts/nImOinputOutputContext.cpp"
             "${THIS_SOURCE_DIR}/Contexts/nImOmiscellaneousContext.cpp"
             "${THIS_SOURCE_DIR}/Contexts/nImOnetworkingContext.cpp"
+            "${THIS_SOURCE_DIR}/Contexts/nImOrecordHandler.cpp"
             "${THIS_SOURCE_DIR}/Contexts/nImOsearchContext.cpp"
             "${THIS_SOURCE_DIR}/Contexts/nImOserviceContext.cpp"
             "${THIS_SOURCE_DIR}/Contexts/nImOsinkContext.cpp"
@@ -353,6 +354,7 @@ install(FILES
         "${THIS_SOURCE_DIR}/Contexts/nImOinputOutputContext.h"
         "${THIS_SOURCE_DIR}/Contexts/nImOmiscellaneousContext.h"
         "${THIS_SOURCE_DIR}/Contexts/nImOnetworkingContext.h"
+        "${THIS_SOURCE_DIR}/Contexts/nImOrecordHandler.h"
         "${THIS_SOURCE_DIR}/Contexts/nImOsearchContext.h"
         "${THIS_SOURCE_DIR}/Contexts/nImOserviceContext.h"
         "${THIS_SOURCE_DIR}/Contexts/nImOsinkContext.h"
@@ -518,6 +520,7 @@ if(nImO_DO_SWIG)
         ${THIS_SOURCE_DIR}/Contexts/nImOinputOutputContext.cpp ${THIS_SOURCE_DIR}/Contexts/nImOinputOutputContext.h
         ${THIS_SOURCE_DIR}/Contexts/nImOmiscellaneousContext.cpp ${THIS_SOURCE_DIR}/Contexts/nImOmiscellaneousContext.h
         ${THIS_SOURCE_DIR}/Contexts/nImOnetworkingContext.cpp ${THIS_SOURCE_DIR}/Contexts/nImOnetworkingContext.h
+        ${THIS_SOURCE_DIR}/Contexts/nImOrecordHandler.cpp ${THIS_SOURCE_DIR}/Contexts/nImOrecordHandler.h
         ${THIS_SOURCE_DIR}/Contexts/nImOsearchContext.cpp ${THIS_SOURCE_DIR}/Contexts/nImOsearchContext.h
         ${THIS_SOURCE_DIR}/Contexts/nImOserviceContext.cpp ${THIS_SOURCE_DIR}/Contexts/nImOserviceContext.h
         ${THIS_SOURCE_DIR}/Contexts/nImOsinkContext.cpp ${THIS_SOURCE_DIR}/Contexts/nImOsinkContext.h

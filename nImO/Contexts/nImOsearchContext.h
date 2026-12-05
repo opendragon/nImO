@@ -310,6 +310,9 @@ namespace nImO
             /*! @brief The preferred address for connections to the Registry process. */
             std::string _registryPreferredAddress;
 
+            /*! @brief The maximum number of retry loops when searching for the Registry. */
+            int _registrySearchBailAfter{-1};
+
             /*! @brief The multicast search connection used for the Registry. */
             Connection  _registrySearchConnection;
 

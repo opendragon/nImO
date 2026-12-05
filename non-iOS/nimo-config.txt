@@ -7,10 +7,11 @@
     "registry options" > ( "l" )
     "registry path" > "$$/nImOregistry"
     "registry search address" > @239.55.12.17
+    "registry search bail after" > 2 # number of retry loops
     "registry search do once" > false
     "registry search mode" > "both" # mdns, multicast or both
     "registry search port" > 2263
-    "registry search retries" > 5
+    "registry search retries" > 7
     "registry search timeout" > 1 # seconds
     "status address" > @239.55.12.17; # Note that commas and semi-colons are ignored
     "status port" > 2262 # this should not match the logger port

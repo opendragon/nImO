@@ -378,9 +378,9 @@ nImO::Array::extractValue
                             else
                             {
                                 ODL_LOG("! (atEnd)"); //####
-                                static const DataKind endMarker{DataKind::Other | DataKind::OtherContainerEnd |
-                                                                DataKind::OtherContainerTypeArray |
-                                                                DataKind::OtherContainerNonEmptyValue};
+                                static const DataKind   endMarker{DataKind::Other | DataKind::OtherContainerEnd |
+                                                                    DataKind::OtherContainerTypeArray |
+                                                                    DataKind::OtherContainerNonEmptyValue};
 
                                 if (toUType(endMarker) == aByte)
                                 {

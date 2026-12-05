@@ -182,6 +182,13 @@ handleResponse
     return wasOK;
 } // handleResponse
 
+/*! @brief An asynchronous write operation has been completed.
+ @param[in] context The context of the connection.
+ @param[in] socket The socket to use for asynchronous operations.
+ @param[in] handler The handler for the completion of an asynchronous read operation, @c nullptr if not needed.
+ @param[in/out] keepGoing Set to @c false if the associated asynchronous read operation experiences a problem.
+ @param[in] responseKey The expected response for the associated asynchronous read operation.
+ @param[in/out] status The status of the request of the associated asynchronous read operation. */
 static void
 handleWriteCompletion
     (nImO::SpNetworkingContext  context,
@@ -246,6 +253,14 @@ handleWriteCompletion
     ODL_EXIT(); //####
 } // handleWriteCompletion
 
+/*! @brief An asynchronous connection has been completed.
+ @param[in] context The context of the connection.
+ @param[in] socket The socket to use for asynchronous operations.
+ @param[in] outString The string to send via the associated asynchronous write operation.
+ @param[in] handler The handler for the completion of an asynchronous write operation, @c nullptr if not needed.
+ @param[in/out] keepGoing Set to @c false if the associated asynchronous write operation experiences a problem.
+ @param[in] responseKey The expected response for the associated asynchronous write operation.
+ @param[in/out] status The status of the request of the associated asynchronous write operation. */
 static void
 handleConnectCompletion
     (nImO::SpNetworkingContext  context,

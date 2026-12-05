@@ -252,6 +252,8 @@
 		F65F3A8F2A1A804E005BCE2B /* nImOgetChannelInformationResponseHandler.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOgetChannelInformationResponseHandler.cpp; path = nImO/ResponseHandlers/nImOgetChannelInformationResponseHandler.cpp; sourceTree = "<group>"; };
 		F65F3A902A1A813A005BCE2B /* nImOgetChannelInformationCommandHandler.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOgetChannelInformationCommandHandler.cpp; path = Registry/CommandHandlers/nImOgetChannelInformationCommandHandler.cpp; sourceTree = "<group>"; };
 		F65F3A912A1A813A005BCE2B /* nImOgetChannelInformationCommandHandler.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = nImOgetChannelInformationCommandHandler.h; path = Registry/CommandHandlers/nImOgetChannelInformationCommandHandler.h; sourceTree = "<group>"; };
+		F6619A6E30C42F57002C2D45 /* nImOrecordHandler.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = nImOrecordHandler.h; path = nImO/Contexts/nImOrecordHandler.h; sourceTree = "<group>"; };
+		F6619A6F30C42F57002C2D45 /* nImOrecordHandler.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOrecordHandler.cpp; path = nImO/Contexts/nImOrecordHandler.cpp; sourceTree = "<group>"; };
 		F66847802B5C473400E81E01 /* nImOgetInformationForAllApplicationsCommandHandler.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = nImOgetInformationForAllApplicationsCommandHandler.h; path = Registry/CommandHandlers/nImOgetInformationForAllApplicationsCommandHandler.h; sourceTree = "<group>"; };
 		F66847812B5C473400E81E01 /* nImOgetInformationForAllApplicationsCommandHandler.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOgetInformationForAllApplicationsCommandHandler.cpp; path = Registry/CommandHandlers/nImOgetInformationForAllApplicationsCommandHandler.cpp; sourceTree = "<group>"; };
 		F66847822B5C4E2000E81E01 /* nImOaddAppToListResponseHandler.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = nImOaddAppToListResponseHandler.h; path = nImO/ResponseHandlers/nImOaddAppToListResponseHandler.h; sourceTree = "<group>"; };
@@ -969,6 +971,8 @@
 				F6E510BA2A1967CF00D52E80 /* nImOmiscellaneousContext.h */,
 				F6E510AF2A1967CE00D52E80 /* nImOnetworkingContext.cpp */,
 				F6E510B92A1967CF00D52E80 /* nImOnetworkingContext.h */,
+				F6619A6F30C42F57002C2D45 /* nImOrecordHandler.cpp */,
+				F6619A6E30C42F57002C2D45 /* nImOrecordHandler.h */,
 				F6E510AD2A1967CE00D52E80 /* nImOsearchContext.cpp */,
 				F6E510B12A1967CE00D52E80 /* nImOsearchContext.h */,
 				F6E510AA2A1967CE00D52E80 /* nImOserviceContext.cpp */,

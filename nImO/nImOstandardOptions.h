@@ -148,7 +148,7 @@ namespace nImO
     struct StandardOptions
     {
         /*! @brief @c true if a command-line option requested the automatic launching of the Registry. */
-        bool    _autolaunch{false};
+        bool    _autoLaunch{false};
 
         /*! @brief The configuration file path set by a command-line option. */
         std::string _configFilePath;

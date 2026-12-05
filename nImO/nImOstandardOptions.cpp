@@ -392,7 +392,7 @@ nImO::ProcessStandardOptions
                     }
                     if ((0 == (kSkipAutolaunchOption & optionsToIgnore)) && (nullptr != options[StaticCast(size_t, OptionIndex::kOptionAUTOLAUNCH)]))
                     {
-                        optionValues._autolaunch = true;
+                        optionValues._autoLaunch = true;
                     }
                     if ((0 == (kSkipExpandedOption & optionsToIgnore)) && (nullptr != options[StaticCast(size_t, OptionIndex::kOptionEXPANDED)]))
                     {

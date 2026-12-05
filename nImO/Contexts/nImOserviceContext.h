@@ -114,10 +114,12 @@ namespace nImO
 
             /*! @brief Add the standard command handlers for a ServiceContext.
              @param[in] context The Context to be updated.
+             @param[in] dontWait Don't wait for the Registry if @c true.
              @param[in] stopCallback A callback to be used when a stop command is processed. */
             static void
             addStandardHandlers
                 (SpServiceContext   context,
+                 const bool         dontWait,
                  CRef(SimpleLambda) stopCallback = kDoNothingCallback);
 
             /*! @brief Is this a ServiceContext?

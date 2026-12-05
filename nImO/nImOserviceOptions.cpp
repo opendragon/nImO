@@ -511,7 +511,7 @@ nImO::ProcessServiceOptions
                             optionValues._missingMode = MissingModeType::kIgnore;
                             if ((0 == (skipOptions & kSkipAutolaunchOption)) && (nullptr != options[StaticCast(size_t, OptionIndex::kOptionAUTOLAUNCH)]))
                             {
-                                optionValues._autolaunch = true;
+                                optionValues._autoLaunch = true;
                             }
                             if ((0 == (skipOptions & kSkipExpandedOption)) && (nullptr != options[StaticCast(size_t, OptionIndex::kOptionEXPANDED)]))
                             {

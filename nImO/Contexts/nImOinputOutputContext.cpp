@@ -383,6 +383,7 @@ void
 nImO::AddInputOutputHandlers
     (SpInputOutputContext   context,
      Ref(DescriptorVector)  argumentList,
+     const bool             dontWait,
      CRef(SimpleLambda)     stopCallback,
      Ptr(CallbackFunction)  addInputChannelCallback,
      Ptr(CallbackFunction)  addOutputChannelCallback)
@@ -522,7 +523,7 @@ nImO::AddInputOutputHandlers
         }
         if (goAhead)
         {
-            ServiceContext::addStandardHandlers(context, stopCallback);
+            ServiceContext::addStandardHandlers(context, dontWait, stopCallback);
         }
     }
     ODL_EXIT(); //####

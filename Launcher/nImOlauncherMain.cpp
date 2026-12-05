@@ -312,8 +312,8 @@ main
             auto                longName{progName + " ["s + nodeName + "]"s};
 
             nImO::SetBreakHandler();
-            nImO::AddLauncherHandlers(ourContext);
-            if (optionValues._autolaunch)
+            nImO::AddLauncherHandlers(ourContext, false);
+            if (optionValues._autoLaunch)
             {
                 ourContext->findAndLaunchTheRegistry(nImO::kDoCerrStringCallback);
             }

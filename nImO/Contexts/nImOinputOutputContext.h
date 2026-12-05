@@ -371,6 +371,7 @@ namespace nImO
      Note that this can't be a member function as the newly-added handlers need to access the shared pointer.
      @param[in] context The Context to be updated.
      @param[in] argumentList The arguments for the owning service.
+     @param[in] dontWait Don't wait for the Registry if @c true.
      @param[in] stopCallback A callback to be used when a stop command is processed.
      @param[in] addInputChannelCallback A callback to be used when an add input channel command is processed.
      @param[in] addOutputChannelCallback A callback to be used when an add output channel command is processed. */
@@ -378,6 +379,7 @@ namespace nImO
     AddInputOutputHandlers
         (SpInputOutputContext   context,
          Ref(DescriptorVector)  argumentList,
+         const bool             dontWait = false,
          CRef(SimpleLambda)     stopCallback = kDoNothingCallback,
          Ptr(CallbackFunction)  addInputChannelCallback = nullptr,
          Ptr(CallbackFunction)  addOutputChannelCallback = nullptr);

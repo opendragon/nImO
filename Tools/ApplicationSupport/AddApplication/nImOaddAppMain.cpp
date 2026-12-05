@@ -118,7 +118,7 @@ main
             auto                ourContext{std::make_shared<nImO::UtilityContext>("addApp"s, optionValues._logging)};
             nImO::Connection    registryConnection;
 
-            if (optionValues._autolaunch)
+            if (optionValues._autoLaunch)
             {
                 ourContext->findAndLaunchTheRegistry(nImO::kDoCerrStringCallback);
             }

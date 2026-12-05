@@ -134,11 +134,11 @@ main
 
             nImO::SetBreakHandler(cleanup);
             ourContext->setChannelLimits(1, 0);
-            if (optionValues._autolaunch)
+            if (optionValues._autoLaunch)
             {
                 ourContext->findAndLaunchTheRegistry(nImO::kDoCerrStringCallback);
             }
-            nImO::AddInputOutputHandlers(ourContext, argumentList, cleanup);
+            nImO::AddInputOutputHandlers(ourContext, argumentList, false, cleanup);
             if (ourContext->findTheRegistry(registryConnection))
             {
                 auto    proxy{nImO::RegistryProxy::create(ourContext, registryConnection)};

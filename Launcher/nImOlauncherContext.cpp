@@ -115,10 +115,12 @@ nImO::LauncherContext::LauncherContext
 void
 nImO::AddLauncherHandlers
     (SpLauncherContext  context,
+     const bool         dontWait,
      CRef(SimpleLambda) stopCallback)
 {
     ODL_ENTER(); //####
     ODL_P1(context.get()); //####
+    ODL_B1(dontWait); //####
     // Note that we have to add our handlers first, since adding the standard handlers initiates an acceptor.
     if (context)
     {
@@ -152,7 +154,7 @@ nImO::AddLauncherHandlers
         }
         if (goAhead)
         {
-            ServiceContext::addStandardHandlers(context, stopCallback);
+            ServiceContext::addStandardHandlers(context, dontWait, stopCallback);
         }
     }
     ODL_EXIT(); //####

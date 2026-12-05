@@ -143,11 +143,11 @@ main
 
             nImO::SetBreakHandler(cleanup);
             ourContext->setChannelLimits(1, 1);
-            if (optionValues._autolaunch)
+            if (optionValues._autoLaunch)
             {
                 ourContext->findAndLaunchTheRegistry(nImO::kDoCerrStringCallback);
             }
-            nImO::AddInputOutputHandlers(ourContext, argumentList, cleanup);
+            nImO::AddInputOutputHandlers(ourContext, argumentList, false, cleanup);
             if (lowerBound < upperBound)
             {
                 if (ourContext->findTheRegistry(registryConnection))

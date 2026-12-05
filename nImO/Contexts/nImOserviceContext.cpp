@@ -151,10 +151,12 @@ nImO::ServiceContext::addHandler
 void
 nImO::ServiceContext::addStandardHandlers
     (SpServiceContext   context,
+     const bool         dontWait,
      CRef(SimpleLambda) stopCallback)
 {
     ODL_ENTER(); //####
     ODL_P1(context.get()); //####
+    ODL_B1(dontWait); //####
     if (context)
     {
         auto    newHandler{std::make_shared<StopCommandHandler>(context, stopCallback)};
@@ -171,7 +173,7 @@ nImO::ServiceContext::addStandardHandlers
                                                {
                                                     context->handleAccept(newSession, ec);
                                                });
-            if (context->waitForRegistry())
+            if ((! dontWait) && context->waitForRegistry())
             {
             }
         }

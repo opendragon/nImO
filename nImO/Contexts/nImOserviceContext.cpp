@@ -173,8 +173,9 @@ nImO::ServiceContext::addStandardHandlers
                                                {
                                                     context->handleAccept(newSession, ec);
                                                });
-            if ((! dontWait) && context->waitForRegistry())
+            if (! dontWait)
             {
+                context->waitForRegistry();
             }
         }
     }

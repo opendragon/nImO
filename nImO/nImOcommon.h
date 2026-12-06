@@ -967,6 +967,9 @@ namespace nImO
     /*! @brief The status separator string. */
     const std::string   kStatusSeparator{"\t"s};
 
+    /*! @brief A simple lambda function that has a bool argument to use for 'callbacks'. */
+    using BoolLambda = std::function<void(const bool)>;
+
     /*! @brief A simple lambda function to use for 'callbacks'. */
     using SimpleLambda = std::function<void(void)>;
 

@@ -71,7 +71,7 @@
 # pragma mark Private structures, constants and variables
 #endif // defined(__APPLE__)
 
-static nImO::VoidLambda lSpecialSignalLambda{nImO::kDoNothingVoidCallback};
+static Ptr(nImO::CallbackWithVoid)  lSpecialSignalLambda{nullptr};
 
 #if defined(__APPLE__)
 # pragma mark Global constants and variables
@@ -101,7 +101,10 @@ nImO::CatchSignal
         gKeepRunning = false;
         ODL_B1(gKeepRunning); //####
         InterruptRegistryWait();
-        lSpecialSignalLambda();
+        if (nullptr != lSpecialSignalLambda)
+        {
+            (*lSpecialSignalLambda)();
+        }
     }
     else
 #endif // defined(SIGINT)
@@ -307,9 +310,12 @@ nImO::MakeOption
 
 void
 nImO::SetBreakHandler
-    (CRef(VoidLambda) sigFunctor)
+    (Ptr(CallbackWithVoid)  sigFunctor)
 {
+    ODL_ENTER(); //####
+    ODL_P1(sigFunctor); //####
     lSpecialSignalLambda = sigFunctor;
+    ODL_EXIT(); //####
 } // nImO::SetBreakHandler
 
 void
@@ -322,6 +328,7 @@ nImO::StopConnection
      CRef(std::string)      toNode,
      CRef(std::string)      toPath)
 {
+    ODL_ENTER(); //####
     auto    argArray1{std::make_shared<nImO::Array>()};
     auto    handler1{std::make_unique<nImO::StopSenderResponseHandler>()};
 
@@ -343,4 +350,5 @@ nImO::StopConnection
     {
         ourContext->report("Problem stopping the channel '"s + toNode + " "s + toPath + "': "s + statusWithBool.second + "."s);
     }
+    ODL_EXIT(); //####
 } // nImO::StopConnection

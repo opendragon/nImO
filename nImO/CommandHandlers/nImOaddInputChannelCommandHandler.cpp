@@ -80,7 +80,7 @@
 
 nImO::AddInputChannelCommandHandler::AddInputChannelCommandHandler
     (SpInputOutputContext   owner,
-     Ptr(CallbackFunction)  callback) :
+     Ptr(CallbackWithVoid)  callback) :
         inherited{owner}, _callback(callback)
 {
     ODL_ENTER(); //####

@@ -40,7 +40,7 @@
 # define nImOserviceContext_H_ /* Header guard */
 
 # include <Contexts/nImOsearchContext.h>
-# include <nImOcallbackFunction.h>
+# include <nImOcallbackWithVoid.h>
 
 # if defined(__APPLE__)
 #  pragma clang diagnostic push
@@ -118,9 +118,9 @@ namespace nImO
              @param[in] stopCallback A callback to be used when a stop command is processed. */
             static void
             addStandardHandlers
-                (SpServiceContext   context,
-                 const bool         dontWait,
-                 CRef(VoidLambda) stopCallback = kDoNothingVoidCallback);
+                (SpServiceContext       context,
+                 const bool             dontWait,
+                 Ptr(CallbackWithVoid)  stopCallback = nullptr);
 
             /*! @brief Is this a ServiceContext?
              @return @c this. */

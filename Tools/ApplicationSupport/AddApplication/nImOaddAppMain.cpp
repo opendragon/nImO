@@ -40,6 +40,7 @@
 #include <ArgumentDescriptors/nImOstringArgumentDescriptor.h>
 #include <Contexts/nImOutilityContext.h>
 #include <nImOmainSupport.h>
+#include <nImOstandardErrorCallback.h>
 #include <nImOregistryProxy.h>
 #include <nImOstandardOptions.h>
 
@@ -120,7 +121,7 @@ main
 
             if (optionValues._autoLaunch)
             {
-                ourContext->findAndLaunchTheRegistry(nImO::kDoCerrStringCallback);
+                ourContext->findAndLaunchTheRegistry(new nImO::StandardErrorCallback);
             }
             if (ourContext->asUtilityContext()->findTheRegistry(registryConnection))
             {

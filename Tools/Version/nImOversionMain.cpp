@@ -186,6 +186,7 @@ main
                     break;
 
             }
+            std::cout.flush();
         }
         catch (CRef(std::string) fault)
         {

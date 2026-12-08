@@ -75,29 +75,27 @@
 # pragma mark Namespace references
 #endif // defined(__APPLE__)
 
-using namespace nImO;
-
 #if defined(__APPLE__)
 # pragma mark Private structures, constants and variables
 #endif // defined(__APPLE__)
 
 /*! @brief The lead byte for an empty Message. */
-static const DataKind   kInitEmptyMessageValue{nImO::DataKind::StartOfMessageValue | nImO::DataKind::OtherMessageEmptyValue};
+static const nImO::DataKind kInitEmptyMessageValue{nImO::DataKind::StartOfMessageValue | nImO::DataKind::OtherMessageEmptyValue};
 
 /*! @brief The mask byte for checking lead/trailing bytes for Messages. */
-static const DataKind   kInitTermMessageMask{nImO::DataKind::Mask |
+static const nImO::DataKind kInitTermMessageMask{nImO::DataKind::Mask |
                                                 nImO::DataKind::OtherTypeMask |
                                                 nImO::DataKind::OtherMessageStartEndMask |
                                                 nImO::DataKind::OtherMessageEmptyMask};
 
 /*! @brief The trailing byte for an empty Message. */
-static const DataKind   kTermEmptyMessageValue{nImO::DataKind::EndOfMessageValue | nImO::DataKind::OtherMessageEmptyValue};
+static const nImO::DataKind kTermEmptyMessageValue{nImO::DataKind::EndOfMessageValue | nImO::DataKind::OtherMessageEmptyValue};
 
 /*! @brief The lead byte for a non-empty Message. */
-static const DataKind   kInitNonEmptyMessageValue{nImO::DataKind::StartOfMessageValue | nImO::DataKind::OtherMessageNonEmptyValue};
+static const nImO::DataKind kInitNonEmptyMessageValue{nImO::DataKind::StartOfMessageValue | nImO::DataKind::OtherMessageNonEmptyValue};
 
 /*! @brief The trailing byte for a non-empty Message. */
-static const DataKind   kTermNonEmptyMessageValue{nImO::DataKind::EndOfMessageValue | nImO::DataKind::OtherMessageNonEmptyValue};
+static const nImO::DataKind kTermNonEmptyMessageValue{nImO::DataKind::EndOfMessageValue | nImO::DataKind::OtherMessageNonEmptyValue};
 
 #if defined(__APPLE__)
 # pragma mark Global constants and variables
@@ -473,11 +471,12 @@ nImO::Message::setValue
 # pragma mark Global functions
 #endif // defined(__APPLE__)
 
-std::pair<BufferIterator, bool>
+std::pair<nImO::BufferIterator, bool>
 nImO::MatchMessageSeparator
-    (BufferIterator begin,
-     BufferIterator end)
+    (nImO::BufferIterator   begin,
+     nImO::BufferIterator   end)
 {
+    ODL_ENTER(); //####
     auto    ii{begin};
 
     for ( ; ii != end; )
@@ -486,9 +485,11 @@ nImO::MatchMessageSeparator
 
         if (kMiMeMessageTerminator == checker)
         {
+            ODL_EXIT_B(true); //####
             return std::make_pair(ii, true);
         }
     }
+    ODL_EXIT_B(false); //####
     return std::make_pair(ii, false);
 } // nImO::MatchMessageSeparator
 
@@ -496,12 +497,22 @@ nImO::SpStdString
 nImO::PackageMessage
     (Ref(StdStringVector)   outVec)
 {
-    return std::make_shared<std::string>(boost::algorithm::join(outVec, "\n"s) + "\n"s + kMessageSentinel);
+    ODL_ENTER(); //####
+    ODL_P1(&outVec); //####
+    auto    result{std::make_shared<std::string>(boost::algorithm::join(outVec, "\n"s) + "\n"s + kMessageSentinel)};
+
+    ODL_EXIT_s(*result); //####
+    return result;
 } // nImO::PackageMessage
 
 std::string
 nImO::UnpackageMessage
     (CRef(std::string)  inString)
 {
-    return inString.substr(0, inString.length() - (kMessageSentinel.length() + 1));
+    ODL_ENTER(); //####
+    ODL_S1s(inString); //####
+    auto    result{inString.substr(0, inString.length() - (kMessageSentinel.length() + 1))};
+
+    ODL_EXIT_s(result); //####
+    return result;
 } // nImO::UnpackageMessage

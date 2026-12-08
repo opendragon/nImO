@@ -48,6 +48,7 @@
 #include <nImOmainSupport.h>
 #include <nImOregistryProxy.h>
 #include <nImOrequestResponse.h>
+#include <nImOstandardErrorCallback.h>
 #include <nImOstandardOptions.h>
 
 //#include <odlEnable.h>
@@ -182,7 +183,7 @@ main
 
             if (optionValues._autoLaunch)
             {
-                ourContext->findAndLaunchTheRegistry(nImO::kDoCerrStringCallback);
+                ourContext->findAndLaunchTheRegistry(new nImO::StandardErrorCallback);
             }
             if (ourContext->asUtilityContext()->findTheRegistry(registryConnection))
             {

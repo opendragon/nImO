@@ -134,9 +134,9 @@ namespace nImO
      @param[in] stopCallback A callback to be used when a stop command is processed. */
     void
     AddLauncherHandlers
-        (SpLauncherContext  context,
-         const bool         dontWait,
-         CRef(VoidLambda) stopCallback = kDoNothingVoidCallback);
+        (SpLauncherContext      context,
+         const bool             dontWait = false,
+         Ptr(CallbackWithVoid)  stopCallback = nullptr);
 
 } // nImO
 

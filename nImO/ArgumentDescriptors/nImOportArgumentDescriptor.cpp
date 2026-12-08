@@ -63,8 +63,6 @@
 # pragma mark Namespace references
 #endif // defined(__APPLE__)
 
-using namespace nImO;
-
 #if defined(__APPLE__)
 # pragma mark Private structures, constants and variables
 #endif // defined(__APPLE__)
@@ -85,7 +83,7 @@ using namespace nImO;
 # pragma mark Constructors and Destructors
 #endif // defined(__APPLE__)
 
-PortArgumentDescriptor::PortArgumentDescriptor
+nImO::PortArgumentDescriptor::PortArgumentDescriptor
     (CRef(std::string)  argName,
      CRef(std::string)  argDescription,
      const ArgumentMode argMode,
@@ -100,18 +98,18 @@ PortArgumentDescriptor::PortArgumentDescriptor
     ODL_I2(StaticCast(int64_t, argMode), defaultValue); //####
     ODL_B1(isSystemPort); //####
     ODL_EXIT_P(this); //####
-} // PortArgumentDescriptor::PortArgumentDescriptor
+} // nImO::PortArgumentDescriptor::PortArgumentDescriptor
 
-PortArgumentDescriptor::PortArgumentDescriptor
+nImO::PortArgumentDescriptor::PortArgumentDescriptor
     (CRef(PortArgumentDescriptor)   other) :
         inherited{other}, _isSystemPort{other._isSystemPort}
 {
     ODL_ENTER(); //####
     ODL_P1(&other); //####
     ODL_EXIT_P(this); //####
-} // PortArgumentDescriptor::PortArgumentDescriptor
+} // nImO::PortArgumentDescriptor::PortArgumentDescriptor
 
-PortArgumentDescriptor::PortArgumentDescriptor
+nImO::PortArgumentDescriptor::PortArgumentDescriptor
     (PortArgumentDescriptor &&  other)
     noexcept :
         inherited{std::move(other)}, _isSystemPort{std::exchange(other._isSystemPort, false)}
@@ -119,14 +117,14 @@ PortArgumentDescriptor::PortArgumentDescriptor
     ODL_ENTER(); //####
     ODL_P1(&other); //####
     ODL_EXIT_P(this); //####
-} // PortArgumentDescriptor::PortArgumentDescriptor
+} // nImO::PortArgumentDescriptor::PortArgumentDescriptor
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
 #endif // defined(__APPLE__)
 
 void
-PortArgumentDescriptor::addFieldsToMap
+nImO::PortArgumentDescriptor::addFieldsToMap
     (SpMap  theMap)
 {
     ODL_OBJENTER(); //####
@@ -135,10 +133,10 @@ PortArgumentDescriptor::addFieldsToMap
     theMap->addValue(std::make_shared<String>(kDefaultParameterKey), std::make_shared<String>(getDefaultValue()));
     theMap->addValue(std::make_shared<String>(kIsSystemPortParameterKey), std::make_shared<Logical>(_isSystemPort));
     ODL_OBJEXIT(); //####
-} // PortArgumentDescriptor::addFieldsToMap
+} // nImO::PortArgumentDescriptor::addFieldsToMap
 
-UpBaseArgumentDescriptor
-PortArgumentDescriptor::clone
+nImO::UpBaseArgumentDescriptor
+nImO::PortArgumentDescriptor::clone
     (void)
     const
 {
@@ -147,10 +145,10 @@ PortArgumentDescriptor::clone
 
     ODL_OBJEXIT_P(result.get());
     return result;
-} // PortArgumentDescriptor::clone
+} // nImO::PortArgumentDescriptor::clone
 
 std::string
-PortArgumentDescriptor::describe
+nImO::PortArgumentDescriptor::describe
     (void)
 {
     ODL_OBJENTER(); //####
@@ -158,18 +156,18 @@ PortArgumentDescriptor::describe
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // PortArgumentDescriptor::describe
+} // nImO::PortArgumentDescriptor::describe
 
 nImO::ArgumentTypeTag
-PortArgumentDescriptor::getType
+nImO::PortArgumentDescriptor::getType
     (void)
     const
 {
     return ArgumentTypeTag::PortTypeTag;
-} // PortArgumentDescriptor::getType
+} // nImO::PortArgumentDescriptor::getType
 
-PortArgumentDescriptor &
-PortArgumentDescriptor::operator=
+nImO::PortArgumentDescriptor &
+nImO::PortArgumentDescriptor::operator=
     (CRef(PortArgumentDescriptor)   other)
 {
     ODL_OBJENTER(); //####
@@ -182,10 +180,10 @@ PortArgumentDescriptor::operator=
     }
     ODL_OBJEXIT_P(this); //####
     return *this;
-} // PortArgumentDescriptor::operator=
+} // nImO::PortArgumentDescriptor::operator=
 
-PortArgumentDescriptor &
-PortArgumentDescriptor::operator=
+nImO::PortArgumentDescriptor &
+nImO::PortArgumentDescriptor::operator=
     (PortArgumentDescriptor &&   other)
     noexcept
 {
@@ -198,10 +196,10 @@ PortArgumentDescriptor::operator=
     }
     ODL_OBJEXIT_P(this); //####
     return *this;
-} // PortArgumentDescriptor::operator=
+} // nImO::PortArgumentDescriptor::operator=
 
-SpBaseArgumentDescriptor
-PortArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
+nImO::SpBaseArgumentDescriptor
+nImO::PortArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
     (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
@@ -253,10 +251,10 @@ PortArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
     }
     ODL_EXIT_P(result.get()); //####
     return result;
-} // PortArgumentDescriptor::parseArgString
+} // nImO::PortArgumentDescriptor::parseArgString
 
 void
-PortArgumentDescriptor::swap
+nImO::PortArgumentDescriptor::swap
     (Ref(PortArgumentDescriptor)    other)
 {
     ODL_OBJENTER(); //####
@@ -264,10 +262,10 @@ PortArgumentDescriptor::swap
     inherited::swap(other);
     std::swap(_isSystemPort, other._isSystemPort);
     ODL_OBJEXIT(); //####
-} // PortArgumentDescriptor::swap
+} // nImO::PortArgumentDescriptor::swap
 
 std::string
-PortArgumentDescriptor::toString
+nImO::PortArgumentDescriptor::toString
     (void)
 {
     ODL_OBJENTER(); //####
@@ -276,7 +274,7 @@ PortArgumentDescriptor::toString
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // PortArgumentDescriptor::toString
+} // nImO::PortArgumentDescriptor::toString
 
 #if defined(__APPLE__)
 # pragma mark Global functions

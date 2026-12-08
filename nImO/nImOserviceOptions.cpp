@@ -64,8 +64,6 @@
 # pragma mark Namespace references
 #endif // defined(__APPLE__)
 
-using namespace nImO;
-
 #if defined(__APPLE__)
 # pragma mark Private structures, constants and variables
 #endif // defined(__APPLE__)
@@ -103,7 +101,7 @@ checkMissingMode
     {
         auto    modeNames{nImO::InputOutputContext::missingModeNames()};
 
-        if (modeNames.find(ConvertToLowerCase(option.arg)) == modeNames.end())
+        if (modeNames.find(nImO::ConvertToLowerCase(option.arg)) == modeNames.end())
         {
             result = Option_::ARG_ILLEGAL;
             if (msg)
@@ -739,6 +737,7 @@ nImO::ProcessServiceOptions
     }
     free(ConstCast(Ptr(char), firstDescriptor.help));
     delete[] usage;
+    std::cout.flush();
     ODL_EXIT_B(keepGoing); //####
     return keepGoing;
 } // nImO::ProcessServiceOptions

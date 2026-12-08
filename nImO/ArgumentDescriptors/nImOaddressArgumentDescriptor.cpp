@@ -62,8 +62,6 @@
 # pragma mark Namespace references
 #endif // defined(__APPLE__)
 
-using namespace nImO;
-
 #if defined(__APPLE__)
 # pragma mark Private structures, constants and variables
 #endif // defined(__APPLE__)
@@ -84,7 +82,7 @@ using namespace nImO;
 # pragma mark Constructors and Destructors
 #endif // defined(__APPLE__)
 
-AddressArgumentDescriptor::AddressArgumentDescriptor
+nImO::AddressArgumentDescriptor::AddressArgumentDescriptor
     (CRef(std::string)      argName,
      CRef(std::string)      argDescription,
      const ArgumentMode     argMode,
@@ -101,18 +99,18 @@ AddressArgumentDescriptor::AddressArgumentDescriptor
         setDefaultValue(kSelfAddressIpAddress);
     }
     ODL_EXIT_P(this); //####
-} // AddressArgumentDescriptor::AddressArgumentDescriptor
+} // nImO::AddressArgumentDescriptor::AddressArgumentDescriptor
 
-AddressArgumentDescriptor::AddressArgumentDescriptor
+nImO::AddressArgumentDescriptor::AddressArgumentDescriptor
     (CRef(AddressArgumentDescriptor)    other) :
         inherited{other}, _addrBuff{nullptr}
 {
     ODL_ENTER(); //####
     ODL_P1(&other); //####
     ODL_EXIT_P(this); //####
-} // AddressArgumentDescriptor::AddressArgumentDescriptor
+} // nImO::AddressArgumentDescriptor::AddressArgumentDescriptor
 
-AddressArgumentDescriptor::AddressArgumentDescriptor
+nImO::AddressArgumentDescriptor::AddressArgumentDescriptor
     (AddressArgumentDescriptor &&   other)
     noexcept :
         inherited{std::move(other)}, _addrBuff{std::exchange(other._addrBuff, nullptr)}
@@ -120,14 +118,14 @@ AddressArgumentDescriptor::AddressArgumentDescriptor
     ODL_ENTER(); //####
     ODL_P1(&other); //####
     ODL_EXIT_P(this); //####
-} // AddressArgumentDescriptor::AddressArgumentDescriptor
+} // nImO::AddressArgumentDescriptor::AddressArgumentDescriptor
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
 #endif // defined(__APPLE__)
 
 void
-AddressArgumentDescriptor::addFieldsToMap
+nImO::AddressArgumentDescriptor::addFieldsToMap
     (SpMap  theMap)
 {
     ODL_OBJENTER(); //####
@@ -135,10 +133,10 @@ AddressArgumentDescriptor::addFieldsToMap
     inherited::addFieldsToMap(theMap);
     theMap->addValue(std::make_shared<String>(kDefaultParameterKey), std::make_shared<String>(getDefaultValue()), true);
     ODL_OBJEXIT(); //####
-} // AddressArgumentDescriptor::addFieldsToMap
+} // nImO::AddressArgumentDescriptor::addFieldsToMap
 
-UpBaseArgumentDescriptor
-AddressArgumentDescriptor::clone
+nImO::UpBaseArgumentDescriptor
+nImO::AddressArgumentDescriptor::clone
     (void)
     const
 {
@@ -147,10 +145,10 @@ AddressArgumentDescriptor::clone
 
     ODL_OBJEXIT_P(result.get());
     return result;
-} // AddressArgumentDescriptor::clone
+} // nImO::AddressArgumentDescriptor::clone
 
 std::string
-AddressArgumentDescriptor::describe
+nImO::AddressArgumentDescriptor::describe
     (void)
 {
     ODL_OBJENTER(); //####
@@ -159,18 +157,18 @@ AddressArgumentDescriptor::describe
     result += ", an IPv4 address with a default value of "s + getDefaultValue();
     ODL_OBJEXIT_s(result); //####
     return result;
-} // AddressArgumentDescriptor::describe
+} // nImO::AddressArgumentDescriptor::describe
 
 nImO::ArgumentTypeTag
-AddressArgumentDescriptor::getType
+nImO::AddressArgumentDescriptor::getType
     (void)
     const
 {
     return ArgumentTypeTag::AddressTypeTag;
-} // AddressArgumentDescriptor::getType
+} // nImO::AddressArgumentDescriptor::getType
 
-AddressArgumentDescriptor &
-AddressArgumentDescriptor::operator=
+nImO::AddressArgumentDescriptor &
+nImO::AddressArgumentDescriptor::operator=
     (CRef(AddressArgumentDescriptor)    other)
 {
     if (this != &other)
@@ -180,10 +178,10 @@ AddressArgumentDescriptor::operator=
         swap(temp);
     }
     return *this;
-} // AddressArgumentDescriptor::operator=
+} // nImO::AddressArgumentDescriptor::operator=
 
-AddressArgumentDescriptor &
-AddressArgumentDescriptor::operator=
+nImO::AddressArgumentDescriptor &
+nImO::AddressArgumentDescriptor::operator=
     (AddressArgumentDescriptor &&   other)
     noexcept
 {
@@ -196,10 +194,10 @@ AddressArgumentDescriptor::operator=
     }
     ODL_OBJEXIT_P(this); //####
     return *this;
-} // AddressArgumentDescriptor::operator=
+} // nImO::AddressArgumentDescriptor::operator=
 
-SpBaseArgumentDescriptor
-AddressArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
+nImO::SpBaseArgumentDescriptor
+nImO::AddressArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
     (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
@@ -233,10 +231,10 @@ AddressArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMemb
     }
     ODL_EXIT_P(result.get()); //####
     return result;
-} // AddressArgumentDescriptor::parseArgString
+} // nImO::AddressArgumentDescriptor::parseArgString
 
 void
-AddressArgumentDescriptor::swap
+nImO::AddressArgumentDescriptor::swap
     (Ref(AddressArgumentDescriptor) other)
 {
     ODL_OBJENTER(); //####
@@ -244,10 +242,10 @@ AddressArgumentDescriptor::swap
     inherited::swap(other);
     std::swap(_addrBuff, other._addrBuff);
     ODL_OBJEXIT(); //####
-} // AddressArgumentDescriptor::swap
+} // nImO::AddressArgumentDescriptor::swap
 
 std::string
-AddressArgumentDescriptor::toString
+nImO::AddressArgumentDescriptor::toString
     (void)
 {
     ODL_OBJENTER(); //####
@@ -255,10 +253,10 @@ AddressArgumentDescriptor::toString
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // AddressArgumentDescriptor::toString
+} // nImO::AddressArgumentDescriptor::toString
 
 bool
-AddressArgumentDescriptor::validate
+nImO::AddressArgumentDescriptor::validate
     (CRef(std::string)  value)
 {
     ODL_OBJENTER(); //####
@@ -300,7 +298,7 @@ AddressArgumentDescriptor::validate
     }
     ODL_OBJEXIT_B(isValid()); //####
     return isValid();
-} // AddressArgumentDescriptor::validate
+} // nImO::AddressArgumentDescriptor::validate
 
 #if defined(__APPLE__)
 # pragma mark Global functions

@@ -46,6 +46,8 @@
 #include <nImOmainSupport.h>
 #include <nImOregistryProxy.h>
 #include <nImOserviceOptions.h>
+#include <nImOstandardErrorCallback.h>
+#include <nImOstopInputCallback.h>
 
 //#include <odlEnable.h>
 #include <odlInclude.h>
@@ -138,20 +140,13 @@ main
             auto                addInputChannelCallback{new nImO::AddInputChannelCallbackHandler{ourContext.get(), basePath}};
             auto                addOutputChannelCallback{new nImO::AddOutputChannelCallbackHandler{ourContext.get(), basePath}};
             auto                longName{progName + " ["s + nodeName + "]"s};
-            auto                cleanup{[ourContext]
-                                        (void)
-                                            {
-                                                if (ourContext)
-                                                {
-                                                    ourContext->stopInputQueue();
-                                                }
-                                            }};
+            auto                cleanup{new nImO::StopInputCallback{ourContext.get()}};
 
             nImO::SetBreakHandler(cleanup);
             ourContext->setChannelLimits(nImO::kUnlimitedChannels, nImO::kUnlimitedChannels);
             if (optionValues._autoLaunch)
             {
-                ourContext->findAndLaunchTheRegistry(nImO::kDoCerrStringCallback);
+                ourContext->findAndLaunchTheRegistry(new nImO::StandardErrorCallback);
             }
             nImO::AddInputOutputHandlers(ourContext, argumentList, false, cleanup, addInputChannelCallback, addOutputChannelCallback);
             if (ourContext->findTheRegistry(registryConnection))

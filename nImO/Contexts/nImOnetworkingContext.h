@@ -43,6 +43,7 @@
 # include <Containers/nImOmessage.h>
 # include <Contexts/nImOcontext.h>
 # include <nImOlogger.h>
+# include <nImOcallbackWithString.h>
 
 # if defined(__APPLE__)
 #  pragma clang diagnostic push
@@ -156,8 +157,8 @@ namespace nImO
              @return @c true if the message was successfully logged. */
             bool
             report
-                (CPtr(char)         stringToSend,
-                 CRef(StringLambda) reportCallback = kDoNothingStringCallback)
+                (CPtr(char)                 stringToSend,
+                 Ptr(CallbackWithString)    reportCallback = nullptr)
                 const;
 
             /*! @brief Log a message.
@@ -166,8 +167,8 @@ namespace nImO
              @return @c true if the message was successfully logged. */
             bool
             report
-                (CRef(std::string)  stringToSend,
-                 CRef(StringLambda) reportCallback = kDoNothingStringCallback)
+                (CRef(std::string)          stringToSend,
+                 Ptr(CallbackWithString)    reportCallback = nullptr)
                 const;
 
             /*! @brief Log a message.
@@ -176,8 +177,8 @@ namespace nImO
              @return @c true if the message was successfully logged. */
             bool
             report
-                (CRef(StdStringVector)  stringsToSend,
-                 CRef(StringLambda)     reportCallback = kDoNothingStringCallback)
+                (CRef(StdStringVector)      stringsToSend,
+                 Ptr(CallbackWithString)    reportCallback = nullptr)
                 const;
 
             /*! @brief Set the symbolic name for the current process.

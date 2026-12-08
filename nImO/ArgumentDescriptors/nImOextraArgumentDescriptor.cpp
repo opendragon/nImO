@@ -58,8 +58,6 @@
 # pragma mark Namespace references
 #endif // defined(__APPLE__)
 
-using namespace nImO;
-
 #if defined(__APPLE__)
 # pragma mark Private structures, constants and variables
 #endif // defined(__APPLE__)
@@ -80,7 +78,7 @@ using namespace nImO;
 # pragma mark Constructors and Destructors
 #endif // defined(__APPLE__)
 
-ExtraArgumentDescriptor::ExtraArgumentDescriptor
+nImO::ExtraArgumentDescriptor::ExtraArgumentDescriptor
     (CRef(std::string)  argName,
      CRef(std::string)  argDescription) :
         inherited{argName, argDescription, ArgumentMode::Optional}
@@ -88,18 +86,18 @@ ExtraArgumentDescriptor::ExtraArgumentDescriptor
     ODL_ENTER(); //####
     ODL_S2s(argName, argDescription); //####
     ODL_EXIT_P(this); //####
-} // ExtraArgumentDescriptor::ExtraArgumentDescriptor
+} // nImO::ExtraArgumentDescriptor::ExtraArgumentDescriptor
 
-ExtraArgumentDescriptor::ExtraArgumentDescriptor
+nImO::ExtraArgumentDescriptor::ExtraArgumentDescriptor
     (CRef(ExtraArgumentDescriptor)  other) :
         inherited{other}
 {
     ODL_ENTER(); //####
     ODL_P1(&other); //####
     ODL_EXIT_P(this); //####
-} // ExtraArgumentDescriptor::ExtraArgumentDescriptor
+} // nImO::ExtraArgumentDescriptor::ExtraArgumentDescriptor
 
-ExtraArgumentDescriptor::ExtraArgumentDescriptor
+nImO::ExtraArgumentDescriptor::ExtraArgumentDescriptor
     (ExtraArgumentDescriptor && other)
     noexcept :
         inherited{std::move(other)}
@@ -107,14 +105,14 @@ ExtraArgumentDescriptor::ExtraArgumentDescriptor
     ODL_ENTER(); //####
     ODL_P1(&other); //####
     ODL_EXIT_P(this); //####
-} // ExtraArgumentDescriptor::ExtraArgumentDescriptor
+} // nImO::ExtraArgumentDescriptor::ExtraArgumentDescriptor
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
 #endif // defined(__APPLE__)
 
-UpBaseArgumentDescriptor
-ExtraArgumentDescriptor::clone
+nImO::UpBaseArgumentDescriptor
+nImO::ExtraArgumentDescriptor::clone
     (void)
     const
 {
@@ -123,10 +121,10 @@ ExtraArgumentDescriptor::clone
 
     ODL_OBJEXIT_P(result.get());
     return result;
-} // ExtraArgumentDescriptor::clone
+} // nImO::ExtraArgumentDescriptor::clone
 
 std::string
-ExtraArgumentDescriptor::describe
+nImO::ExtraArgumentDescriptor::describe
     (void)
 {
     ODL_OBJENTER(); //####
@@ -135,10 +133,10 @@ ExtraArgumentDescriptor::describe
     result += ", extra unchecked arguments"s;
     ODL_OBJEXIT_s(result); //####
     return result;
-} // ExtraArgumentDescriptor::describe
+} // nImO::ExtraArgumentDescriptor::describe
 
 std::string
-ExtraArgumentDescriptor::getDefaultValue
+nImO::ExtraArgumentDescriptor::getDefaultValue
     (void)
 {
     ODL_OBJENTER(); //####
@@ -146,10 +144,10 @@ ExtraArgumentDescriptor::getDefaultValue
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // ExtraArgumentDescriptor::getDefaultValue
+} // nImO::ExtraArgumentDescriptor::getDefaultValue
 
 std::string
-ExtraArgumentDescriptor::getPrintableDefaultValue
+nImO::ExtraArgumentDescriptor::getPrintableDefaultValue
     (void)
 {
     ODL_OBJENTER(); //####
@@ -157,10 +155,10 @@ ExtraArgumentDescriptor::getPrintableDefaultValue
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // ExtraArgumentDescriptor::getPrintableDefaultValue
+} // nImO::ExtraArgumentDescriptor::getPrintableDefaultValue
 
 std::string
-ExtraArgumentDescriptor::getProcessedValue
+nImO::ExtraArgumentDescriptor::getProcessedValue
     (void)
 {
     ODL_OBJENTER(); //####
@@ -168,28 +166,28 @@ ExtraArgumentDescriptor::getProcessedValue
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // ExtraArgumentDescriptor::getProcessedValue
+} // nImO::ExtraArgumentDescriptor::getProcessedValue
 
 nImO::ArgumentTypeTag
-ExtraArgumentDescriptor::getType
+nImO::ExtraArgumentDescriptor::getType
     (void)
     const
 {
     return ArgumentTypeTag::ExtraTypeTag;
-} // ExtraArgumentDescriptor::getType
+} // nImO::ExtraArgumentDescriptor::getType
 
 bool
-ExtraArgumentDescriptor::isExtra
+nImO::ExtraArgumentDescriptor::isExtra
     (void)
     const
 {
     ODL_OBJENTER(); //####
     ODL_OBJEXIT_B(true); //####
     return true;
-} // ExtraArgumentDescriptor::isExtra
+} // nImO::ExtraArgumentDescriptor::isExtra
 
-ExtraArgumentDescriptor &
-ExtraArgumentDescriptor::operator=
+nImO::ExtraArgumentDescriptor &
+nImO::ExtraArgumentDescriptor::operator=
     (CRef(ExtraArgumentDescriptor)  other)
 {
     if (this != &other)
@@ -199,10 +197,10 @@ ExtraArgumentDescriptor::operator=
         swap(temp);
     }
     return *this;
-} // ExtraArgumentDescriptor::operator=
+} // nImO::ExtraArgumentDescriptor::operator=
 
-ExtraArgumentDescriptor &
-ExtraArgumentDescriptor::operator=
+nImO::ExtraArgumentDescriptor &
+nImO::ExtraArgumentDescriptor::operator=
     (ExtraArgumentDescriptor &&   other)
     noexcept
 {
@@ -214,10 +212,10 @@ ExtraArgumentDescriptor::operator=
     }
     ODL_OBJEXIT_P(this); //####
     return *this;
-} // ExtraArgumentDescriptor::operator=
+} // nImO::ExtraArgumentDescriptor::operator=
 
-SpBaseArgumentDescriptor
-ExtraArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
+nImO::SpBaseArgumentDescriptor
+nImO::ExtraArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
     (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
@@ -236,28 +234,28 @@ ExtraArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
     }
     ODL_EXIT_P(result.get()); //####
     return result;
-} // ExtraArgumentDescriptor::parseArgString
+} // nImO::ExtraArgumentDescriptor::parseArgString
 
 void
-ExtraArgumentDescriptor::setToDefaultValue
+nImO::ExtraArgumentDescriptor::setToDefaultValue
     (void)
 {
     ODL_OBJENTER(); //####
     ODL_OBJEXIT(); //####
-} // ExtraArgumentDescriptor::setToDefaultValue
+} // nImO::ExtraArgumentDescriptor::setToDefaultValue
 
 void
-ExtraArgumentDescriptor::swap
+nImO::ExtraArgumentDescriptor::swap
     (Ref(ExtraArgumentDescriptor)   other)
 {
     ODL_OBJENTER(); //####
     ODL_P1(&other); //####
     inherited::swap(other);
     ODL_OBJEXIT(); //####
-} // ExtraArgumentDescriptor::swap
+} // nImO::ExtraArgumentDescriptor::swap
 
 std::string
-ExtraArgumentDescriptor::toString
+nImO::ExtraArgumentDescriptor::toString
     (void)
 {
     ODL_OBJENTER(); //####
@@ -265,10 +263,10 @@ ExtraArgumentDescriptor::toString
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // ExtraArgumentDescriptor::toString
+} // nImO::ExtraArgumentDescriptor::toString
 
 bool
-ExtraArgumentDescriptor::validate
+nImO::ExtraArgumentDescriptor::validate
     (CRef(std::string)  value)
 {
     NIMO_UNUSED_VAR_(value);
@@ -278,7 +276,7 @@ ExtraArgumentDescriptor::validate
     ODL_B1(isValid()); //####
     ODL_OBJEXIT_B(isValid()); //####
     return isValid();
-} // ExtraArgumentDescriptor::validate
+} // nImO::ExtraArgumentDescriptor::validate
 
 #if defined(__APPLE__)
 # pragma mark Global functions

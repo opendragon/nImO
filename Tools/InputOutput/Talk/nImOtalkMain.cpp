@@ -38,11 +38,13 @@
 
 #include <Containers/nImOstringBuffer.h>
 #include <Contexts/nImOfilterContext.h>
-#include <nImOcallbackFunction.h>
+#include <nImOcallbackWithVoid.h>
 #include <nImOchannelName.h>
 #include <nImOmainSupport.h>
 #include <nImOregistryProxy.h>
 #include <nImOserviceOptions.h>
+#include <nImOstandardErrorCallback.h>
+#include <nImOstopInputCallback.h>
 
 #include <chrono>
 
@@ -157,20 +159,13 @@ main
             auto                ourContext{std::make_shared<nImO::FilterContext>(argc, argv, optionValues._missingMode, thisService, optionValues._logging, nodeName)};
             nImO::Connection    registryConnection;
             auto                longName{progName + " ["s + nodeName + "]"s};
-            auto                cleanup{[ourContext]
-                                        (void)
-                                            {
-                                                if (ourContext)
-                                                {
-                                                    ourContext->stopInputQueue();
-                                                }
-                                            }};
+            auto                cleanup{new nImO::StopInputCallback{ourContext.get()}};
 
             nImO::SetBreakHandler(cleanup);
             ourContext->setChannelLimits(1, 1);
             if (optionValues._autoLaunch)
             {
-                ourContext->findAndLaunchTheRegistry(nImO::kDoCerrStringCallback);
+                ourContext->findAndLaunchTheRegistry(new nImO::StandardErrorCallback);
             }
             nImO::AddInputOutputHandlers(ourContext, argumentList, false, cleanup);
             if (ourContext->findTheRegistry(registryConnection))
@@ -283,6 +278,7 @@ main
                                         {
                                             std::cout << "Waiting for connections.\n";
                                             ourContext->report("Waiting for connections."s);
+                                            std::cout.flush();
                                             for ( ; nImO::gKeepRunning; )
                                             {
                                                 boost::this_thread::yield();

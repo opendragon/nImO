@@ -41,7 +41,7 @@
 #include <BasicTypes/nImOvalue.h>
 #include <Containers/nImOarray.h>
 #include <Containers/nImOmap.h>
-#include <nImOcallbackFunction.h>
+#include <nImOcallbackWithVoid.h>
 #include <nImOmainSupport.h>
 #include <nImOreceivedData.h>
 #include <nImOreceiveFromMulticast.h>
@@ -79,6 +79,68 @@
 
 /*! @brief The sequence of received messages. */
 static nImO::ReceiveQueue   lReceiveQueue;
+
+/*! @brief A class to provide values that are used to handling callbacks that stop the input queue. */
+class PrivateStopInputCallback final : public nImO::CallbackWithVoid
+{
+
+    public :
+        // Public type definitions.
+
+    protected :
+        // Protected type definitions.
+
+    private :
+        // Private type definitions.
+
+        /*! @brief The class that this class is derived from. */
+        using inherited = CallbackWithVoid;
+
+    public :
+        // Public methods.
+
+        /*! @brief The constructor. */
+        inline PrivateStopInputCallback
+            (void) :
+                inherited{}
+        {
+        }
+
+    protected :
+        // Protected methods.
+
+    private :
+        // Private methods.
+
+        /*! @brief Process the callback.
+         @return @c true on success. */
+        bool
+        operator()
+            (void)
+            override;
+
+    public :
+        // Public fields.
+
+    protected :
+        // Protected fields.
+
+    private :
+        // Private fields.
+
+}; // PrivateStopInputCallback
+
+bool
+PrivateStopInputCallback::operator()
+    (void)
+{
+    ODL_OBJENTER(); //####
+    bool    result{true};
+
+    lReceiveQueue.stop();
+    ODL_OBJEXIT_B(result); //####
+    return result;
+} // PrivateStopInputCallback::operator()
 
 #if defined(__APPLE__)
 # pragma mark Global constants and variables
@@ -131,11 +193,7 @@ main
                                                                                                     nImO::kMessageFromRegistrySearch)};
             auto                statusReceiver{std::make_shared<nImO::ReceiveFromMulticast>(ourContext.getService(), statusConnection, lReceiveQueue, nImO::kMessageFromStatus)};
 
-            nImO::SetBreakHandler([]
-                                  (void)
-                                    {
-                                        lReceiveQueue.stop();
-                                    });
+            nImO::SetBreakHandler(new PrivateStopInputCallback);
             // Wait for messages until exit requested via Ctrl-C.
             for ( ; nImO::gKeepRunning; )
             {
@@ -305,6 +363,7 @@ main
                             }
                         }
                     }
+                    std::cout.flush();
                     nextData.reset();
                 }
             }

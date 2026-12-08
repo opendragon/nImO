@@ -64,8 +64,6 @@
 # pragma mark Namespace references
 #endif // defined(__APPLE__)
 
-using namespace nImO;
-
 #if defined(__APPLE__)
 # pragma mark Private structures, constants and variables
 #endif // defined(__APPLE__)
@@ -86,7 +84,7 @@ using namespace nImO;
 # pragma mark Constructors and Destructors
 #endif // defined(__APPLE__)
 
-DoubleArgumentDescriptor::DoubleArgumentDescriptor
+nImO::DoubleArgumentDescriptor::DoubleArgumentDescriptor
     (CRef(std::string)  argName,
      CRef(std::string)  argDescription,
      const ArgumentMode argMode,
@@ -104,9 +102,9 @@ DoubleArgumentDescriptor::DoubleArgumentDescriptor
     ODL_D3(defaultValue, minimumValue, maximumValue); //####
     ODL_B2(hasMinimumValue, hasMaximumValue); //####
     ODL_EXIT_P(this); //####
-} // DoubleArgumentDescriptor::DoubleArgumentDescriptor
+} // nImO::DoubleArgumentDescriptor::DoubleArgumentDescriptor
 
-DoubleArgumentDescriptor::DoubleArgumentDescriptor
+nImO::DoubleArgumentDescriptor::DoubleArgumentDescriptor
     (CRef(DoubleArgumentDescriptor) other) :
         inherited{other}, _currentValue{other._currentValue}, _defaultValue{other._defaultValue}, _hasMaximumValue{other._hasMaximumValue},
         _hasMinimumValue{other._hasMinimumValue}, _maximumValue{other._maximumValue}, _minimumValue{other._minimumValue}
@@ -114,9 +112,9 @@ DoubleArgumentDescriptor::DoubleArgumentDescriptor
     ODL_ENTER(); //####
     ODL_P1(&other); //####
     ODL_EXIT_P(this); //####
-} // DoubleArgumentDescriptor::DoubleArgumentDescriptor
+} // nImO::DoubleArgumentDescriptor::DoubleArgumentDescriptor
 
-DoubleArgumentDescriptor::DoubleArgumentDescriptor
+nImO::DoubleArgumentDescriptor::DoubleArgumentDescriptor
     (DoubleArgumentDescriptor &&    other)
     noexcept :
         inherited{std::move(other)}, _currentValue{std::exchange(other._currentValue, 0)}, _defaultValue{std::exchange(other._defaultValue, 0)},
@@ -126,14 +124,14 @@ DoubleArgumentDescriptor::DoubleArgumentDescriptor
     ODL_ENTER(); //####
     ODL_P1(&other); //####
     ODL_EXIT_P(this); //####
-} // DoubleArgumentDescriptor::DoubleArgumentDescriptor
+} // nImO::DoubleArgumentDescriptor::DoubleArgumentDescriptor
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
 #endif // defined(__APPLE__)
 
 void
-DoubleArgumentDescriptor::addFieldsToMap
+nImO::DoubleArgumentDescriptor::addFieldsToMap
     (SpMap  theMap)
 {
     ODL_OBJENTER(); //####
@@ -145,10 +143,10 @@ DoubleArgumentDescriptor::addFieldsToMap
     theMap->addValue(std::make_shared<String>(kMaximumParameterKey), std::make_shared<Double>(_maximumValue));
     theMap->addValue(std::make_shared<String>(kMinimumParameterKey), std::make_shared<Double>(_minimumValue));
     ODL_OBJEXIT(); //####
-} // DoubleArgumentDescriptor::addFieldsToMap
+} // nImO::DoubleArgumentDescriptor::addFieldsToMap
 
-UpBaseArgumentDescriptor
-DoubleArgumentDescriptor::clone
+nImO::UpBaseArgumentDescriptor
+nImO::DoubleArgumentDescriptor::clone
     (void)
     const
 {
@@ -157,10 +155,10 @@ DoubleArgumentDescriptor::clone
 
     ODL_OBJEXIT_P(result.get());
     return result;
-} // DoubleArgumentDescriptor::clone
+} // nImO::DoubleArgumentDescriptor::clone
 
 std::string
-DoubleArgumentDescriptor::describe
+nImO::DoubleArgumentDescriptor::describe
     (void)
 {
     ODL_OBJENTER(); //####
@@ -188,10 +186,10 @@ DoubleArgumentDescriptor::describe
     }
     ODL_OBJEXIT_s(result); //####
     return result;
-} // DoubleArgumentDescriptor::describe
+} // nImO::DoubleArgumentDescriptor::describe
 
 std::string
-DoubleArgumentDescriptor::getDefaultValue
+nImO::DoubleArgumentDescriptor::getDefaultValue
     (void)
 {
     ODL_OBJENTER(); //####
@@ -199,10 +197,10 @@ DoubleArgumentDescriptor::getDefaultValue
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // DoubleArgumentDescriptor::getDefaultValue
+} // nImO::DoubleArgumentDescriptor::getDefaultValue
 
 std::string
-DoubleArgumentDescriptor::getPrintableDefaultValue
+nImO::DoubleArgumentDescriptor::getPrintableDefaultValue
     (void)
 {
     ODL_OBJENTER(); //####
@@ -210,10 +208,10 @@ DoubleArgumentDescriptor::getPrintableDefaultValue
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // DoubleArgumentDescriptor::getPrintableDefaultValue
+} // nImO::DoubleArgumentDescriptor::getPrintableDefaultValue
 
 std::string
-DoubleArgumentDescriptor::getProcessedValue
+nImO::DoubleArgumentDescriptor::getProcessedValue
     (void)
 {
     ODL_OBJENTER(); //####
@@ -221,18 +219,18 @@ DoubleArgumentDescriptor::getProcessedValue
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // DoubleArgumentDescriptor::getProcessedValue
+} // nImO::DoubleArgumentDescriptor::getProcessedValue
 
 nImO::ArgumentTypeTag
-DoubleArgumentDescriptor::getType
+nImO::DoubleArgumentDescriptor::getType
     (void)
     const
 {
     return ArgumentTypeTag::DoubleTypeTag;
-} // DoubleArgumentDescriptor::getType
+} // nImO::DoubleArgumentDescriptor::getType
 
-DoubleArgumentDescriptor &
-DoubleArgumentDescriptor::operator=
+nImO::DoubleArgumentDescriptor &
+nImO::DoubleArgumentDescriptor::operator=
     (CRef(DoubleArgumentDescriptor) other)
 {
     if (this != &other)
@@ -242,10 +240,10 @@ DoubleArgumentDescriptor::operator=
         swap(temp);
     }
     return *this;
-} // DoubleArgumentDescriptor::operator=
+} // nImO::DoubleArgumentDescriptor::operator=
 
-DoubleArgumentDescriptor &
-DoubleArgumentDescriptor::operator=
+nImO::DoubleArgumentDescriptor &
+nImO::DoubleArgumentDescriptor::operator=
     (DoubleArgumentDescriptor &&   other)
     noexcept
 {
@@ -262,10 +260,10 @@ DoubleArgumentDescriptor::operator=
     }
     ODL_OBJEXIT_P(this); //####
     return *this;
-} // DoubleArgumentDescriptor::operator=
+} // nImO::DoubleArgumentDescriptor::operator=
 
-SpBaseArgumentDescriptor
-DoubleArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
+nImO::SpBaseArgumentDescriptor
+nImO::DoubleArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
     (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
@@ -345,20 +343,20 @@ DoubleArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMembe
     }
     ODL_EXIT_P(result.get()); //####
     return result;
-} // DoubleArgumentDescriptor::parseArgString
+} // nImO::DoubleArgumentDescriptor::parseArgString
 
 void
-DoubleArgumentDescriptor::setToDefaultValue
+nImO::DoubleArgumentDescriptor::setToDefaultValue
     (void)
 {
     ODL_OBJENTER(); //####
     _currentValue = _defaultValue;
     ODL_D1(_currentValue); //####
     ODL_OBJEXIT(); //####
-} // DoubleArgumentDescriptor::setToDefaultValue
+} // nImO::DoubleArgumentDescriptor::setToDefaultValue
 
 void
-DoubleArgumentDescriptor::swap
+nImO::DoubleArgumentDescriptor::swap
     (Ref(DoubleArgumentDescriptor)  other)
 {
     ODL_OBJENTER(); //####
@@ -371,10 +369,10 @@ DoubleArgumentDescriptor::swap
     std::swap(_hasMaximumValue, other._hasMaximumValue);
     std::swap(_hasMinimumValue, other._hasMinimumValue);
     ODL_OBJEXIT(); //####
-} // DoubleArgumentDescriptor::swap
+} // nImO::DoubleArgumentDescriptor::swap
 
 std::string
-DoubleArgumentDescriptor::toString
+nImO::DoubleArgumentDescriptor::toString
     (void)
 {
     ODL_OBJENTER(); //####
@@ -392,10 +390,10 @@ DoubleArgumentDescriptor::toString
     result += suffixFields(getDefaultValue());
     ODL_OBJEXIT_s(result); //####
     return result;
-} // DoubleArgumentDescriptor::toString
+} // nImO::DoubleArgumentDescriptor::toString
 
 bool
-DoubleArgumentDescriptor::validate
+nImO::DoubleArgumentDescriptor::validate
     (CRef(std::string)  value)
 {
     ODL_OBJENTER(); //####
@@ -429,7 +427,7 @@ DoubleArgumentDescriptor::validate
     }
     ODL_OBJEXIT_B(isValid()); //####
     return isValid();
-} // DoubleArgumentDescriptor::validate
+} // nImO::DoubleArgumentDescriptor::validate
 
 #if defined(__APPLE__)
 # pragma mark Global functions

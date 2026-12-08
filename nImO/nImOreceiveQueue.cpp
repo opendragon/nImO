@@ -92,6 +92,9 @@ nImO::ReceiveQueue::addRawBytesAsMessage
      CRef(std::string)  receivedAsString)
 {
     ODL_OBJENTER(); //####
+    ODL_I3(tag, senderAddress, senderPort); //####
+    ODL_S1s(receivedAsString); //####
+ODL_B2(_stop, gKeepRunning);//!!!!
     if ((! _stop) && gKeepRunning)
     {
         ByteVector  inBytes;
@@ -114,6 +117,18 @@ nImO::ReceiveQueue::addRawBytesAsMessage
             _receivedCondition.notify_one();
         }
     }
+    ODL_OBJEXIT(); //####
+} // nImO::ReceiveQueue::addRawBytesAsMessage
+
+void
+nImO::ReceiveQueue::addRawBytesAsMessage
+    (const int          tag,
+     CRef(std::string)  receivedAsString)
+{
+    ODL_OBJENTER(); //####
+    ODL_I1(tag); //####
+    ODL_S1s(receivedAsString); //####
+    addRawBytesAsMessage(tag, 0, 0, receivedAsString);
     ODL_OBJEXIT(); //####
 } // nImO::ReceiveQueue::addRawBytesAsMessage
 
@@ -144,6 +159,9 @@ nImO::ReceiveQueue::getNextMessage
     return nextMessage;
 } // nImO::ReceiveQueue::getNextMessage
 
+#include <odlDisable.h>
+#include <odlInclude.h>
+
 bool
 nImO::ReceiveQueue::hasMessage
     (void)
@@ -169,6 +187,7 @@ nImO::ReceiveQueue::stop
 {
     ODL_OBJENTER(); //####
     _stop = true;
+    ODL_B1(_stop); //####
     {
         std::lock_guard<std::mutex>  lock{_receivedLock};
 

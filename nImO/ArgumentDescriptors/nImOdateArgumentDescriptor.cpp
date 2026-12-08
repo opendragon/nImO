@@ -62,8 +62,6 @@
 # pragma mark Namespace references
 #endif // defined(__APPLE__)
 
-using namespace nImO;
-
 #if defined(__APPLE__)
 # pragma mark Private structures, constants and variables
 #endif // defined(__APPLE__)
@@ -84,7 +82,7 @@ using namespace nImO;
 # pragma mark Constructors and Destructors
 #endif // defined(__APPLE__)
 
-DateArgumentDescriptor::DateArgumentDescriptor
+nImO::DateArgumentDescriptor::DateArgumentDescriptor
     (CRef(std::string)  argName,
      CRef(std::string)  argDescription,
      const ArgumentMode argMode,
@@ -97,18 +95,18 @@ DateArgumentDescriptor::DateArgumentDescriptor
     setValidity(setDefaultValue(defaultValue));
     ODL_B1(isValid()); //####
     ODL_EXIT_P(this); //####
-} // DateArgumentDescriptor::DateArgumentDescriptor
+} // nImO::DateArgumentDescriptor::DateArgumentDescriptor
 
-DateArgumentDescriptor::DateArgumentDescriptor
+nImO::DateArgumentDescriptor::DateArgumentDescriptor
     (CRef(DateArgumentDescriptor)   other) :
         inherited{other}, _currentValue(other._currentValue), _defaultValue{other._defaultValue}
 {
     ODL_ENTER(); //####
     ODL_P1(&other); //####
     ODL_EXIT_P(this); //####
-} // DateArgumentDescriptor::DateArgumentDescriptor
+} // nImO::DateArgumentDescriptor::DateArgumentDescriptor
 
-DateArgumentDescriptor::DateArgumentDescriptor
+nImO::DateArgumentDescriptor::DateArgumentDescriptor
     (DateArgumentDescriptor &&   other)
     noexcept :
         inherited{std::move(other)}, _currentValue{std::exchange(other._currentValue, 0)},
@@ -117,14 +115,14 @@ DateArgumentDescriptor::DateArgumentDescriptor
     ODL_ENTER(); //####
     ODL_P1(&other); //####
     ODL_EXIT_P(this); //####
-} // DateArgumentDescriptor::DateArgumentDescriptor
+} // nImO::DateArgumentDescriptor::DateArgumentDescriptor
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
 #endif // defined(__APPLE__)
 
 void
-DateArgumentDescriptor::addFieldsToMap
+nImO::DateArgumentDescriptor::addFieldsToMap
     (SpMap  theMap)
 {
     ODL_OBJENTER(); //####
@@ -132,10 +130,10 @@ DateArgumentDescriptor::addFieldsToMap
     inherited::addFieldsToMap(theMap);
     theMap->addValue(std::make_shared<String>(kDefaultParameterKey), std::make_shared<String>(getDefaultValue()));
     ODL_OBJEXIT(); //####
-} // DateArgumentDescriptor::addFieldsToMap
+} // nImO::DateArgumentDescriptor::addFieldsToMap
 
-UpBaseArgumentDescriptor
-DateArgumentDescriptor::clone
+nImO::UpBaseArgumentDescriptor
+nImO::DateArgumentDescriptor::clone
     (void)
     const
 {
@@ -144,10 +142,10 @@ DateArgumentDescriptor::clone
 
     ODL_OBJEXIT_P(result.get());
     return result;
-} // DateArgumentDescriptor::clone
+} // nImO::DateArgumentDescriptor::clone
 
 std::string
-DateArgumentDescriptor::describe
+nImO::DateArgumentDescriptor::describe
     (void)
 {
     ODL_OBJENTER(); //####
@@ -156,10 +154,10 @@ DateArgumentDescriptor::describe
     result += ", a date "s;
     ODL_OBJEXIT_s(result); //####
     return result;
-} // DateArgumentDescriptor::describe
+} // nImO::DateArgumentDescriptor::describe
 
 std::string
-DateArgumentDescriptor::getDefaultValue
+nImO::DateArgumentDescriptor::getDefaultValue
     (void)
 {
     ODL_OBJENTER(); //####
@@ -167,10 +165,10 @@ DateArgumentDescriptor::getDefaultValue
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // DateArgumentDescriptor::getDefaultValue
+} // nImO::DateArgumentDescriptor::getDefaultValue
 
 std::string
-DateArgumentDescriptor::getPrintableDefaultValue
+nImO::DateArgumentDescriptor::getPrintableDefaultValue
     (void)
 {
     ODL_OBJENTER(); //####
@@ -178,10 +176,10 @@ DateArgumentDescriptor::getPrintableDefaultValue
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // DateArgumentDescriptor::getPrintableDefaultValue
+} // nImO::DateArgumentDescriptor::getPrintableDefaultValue
 
 std::string
-DateArgumentDescriptor::getProcessedValue
+nImO::DateArgumentDescriptor::getProcessedValue
     (void)
 {
     ODL_OBJENTER(); //####
@@ -189,18 +187,18 @@ DateArgumentDescriptor::getProcessedValue
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // DateArgumentDescriptor::getProcessedValue
+} // nImO::DateArgumentDescriptor::getProcessedValue
 
 nImO::ArgumentTypeTag
-DateArgumentDescriptor::getType
+nImO::DateArgumentDescriptor::getType
     (void)
     const
 {
     return ArgumentTypeTag::DateTypeTag;
-} // DateArgumentDescriptor::getType
+} // nImO::DateArgumentDescriptor::getType
 
-DateArgumentDescriptor &
-DateArgumentDescriptor::operator=
+nImO::DateArgumentDescriptor &
+nImO::DateArgumentDescriptor::operator=
     (CRef(DateArgumentDescriptor)   other)
 {
     if (this != &other)
@@ -210,10 +208,10 @@ DateArgumentDescriptor::operator=
         swap(temp);
     }
     return *this;
-} // DateArgumentDescriptor::operator=
+} // nImO::DateArgumentDescriptor::operator=
 
-DateArgumentDescriptor &
-DateArgumentDescriptor::operator=
+nImO::DateArgumentDescriptor &
+nImO::DateArgumentDescriptor::operator=
     (DateArgumentDescriptor &&   other)
     noexcept
 {
@@ -226,10 +224,10 @@ DateArgumentDescriptor::operator=
     }
     ODL_OBJEXIT_P(this); //####
     return *this;
-} // DateArgumentDescriptor::operator=
+} // nImO::DateArgumentDescriptor::operator=
 
-SpBaseArgumentDescriptor
-DateArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
+nImO::SpBaseArgumentDescriptor
+nImO::DateArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
     (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
@@ -255,10 +253,10 @@ DateArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
     }
     ODL_EXIT_P(result.get()); //####
     return result;
-} // DateArgumentDescriptor::parseArgString
+} // nImO::DateArgumentDescriptor::parseArgString
 
 bool
-DateArgumentDescriptor::setCurrentValue
+nImO::DateArgumentDescriptor::setCurrentValue
     (CRef(std::string)  newValue)
 {
     ODL_OBJENTER(); //####
@@ -273,10 +271,10 @@ DateArgumentDescriptor::setCurrentValue
     }
     ODL_OBJEXIT_B(okSoFar); //####
     return okSoFar;
-} // DateArgumentDescriptor::setCurrentValue
+} // nImO::DateArgumentDescriptor::setCurrentValue
 
 bool
-DateArgumentDescriptor::setDefaultValue
+nImO::DateArgumentDescriptor::setDefaultValue
     (CRef(std::string)  newValue)
 {
     ODL_OBJENTER(); //####
@@ -291,20 +289,20 @@ DateArgumentDescriptor::setDefaultValue
     }
     ODL_OBJEXIT_B(okSoFar); //####
     return okSoFar;
-} // DateArgumentDescriptor::setDefaultValue
+} // nImO::DateArgumentDescriptor::setDefaultValue
 
 void
-DateArgumentDescriptor::setToDefaultValue
+nImO::DateArgumentDescriptor::setToDefaultValue
     (void)
 {
     ODL_OBJENTER(); //####
     _currentValue = _defaultValue;
     ODL_I1(_currentValue); //####
     ODL_OBJEXIT(); //####
-} // DateArgumentDescriptor::setToDefaultValue
+} // nImO::DateArgumentDescriptor::setToDefaultValue
 
 void
-DateArgumentDescriptor::swap
+nImO::DateArgumentDescriptor::swap
     (Ref(DateArgumentDescriptor)    other)
 {
     ODL_OBJENTER(); //####
@@ -312,10 +310,10 @@ DateArgumentDescriptor::swap
     inherited::swap(other);
     std::swap(_currentValue, other._currentValue);
     ODL_OBJEXIT(); //####
-} // DateArgumentDescriptor::swap
+} // nImO::DateArgumentDescriptor::swap
 
 std::string
-DateArgumentDescriptor::toString
+nImO::DateArgumentDescriptor::toString
     (void)
 {
     ODL_OBJENTER(); //####
@@ -323,10 +321,10 @@ DateArgumentDescriptor::toString
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // DateArgumentDescriptor::toString
+} // nImO::DateArgumentDescriptor::toString
 
 bool
-DateArgumentDescriptor::validate
+nImO::DateArgumentDescriptor::validate
     (CRef(std::string)  value)
 {
     ODL_OBJENTER(); //####
@@ -342,7 +340,7 @@ DateArgumentDescriptor::validate
     }
     ODL_OBJEXIT_B(isValid()); //####
     return isValid();
-} // DateArgumentDescriptor::validate
+} // nImO::DateArgumentDescriptor::validate
 
 #if defined(__APPLE__)
 # pragma mark Global functions

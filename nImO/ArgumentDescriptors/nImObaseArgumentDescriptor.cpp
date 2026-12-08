@@ -77,8 +77,6 @@
 # pragma mark Namespace references
 #endif // defined(__APPLE__)
 
-using namespace nImO;
-
 #if defined(__APPLE__)
 # pragma mark Private structures, constants and variables
 #endif // defined(__APPLE__)
@@ -99,7 +97,7 @@ using namespace nImO;
 # pragma mark Constructors and Destructors
 #endif // defined(__APPLE__)
 
-BaseArgumentDescriptor::BaseArgumentDescriptor
+nImO::BaseArgumentDescriptor::BaseArgumentDescriptor
     (CRef(std::string)  argName,
      CRef(std::string)  argDescription,
      const ArgumentMode argMode) :
@@ -109,9 +107,9 @@ BaseArgumentDescriptor::BaseArgumentDescriptor
     ODL_S2s(argName, argDescription); //####
     ODL_I1(argMode); //####
     ODL_EXIT_P(this); //####
-} // BaseArgumentDescriptor::BaseArgumentDescriptor
+} // nImO::BaseArgumentDescriptor::BaseArgumentDescriptor
 
-BaseArgumentDescriptor::BaseArgumentDescriptor
+nImO::BaseArgumentDescriptor::BaseArgumentDescriptor
     (CRef(BaseArgumentDescriptor)   other) :
         _argDescription{other._argDescription}, _argMode{other._argMode}, _argName{other._argName},
         _valid{other._valid}, _wasSeen{other._wasSeen}
@@ -119,9 +117,9 @@ BaseArgumentDescriptor::BaseArgumentDescriptor
     ODL_ENTER(); //####
     ODL_P1(&other); //####
     ODL_EXIT_P(this); //####
-} // BaseArgumentDescriptor::BaseArgumentDescriptor
+} // nImO::BaseArgumentDescriptor::BaseArgumentDescriptor
 
-BaseArgumentDescriptor::BaseArgumentDescriptor
+nImO::BaseArgumentDescriptor::BaseArgumentDescriptor
     (BaseArgumentDescriptor &&  other)
     noexcept :
         _argDescription{std::move(other._argDescription)}, _argMode{std::exchange(other._argMode, ArgumentMode::Unknown)},
@@ -130,21 +128,21 @@ BaseArgumentDescriptor::BaseArgumentDescriptor
     ODL_ENTER(); //####
     ODL_P1(&other); //####
     ODL_EXIT_P(this); //####
-} // BaseArgumentDescriptor::BaseArgumentDescriptor
+} // nImO::BaseArgumentDescriptor::BaseArgumentDescriptor
 
-BaseArgumentDescriptor::~BaseArgumentDescriptor
+nImO::BaseArgumentDescriptor::~BaseArgumentDescriptor
     (void)
 {
     ODL_OBJENTER(); //####
     ODL_OBJEXIT(); //####
-} // BaseArgumentDescriptor::~BaseArgumentDescriptor
+} // nImO::BaseArgumentDescriptor::~BaseArgumentDescriptor
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
 #endif // defined(__APPLE__)
 
 void
-BaseArgumentDescriptor::addFieldsToMap
+nImO::BaseArgumentDescriptor::addFieldsToMap
     (SpMap  theMap)
 {
     ODL_OBJENTER(); //####
@@ -155,10 +153,10 @@ BaseArgumentDescriptor::addFieldsToMap
     theMap->addValue(std::make_shared<String>(kTypeParameterKey), std::make_shared<String>(toUType(getType())));
     theMap->addValue(std::make_shared<String>(kCurrentValueParameterKey), std::make_shared<String>(getProcessedValue()));
     ODL_OBJEXIT(); //####
-} // BaseArgumentDescriptor::addFieldsToMap
+} // nImO::BaseArgumentDescriptor::addFieldsToMap
 
 std::string
-BaseArgumentDescriptor::describe
+nImO::BaseArgumentDescriptor::describe
     (void)
 {
     ODL_OBJENTER(); //####
@@ -182,10 +180,10 @@ BaseArgumentDescriptor::describe
     result += ": "s + _argDescription;
     ODL_OBJEXIT_s(result); //####
     return result;
-} // BaseArgumentDescriptor::describe
+} // nImO::BaseArgumentDescriptor::describe
 
 char
-BaseArgumentDescriptor::identifyDelimiter
+nImO::BaseArgumentDescriptor::identifyDelimiter
     (CRef(std::string)  valueToCheck)
 {
     ODL_ENTER(); //####
@@ -208,20 +206,20 @@ BaseArgumentDescriptor::identifyDelimiter
     }
     ODL_EXIT_C(charToUse); //####
     return charToUse;
-} // BaseArgumentDescriptor::identifyDelimiter
+} // nImO::BaseArgumentDescriptor::identifyDelimiter
 
 bool
-BaseArgumentDescriptor::isExtra
+nImO::BaseArgumentDescriptor::isExtra
     (void)
     const
 {
     ODL_OBJENTER(); //####
     ODL_OBJEXIT_B(false); //####
     return false;
-} // BaseArgumentDescriptor::isExtra
+} // nImO::BaseArgumentDescriptor::isExtra
 
 bool
-BaseArgumentDescriptor::isForFiles
+nImO::BaseArgumentDescriptor::isForFiles
     (Ref(bool)  isForOutput)
     const
 {
@@ -230,20 +228,20 @@ BaseArgumentDescriptor::isForFiles
     isForOutput = false;
     ODL_OBJEXIT_B(false); //####
     return false;
-} // BaseArgumentDescriptor::isForFiles
+} // nImO::BaseArgumentDescriptor::isForFiles
 
 bool
-BaseArgumentDescriptor::isLogical
+nImO::BaseArgumentDescriptor::isLogical
     (void)
     const
 {
     ODL_OBJENTER(); //####
     ODL_OBJEXIT_B(false); //####
     return false;
-} // BaseArgumentDescriptor::isLogical
+} // nImO::BaseArgumentDescriptor::isLogical
 
 nImO::ArgumentMode
-BaseArgumentDescriptor::modeFromString
+nImO::BaseArgumentDescriptor::modeFromString
     (CRef(std::string)  modeString)
 {
     ODL_ENTER(); //####
@@ -262,10 +260,10 @@ BaseArgumentDescriptor::modeFromString
     }
     ODL_EXIT_I(StaticCast(int, result)); //####
     return result;
-} // BaseArgumentDescriptor::modeFromString
+} // nImO::BaseArgumentDescriptor::modeFromString
 
-BaseArgumentDescriptor &
-BaseArgumentDescriptor::operator=
+nImO::BaseArgumentDescriptor &
+nImO::BaseArgumentDescriptor::operator=
     (CRef(BaseArgumentDescriptor)   other)
 {
     ODL_OBJENTER(); //####
@@ -280,10 +278,10 @@ BaseArgumentDescriptor::operator=
     }
     ODL_OBJEXIT_P(this); //####
     return *this;
-} // BaseArgumentDescriptor::operator=
+} // nImO::BaseArgumentDescriptor::operator=
 
-BaseArgumentDescriptor &
-BaseArgumentDescriptor::operator=
+nImO::BaseArgumentDescriptor &
+nImO::BaseArgumentDescriptor::operator=
     (BaseArgumentDescriptor &&   other)
     noexcept
 {
@@ -299,10 +297,10 @@ BaseArgumentDescriptor::operator=
     }
     ODL_OBJEXIT_P(this); //####
     return *this;
-} // BaseArgumentDescriptor::operator=
+} // nImO::BaseArgumentDescriptor::operator=
 
 bool
-BaseArgumentDescriptor::partitionString
+nImO::BaseArgumentDescriptor::partitionString
     (CRef(std::string)      inString,
      const ArgumentTypeTag  expectedTag,
      const size_t           indexOfDefaultValue,
@@ -419,10 +417,10 @@ BaseArgumentDescriptor::partitionString
     }
     ODL_EXIT_B(okSoFar); //####
     return okSoFar;
-} // BaseArgumentDescriptor::partitionString
+} // nImO::BaseArgumentDescriptor::partitionString
 
 std::string
-BaseArgumentDescriptor::prefixFields
+nImO::BaseArgumentDescriptor::prefixFields
     (const ArgumentTypeTag  tagForField)
     const
 {
@@ -432,20 +430,20 @@ BaseArgumentDescriptor::prefixFields
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // BaseArgumentDescriptor::prefixFields
+} // nImO::BaseArgumentDescriptor::prefixFields
 
 void
-BaseArgumentDescriptor::setValidity
+nImO::BaseArgumentDescriptor::setValidity
     (const bool isValid)
 {
     ODL_OBJENTER(); //####
     ODL_B1(isValid); //####
     _valid = isValid;
     ODL_OBJEXIT(); //####
-} // BaseArgumentDescriptor::setValidity
+} // nImO::BaseArgumentDescriptor::setValidity
 
 std::string
-BaseArgumentDescriptor::suffixFields
+nImO::BaseArgumentDescriptor::suffixFields
     (CRef(std::string)  defaultToUse)
 {
     ODL_OBJENTER(); //####
@@ -455,10 +453,10 @@ BaseArgumentDescriptor::suffixFields
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // BaseArgumentDescriptor::suffixFields
+} // nImO::BaseArgumentDescriptor::suffixFields
 
 void
-BaseArgumentDescriptor::swap
+nImO::BaseArgumentDescriptor::swap
     (Ref(BaseArgumentDescriptor)    other)
 {
     ODL_OBJENTER(); //####
@@ -468,7 +466,7 @@ BaseArgumentDescriptor::swap
     std::swap(_argName, other._argName);
     std::swap(_argMode, other._argMode);
     ODL_OBJEXIT(); //####
-} // BaseArgumentDescriptor::swap
+} // nImO::BaseArgumentDescriptor::swap
 
 #if defined(__APPLE__)
 # pragma mark Global functions
@@ -720,7 +718,7 @@ nImO::CombineArguments
     return result;
 } // nImO::CombineArguments
 
-SpBaseArgumentDescriptor
+nImO::SpBaseArgumentDescriptor
 nImO::ConvertStringToDescriptor
     (CRef(std::string)  inString)
 {
@@ -971,6 +969,7 @@ nImO::PromptForValues
                         {
                             std::cout << "An empty optional value has been entered.\n"
                                             "The remaining arguments will be set to their defaults.\n";
+                            std::cout.flush();
                         }
                         if (! anArg->validate(inputLine))
                         {
@@ -994,6 +993,7 @@ nImO::PromptForValues
                 if (! anArg->validate(inputLine))
                 {
                     std::cout << "The value supplied does not meet the criteria for the parameter.\n";
+                    std::cout.flush();
                     result = false;
                 }
             }

@@ -65,8 +65,6 @@
 # pragma mark Namespace references
 #endif // defined(__APPLE__)
 
-using namespace nImO;
-
 #if defined(__APPLE__)
 # pragma mark Private structures, constants and variables
 #endif // defined(__APPLE__)
@@ -87,7 +85,7 @@ using namespace nImO;
 # pragma mark Constructors and Destructors
 #endif // defined(__APPLE__)
 
-StringsArgumentDescriptor::StringsArgumentDescriptor
+nImO::StringsArgumentDescriptor::StringsArgumentDescriptor
     (CRef(std::string)  argName,
      CRef(std::string)  argDescription,
      const ArgumentMode argMode,
@@ -111,9 +109,9 @@ StringsArgumentDescriptor::StringsArgumentDescriptor
         _allowedValues = allowedValues;
     }
     ODL_EXIT_P(this); //####
-} // StringsArgumentDescriptor::StringsArgumentDescriptor
+} // nImO::StringsArgumentDescriptor::StringsArgumentDescriptor
 
-StringsArgumentDescriptor::StringsArgumentDescriptor
+nImO::StringsArgumentDescriptor::StringsArgumentDescriptor
     (CRef(StringsArgumentDescriptor)    other) :
         inherited{other}, _allowedValues{other._allowedValues}, _caseInsensitive{other._caseInsensitive}, _currentValue{other._currentValue},
         _defaultValue{other._defaultValue}
@@ -121,9 +119,9 @@ StringsArgumentDescriptor::StringsArgumentDescriptor
     ODL_ENTER(); //####
     ODL_P1(&other); //####
     ODL_EXIT_P(this); //####
-} // StringsArgumentDescriptor::StringsArgumentDescriptor
+} // nImO::StringsArgumentDescriptor::StringsArgumentDescriptor
 
-StringsArgumentDescriptor::StringsArgumentDescriptor
+nImO::StringsArgumentDescriptor::StringsArgumentDescriptor
     (StringsArgumentDescriptor &&   other)
     noexcept :
         inherited{std::move(other)}, _allowedValues{std::move(other._allowedValues)}, _caseInsensitive{std::exchange(other._caseInsensitive, false)},
@@ -132,14 +130,14 @@ StringsArgumentDescriptor::StringsArgumentDescriptor
     ODL_ENTER(); //####
     ODL_P1(&other); //####
     ODL_EXIT_P(this); //####
-} // StringsArgumentDescriptor::StringsArgumentDescriptor
+} // nImO::StringsArgumentDescriptor::StringsArgumentDescriptor
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
 #endif // defined(__APPLE__)
 
 void
-StringsArgumentDescriptor::addFieldsToMap
+nImO::StringsArgumentDescriptor::addFieldsToMap
     (SpMap  theMap)
 {
     ODL_OBJENTER(); //####
@@ -154,10 +152,10 @@ StringsArgumentDescriptor::addFieldsToMap
     }
     theMap->addValue(std::make_shared<String>(kAllowedValuesParameterKey), allowed);
     ODL_OBJEXIT(); //####
-} // StringsArgumentDescriptor::addFieldsToMap
+} // nImO::StringsArgumentDescriptor::addFieldsToMap
 
-UpBaseArgumentDescriptor
-StringsArgumentDescriptor::clone
+nImO::UpBaseArgumentDescriptor
+nImO::StringsArgumentDescriptor::clone
     (void)
     const
 {
@@ -166,10 +164,10 @@ StringsArgumentDescriptor::clone
 
     ODL_OBJEXIT_P(result.get());
     return result;
-} // StringsArgumentDescriptor::clone
+} // nImO::StringsArgumentDescriptor::clone
 
 std::string
-StringsArgumentDescriptor::describe
+nImO::StringsArgumentDescriptor::describe
     (void)
 {
     ODL_OBJENTER(); //####
@@ -192,10 +190,10 @@ StringsArgumentDescriptor::describe
     result += " } of strings"s;
     ODL_OBJEXIT_s(result); //####
     return result;
-} // StringsArgumentDescriptor::describe
+} // nImO::StringsArgumentDescriptor::describe
 
 std::string
-StringsArgumentDescriptor::getDefaultValue
+nImO::StringsArgumentDescriptor::getDefaultValue
     (void)
 {
     ODL_OBJENTER(); //####
@@ -203,10 +201,10 @@ StringsArgumentDescriptor::getDefaultValue
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // StringsArgumentDescriptor::getDefaultValue
+} // nImO::StringsArgumentDescriptor::getDefaultValue
 
 std::string
-StringsArgumentDescriptor::getPrintableDefaultValue
+nImO::StringsArgumentDescriptor::getPrintableDefaultValue
     (void)
 {
     ODL_OBJENTER(); //####
@@ -214,27 +212,27 @@ StringsArgumentDescriptor::getPrintableDefaultValue
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // StringsArgumentDescriptor::getPrintableDefaultValue
+} // nImO::StringsArgumentDescriptor::getPrintableDefaultValue
 
 std::string
-StringsArgumentDescriptor::getProcessedValue
+nImO::StringsArgumentDescriptor::getProcessedValue
     (void)
 {
     ODL_OBJENTER(); //####
     ODL_OBJEXIT_s(_currentValue); //####
     return _currentValue;
-} // StringsArgumentDescriptor::getProcessedValue
+} // nImO::StringsArgumentDescriptor::getProcessedValue
 
 nImO::ArgumentTypeTag
-StringsArgumentDescriptor::getType
+nImO::StringsArgumentDescriptor::getType
     (void)
     const
 {
     return ArgumentTypeTag::StringsTypeTag;
-} // StringsArgumentDescriptor::getType
+} // nImO::StringsArgumentDescriptor::getType
 
-StringsArgumentDescriptor &
-StringsArgumentDescriptor::operator=
+nImO::StringsArgumentDescriptor &
+nImO::StringsArgumentDescriptor::operator=
     (CRef(StringsArgumentDescriptor)    other)
 {
     ODL_OBJENTER(); //####
@@ -247,10 +245,10 @@ StringsArgumentDescriptor::operator=
     }
     ODL_OBJEXIT_P(this); //####
     return *this;
-} // StringsArgumentDescriptor::operator=
+} // nImO::StringsArgumentDescriptor::operator=
 
-StringsArgumentDescriptor &
-StringsArgumentDescriptor::operator=
+nImO::StringsArgumentDescriptor &
+nImO::StringsArgumentDescriptor::operator=
     (StringsArgumentDescriptor &&   other)
     noexcept
 {
@@ -266,10 +264,10 @@ StringsArgumentDescriptor::operator=
     }
     ODL_OBJEXIT_P(this); //####
     return *this;
-} // StringsArgumentDescriptor::operator=
+} // nImO::StringsArgumentDescriptor::operator=
 
-SpBaseArgumentDescriptor
-StringsArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
+nImO::SpBaseArgumentDescriptor
+nImO::StringsArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
     (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
@@ -319,20 +317,20 @@ StringsArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMemb
     }
     ODL_EXIT_P(result.get()); //####
     return result;
-} // StringsArgumentDescriptor::parseArgString
+} // nImO::StringsArgumentDescriptor::parseArgString
 
 void
-StringsArgumentDescriptor::setToDefaultValue
+nImO::StringsArgumentDescriptor::setToDefaultValue
     (void)
 {
     ODL_OBJENTER(); //####
     _currentValue = _defaultValue;
     ODL_S1s(_currentValue); //####
     ODL_OBJEXIT(); //####
-} // StringsArgumentDescriptor::setToDefaultValue
+} // nImO::StringsArgumentDescriptor::setToDefaultValue
 
 void
-StringsArgumentDescriptor::swap
+nImO::StringsArgumentDescriptor::swap
     (Ref(StringsArgumentDescriptor) other)
 {
     ODL_OBJENTER(); //####
@@ -343,10 +341,10 @@ StringsArgumentDescriptor::swap
     std::swap(_defaultValue, other._defaultValue);
     std::swap(_allowedValues, other._allowedValues);
     ODL_OBJEXIT(); //####
-} // StringsArgumentDescriptor::swap
+} // nImO::StringsArgumentDescriptor::swap
 
 std::string
-StringsArgumentDescriptor::toString
+nImO::StringsArgumentDescriptor::toString
     (void)
 {
     ODL_OBJENTER(); //####
@@ -371,10 +369,10 @@ StringsArgumentDescriptor::toString
     result += delim + suffixFields(_defaultValue);
     ODL_OBJEXIT_s(result); //####
     return result;
-} // StringsArgumentDescriptor::toString
+} // nImO::StringsArgumentDescriptor::toString
 
 bool
-StringsArgumentDescriptor::validate
+nImO::StringsArgumentDescriptor::validate
     (CRef(std::string)  value)
 {
     ODL_OBJENTER(); //####
@@ -395,7 +393,7 @@ StringsArgumentDescriptor::validate
     }
     ODL_OBJEXIT_B(isValid()); //####
     return isValid();
-} // StringsArgumentDescriptor::validate
+} // nImO::StringsArgumentDescriptor::validate
 
 #if defined(__APPLE__)
 # pragma mark Global functions

@@ -66,8 +66,6 @@
 # pragma mark Namespace references
 #endif // defined(__APPLE__)
 
-using namespace nImO;
-
 #if defined(__APPLE__)
 # pragma mark Private structures, constants and variables
 #endif // defined(__APPLE__)
@@ -452,6 +450,7 @@ nImO::ProcessStandardOptions
             }
         }
     }
+    std::cout.flush();
     ODL_EXIT_B(keepGoing); //####
     return keepGoing;
 } // nImO::ProcessStandardOptions

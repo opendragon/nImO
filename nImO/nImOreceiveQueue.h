@@ -93,13 +93,10 @@ namespace nImO
             /*! @brief Convert raw bytes to a message and add to the queue.
              @param[in] tag The input channel index.
              @param[in] receivedAsString The raw data as a string. */
-            inline void
+            void
             addRawBytesAsMessage
                 (const int          tag,
-                 CRef(std::string)  receivedAsString)
-            {
-                addRawBytesAsMessage(tag, 0, 0, receivedAsString);
-            }
+                 CRef(std::string)  receivedAsString);
 
             /*! @brief Return the next available message in the queue if there is one.
              @return The next available message or an empty pointer if the queue is being stopped. */

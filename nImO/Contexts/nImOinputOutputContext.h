@@ -180,7 +180,7 @@ namespace nImO
             /*! @brief Get an input channel.
              @param[in] index The index of the channel.
              @return The input channel with the provided index. */
-            SpInChannel
+            inline SpInChannel
             getInputChannel
                 (const size_t   index)
                 const
@@ -207,14 +207,11 @@ namespace nImO
              @return The next available message or an empty pointer if the queue is being stopped. */
             SpReceivedData
             getNextMessage
-                (void)
-            {
-                return _receiveQueue.getNextMessage();
-            }
+                (void);
 
             /*! @brief Return the number of input channels.
              @return The number of input channels. */
-            int64_t
+            inline int64_t
             getNumberOfInputChannels
                 (void)
                 const
@@ -224,7 +221,7 @@ namespace nImO
 
             /*! @brief Return the number of output channels.
              @return The number of output channels. */
-            int64_t
+            inline int64_t
             getNumberOfOutputChannels
                 (void)
                 const
@@ -235,7 +232,7 @@ namespace nImO
             /*! @brief Get an output channel.
              @param[in] index The index of the channel.
              @return The output channel with the provided index. */
-            SpOutChannel
+            inline SpOutChannel
             getOutputChannel
                 (const size_t   index)
                 const
@@ -260,11 +257,11 @@ namespace nImO
 
             /*! @brief Return @c true if there is a message in the queue.
              @return @c true if there is a message in the queue. */
-            bool
+            inline bool
             hasMessage
                 (void)
             {
-                return _receiveQueue.hasMessage();
+                return _inputQueue.hasMessage();
             }
 
             /*! @brief Return the behaviour to apply when an input channel is inactive.
@@ -353,6 +350,9 @@ namespace nImO
             /*@ @brief The input channels for the service. */
             InChannelVector _inputChannelVector;
 
+            /*! @brief The sequence of received messages. */
+            ReceiveQueue    _inputQueue;
+
             /*! @brief The maximum number of input channels allowed. */
             int64_t _maxInputChannels{0};
 
@@ -380,9 +380,9 @@ namespace nImO
         (SpInputOutputContext   context,
          Ref(DescriptorVector)  argumentList,
          const bool             dontWait = false,
-         CRef(VoidLambda)     stopCallback = kDoNothingVoidCallback,
-         Ptr(CallbackFunction)  addInputChannelCallback = nullptr,
-         Ptr(CallbackFunction)  addOutputChannelCallback = nullptr);
+         Ptr(CallbackWithVoid)  stopCallback = nullptr,
+         Ptr(CallbackWithVoid)  addInputChannelCallback = nullptr,
+         Ptr(CallbackWithVoid)  addOutputChannelCallback = nullptr);
 
     /*! @brief The standard name for only using active input connections. */
     extern const std::string    kMissingModeIgnore;

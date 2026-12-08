@@ -1,14 +1,14 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  File:       nImO/nImOcallbackFunction.cpp
+//  File:       nImO/nImOcallbackWithBool.h
 //
 //  Project:    nImO
 //
-//  Contains:   The class definition for nImO handling callbacks.
+//  Contains:   The class declaration for nImO handling callbacks that have a bool argument.
 //
 //  Written by: Norman Jaffe
 //
-//  Copyright:  (c) 2024 by OpenDragon.
+//  Copyright:  (c) 2026 by OpenDragon.
 //
 //              All rights reserved. Redistribution and use in source and binary forms, with or
 //              without modification, are permitted provided that the following conditions are met:
@@ -32,54 +32,75 @@
 //              ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
 //              DAMAGE.
 //
-//  Created:    2024-01-11
+//  Created:    2026-12-08
 //
 //--------------------------------------------------------------------------------------------------
 
-#include <nImOcallbackFunction.h>
+#if (! defined(nImOcallbackWithBool_H_))
+# define nImOcallbackWithBool_H_ /* Header guard */
 
-//#include <odlEnable.h>
-#include <odlInclude.h>
+# include <nImObaseCallback.h>
 
-#if defined(__APPLE__)
-# pragma clang diagnostic push
-# pragma clang diagnostic ignored "-Wunknown-pragmas"
-# pragma clang diagnostic ignored "-Wdocumentation-unknown-command"
-#endif // defined(__APPLE__)
+# if defined(__APPLE__)
+#  pragma clang diagnostic push
+#  pragma clang diagnostic ignored "-Wunknown-pragmas"
+#  pragma clang diagnostic ignored "-Wdocumentation-unknown-command"
+# endif // defined(__APPLE__)
 /*! @file
- @brief The class definition for %nImO callbacks. */
-#if defined(__APPLE__)
-# pragma clang diagnostic pop
-#endif // defined(__APPLE__)
+ @brief The class declaration for %nImO callbacks that have a bool argument. */
+# if defined(__APPLE__)
+#  pragma clang diagnostic pop
+# endif // defined(__APPLE__)
 
-#if defined(__APPLE__)
-# pragma mark Namespace references
-#endif // defined(__APPLE__)
+namespace nImO
+{
+    /*! @brief A class to provide values that are used to handling callbacks that have a bool argument. */
+    class CallbackWithBool : public nImO::BaseCallback
+    {
 
-#if defined(__APPLE__)
-# pragma mark Private structures, constants and variables
-#endif // defined(__APPLE__)
+        public :
+            // Public type definitions.
 
-#if defined(__APPLE__)
-# pragma mark Global constants and variables
-#endif // defined(__APPLE__)
+        protected :
+            // Protected type definitions.
 
-#if defined(__APPLE__)
-# pragma mark Local functions
-#endif // defined(__APPLE__)
+        private :
+            // Private type definitions.
 
-#if defined(__APPLE__)
-# pragma mark Class methods
-#endif // defined(__APPLE__)
+            /*! @brief The class that this class is derived from. */
+            using inherited = BaseCallback;
 
-#if defined(__APPLE__)
-# pragma mark Constructors and Destructors
-#endif // defined(__APPLE__)
+        public :
+            // Public methods.
 
-#if defined(__APPLE__)
-# pragma mark Actions and Accessors
-#endif // defined(__APPLE__)
+            /*! @brief Process the callback.
+             @param[in] arg The value to pass to the callback.
+             @return @c true on success. */
+            virtual bool
+            operator()
+                (const bool arg) = 0;
 
-#if defined(__APPLE__)
-# pragma mark Global functions
-#endif // defined(__APPLE__)
+        protected :
+            // Protected methods.
+
+            /*! @brief The constructor. */
+            CallbackWithBool
+                (void) = default;
+
+        private :
+            // Private methods.
+
+        public :
+            // Public fields.
+
+        protected :
+            // Protected fields.
+
+        private :
+            // Private fields.
+
+    }; // CallbackWithBool
+
+} // nImO
+
+#endif // not defined(nImOcallbackWithVoid_H_)

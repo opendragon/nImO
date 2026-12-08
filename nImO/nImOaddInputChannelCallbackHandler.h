@@ -40,7 +40,7 @@
 # define nImOaddInputChannelCallbackHandler_H_ /* Header guard */
 
 # include <Contexts/nImOinputOutputContext.h>
-# include <nImOcallbackFunction.h>
+# include <nImOcallbackWithVoid.h>
 
 # if MAC_OR_LINUX_OR_BSD_
 #  pragma GCC diagnostic push
@@ -65,7 +65,7 @@
 namespace nImO
 {
     /*! @brief A class to provide values that are used for handling callbacks for the application. */
-    class AddInputChannelCallbackHandler final : public nImO::CallbackFunction
+    class AddInputChannelCallbackHandler final : public nImO::CallbackWithVoid
     {
         public :
             // Public type definitions.
@@ -77,7 +77,7 @@ namespace nImO
             // Private type definitions.
 
             /*! @brief The class that this class is derived from. */
-            using inherited = CallbackFunction;
+            using inherited = CallbackWithVoid;
 
         public :
             // Public methods.
@@ -89,7 +89,7 @@ namespace nImO
             inline AddInputChannelCallbackHandler
                 (Ptr(nImO::InputOutputContext)  theContext,
                  CRef(std::string)              basePath,
-                 Ptr(CallbackFunction)          secondaryFunction = nullptr) :
+                 Ptr(CallbackWithVoid)          secondaryFunction = nullptr) :
                     inherited{}, _basePath{basePath}, _context{theContext}, _secondaryFunction{secondaryFunction}
             {
             }
@@ -172,7 +172,7 @@ namespace nImO
             std::atomic_bool    _requestsAllowed{false};
 
             /* @brief A function object to be invoked when the channel was successfully added. */
-            Ptr(CallbackFunction)   _secondaryFunction{nullptr};
+            Ptr(CallbackWithVoid)   _secondaryFunction{nullptr};
 
     }; // AddInputChannelCallbackHandler
 

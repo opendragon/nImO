@@ -64,8 +64,6 @@
 # pragma mark Namespace references
 #endif // defined(__APPLE__)
 
-using namespace nImO;
-
 #if defined(__APPLE__)
 # pragma mark Private structures, constants and variables
 #endif // defined(__APPLE__)
@@ -86,7 +84,7 @@ using namespace nImO;
 # pragma mark Constructors and Destructors
 #endif // defined(__APPLE__)
 
-IntegerArgumentDescriptor::IntegerArgumentDescriptor
+nImO::IntegerArgumentDescriptor::IntegerArgumentDescriptor
     (CRef(std::string)  argName,
      CRef(std::string)  argDescription,
      const ArgumentMode argMode,
@@ -104,9 +102,9 @@ IntegerArgumentDescriptor::IntegerArgumentDescriptor
     ODL_I3(defaultValue, minimumValue, maximumValue); //####
     ODL_B2(hasMinimumValue, hasMaximumValue); //####
     ODL_EXIT_P(this); //####
-} // IntegerArgumentDescriptor::IntegerArgumentDescriptor
+} // nImO::IntegerArgumentDescriptor::IntegerArgumentDescriptor
 
-IntegerArgumentDescriptor::IntegerArgumentDescriptor
+nImO::IntegerArgumentDescriptor::IntegerArgumentDescriptor
     (CRef(IntegerArgumentDescriptor)    other) :
         inherited{other}, _currentValue{other._currentValue}, _defaultValue{other._defaultValue}, _hasMaximumValue{other._hasMaximumValue},
         _hasMinimumValue{other._hasMinimumValue}, _maximumValue{other._maximumValue}, _minimumValue{other._minimumValue}
@@ -114,9 +112,9 @@ IntegerArgumentDescriptor::IntegerArgumentDescriptor
     ODL_ENTER(); //####
     ODL_P1(&other); //####
     ODL_EXIT_P(this); //####
-} // IntegerArgumentDescriptor::IntegerArgumentDescriptor
+} // nImO::IntegerArgumentDescriptor::IntegerArgumentDescriptor
 
-IntegerArgumentDescriptor::IntegerArgumentDescriptor
+nImO::IntegerArgumentDescriptor::IntegerArgumentDescriptor
     (IntegerArgumentDescriptor &&   other)
     noexcept :
         inherited{std::move(other)}, _currentValue{std::exchange(other._currentValue, 0)}, _defaultValue{std::exchange(other._defaultValue, 0)},
@@ -126,14 +124,14 @@ IntegerArgumentDescriptor::IntegerArgumentDescriptor
     ODL_ENTER(); //####
     ODL_P1(&other); //####
     ODL_EXIT_P(this); //####
-} // IntegerArgumentDescriptor::IntegerArgumentDescriptor
+} // nImO::IntegerArgumentDescriptor::IntegerArgumentDescriptor
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
 #endif // defined(__APPLE__)
 
 void
-IntegerArgumentDescriptor::addFieldsToMap
+nImO::IntegerArgumentDescriptor::addFieldsToMap
     (SpMap  theMap)
 {
     ODL_OBJENTER(); //####
@@ -148,10 +146,10 @@ IntegerArgumentDescriptor::addFieldsToMap
         theMap->addValue(std::make_shared<String>(kMinimumParameterKey), std::make_shared<Integer>(_minimumValue));
     }
     ODL_OBJEXIT(); //####
-} // IntegerArgumentDescriptor::addFieldsToMap
+} // nImO::IntegerArgumentDescriptor::addFieldsToMap
 
-UpBaseArgumentDescriptor
-IntegerArgumentDescriptor::clone
+nImO::UpBaseArgumentDescriptor
+nImO::IntegerArgumentDescriptor::clone
     (void)
     const
 {
@@ -160,10 +158,10 @@ IntegerArgumentDescriptor::clone
 
     ODL_OBJEXIT_P(result.get());
     return result;
-} // IntegerArgumentDescriptor::clone
+} // nImO::IntegerArgumentDescriptor::clone
 
 std::string
-IntegerArgumentDescriptor::describe
+nImO::IntegerArgumentDescriptor::describe
     (void)
 {
     ODL_OBJENTER(); //####
@@ -191,10 +189,10 @@ IntegerArgumentDescriptor::describe
     }
     ODL_OBJEXIT_s(result); //####
     return result;
-} // IntegerArgumentDescriptor::describe
+} // nImO::IntegerArgumentDescriptor::describe
 
 std::string
-IntegerArgumentDescriptor::getDefaultValue
+nImO::IntegerArgumentDescriptor::getDefaultValue
     (void)
 {
     ODL_OBJENTER(); //####
@@ -202,10 +200,10 @@ IntegerArgumentDescriptor::getDefaultValue
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // IntegerArgumentDescriptor::getDefaultValue
+} // nImO::IntegerArgumentDescriptor::getDefaultValue
 
 std::string
-IntegerArgumentDescriptor::getPrintableDefaultValue
+nImO::IntegerArgumentDescriptor::getPrintableDefaultValue
     (void)
 {
     ODL_OBJENTER(); //####
@@ -213,10 +211,10 @@ IntegerArgumentDescriptor::getPrintableDefaultValue
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // IntegerArgumentDescriptor::getPrintableDefaultValue
+} // nImO::IntegerArgumentDescriptor::getPrintableDefaultValue
 
 std::string
-IntegerArgumentDescriptor::getProcessedValue
+nImO::IntegerArgumentDescriptor::getProcessedValue
     (void)
 {
     ODL_OBJENTER(); //####
@@ -224,18 +222,18 @@ IntegerArgumentDescriptor::getProcessedValue
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // IntegerArgumentDescriptor::getProcessedValue
+} // nImO::IntegerArgumentDescriptor::getProcessedValue
 
 nImO::ArgumentTypeTag
-IntegerArgumentDescriptor::getType
+nImO::IntegerArgumentDescriptor::getType
     (void)
     const
 {
     return ArgumentTypeTag::IntegerTypeTag;
-} // IntegerArgumentDescriptor::getType
+} // nImO::IntegerArgumentDescriptor::getType
 
-IntegerArgumentDescriptor &
-IntegerArgumentDescriptor::operator=
+nImO::IntegerArgumentDescriptor &
+nImO::IntegerArgumentDescriptor::operator=
     (CRef(IntegerArgumentDescriptor)    other)
 {
     if (this != &other)
@@ -245,10 +243,10 @@ IntegerArgumentDescriptor::operator=
         swap(temp);
     }
     return *this;
-} // IntegerArgumentDescriptor::operator=
+} // nImO::IntegerArgumentDescriptor::operator=
 
-IntegerArgumentDescriptor &
-IntegerArgumentDescriptor::operator=
+nImO::IntegerArgumentDescriptor &
+nImO::IntegerArgumentDescriptor::operator=
     (IntegerArgumentDescriptor &&   other)
     noexcept
 {
@@ -266,10 +264,10 @@ IntegerArgumentDescriptor::operator=
     }
     ODL_OBJEXIT_P(this); //####
     return *this;
-} // IntegerArgumentDescriptor::operator=
+} // nImO::IntegerArgumentDescriptor::operator=
 
-SpBaseArgumentDescriptor
-IntegerArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
+nImO::SpBaseArgumentDescriptor
+nImO::IntegerArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
     (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
@@ -349,20 +347,20 @@ IntegerArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMemb
     }
     ODL_EXIT_P(result.get()); //####
     return result;
-} // IntegerArgumentDescriptor::parseArgString
+} // nImO::IntegerArgumentDescriptor::parseArgString
 
 void
-IntegerArgumentDescriptor::setToDefaultValue
+nImO::IntegerArgumentDescriptor::setToDefaultValue
     (void)
 {
     ODL_OBJENTER(); //####
     _currentValue = _defaultValue;
     ODL_I1(_currentValue); //####
     ODL_OBJEXIT(); //####
-} // IntegerArgumentDescriptor::setToDefaultValue
+} // nImO::IntegerArgumentDescriptor::setToDefaultValue
 
 void
-IntegerArgumentDescriptor::swap
+nImO::IntegerArgumentDescriptor::swap
     (Ref(IntegerArgumentDescriptor) other)
 {
     ODL_OBJENTER(); //####
@@ -375,10 +373,10 @@ IntegerArgumentDescriptor::swap
     std::swap(_hasMaximumValue, other._hasMaximumValue);
     std::swap(_hasMinimumValue, other._hasMinimumValue);
     ODL_OBJEXIT(); //####
-} // IntegerArgumentDescriptor::swap
+} // nImO::IntegerArgumentDescriptor::swap
 
 std::string
-IntegerArgumentDescriptor::toString
+nImO::IntegerArgumentDescriptor::toString
     (void)
 {
     ODL_OBJENTER(); //####
@@ -396,10 +394,10 @@ IntegerArgumentDescriptor::toString
     result += suffixFields(getDefaultValue());
     ODL_OBJEXIT_s(result); //####
     return result;
-} // IntegerArgumentDescriptor::toString
+} // nImO::IntegerArgumentDescriptor::toString
 
 bool
-IntegerArgumentDescriptor::validate
+nImO::IntegerArgumentDescriptor::validate
     (CRef(std::string)  value)
 {
     ODL_OBJENTER(); //####
@@ -433,7 +431,7 @@ IntegerArgumentDescriptor::validate
     }
     ODL_OBJEXIT_B(isValid()); //####
     return isValid();
-} // IntegerArgumentDescriptor::validate
+} // nImO::IntegerArgumentDescriptor::validate
 
 #if defined(__APPLE__)
 # pragma mark Global functions

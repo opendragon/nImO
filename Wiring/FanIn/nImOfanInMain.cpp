@@ -44,6 +44,8 @@
 #include <nImOmainSupport.h>
 #include <nImOregistryProxy.h>
 #include <nImOserviceOptions.h>
+#include <nImOstandardErrorCallback.h>
+#include <nImOstopInputCallback.h>
 
 //#include <odlEnable.h>
 #include <odlInclude.h>
@@ -128,14 +130,7 @@ main
             nImO::Connection    registryConnection;
             auto                addInputChannelCallback{new nImO::AddInputChannelCallbackHandler{ourContext.get(), basePath}};
             auto                longName{progName + " ["s + nodeName + "]"s};
-            auto                cleanup{[ourContext]
-                                        (void)
-                                            {
-                                                if (ourContext)
-                                                {
-                                                    ourContext->stopInputQueue();
-                                                }
-                                            }};
+            auto                cleanup{new nImO::StopInputCallback{ourContext.get()}};
 
             if (! basePath.empty())
             {
@@ -148,7 +143,7 @@ main
             ourContext->setChannelLimits(nImO::kUnlimitedChannels, 1);
             if (optionValues._autoLaunch)
             {
-                ourContext->findAndLaunchTheRegistry(nImO::kDoCerrStringCallback);
+                ourContext->findAndLaunchTheRegistry(new nImO::StandardErrorCallback);
             }
             nImO::AddInputOutputHandlers(ourContext, argumentList, false, cleanup, addInputChannelCallback);
             if (ourContext->findTheRegistry(registryConnection))
@@ -249,6 +244,7 @@ main
                                         if (optionValues._waitForConnections)
                                         {
                                             std::cout << "Waiting for connections.\n";
+                                            std::cout.flush();
                                             ourContext->report("Waiting for connections."s);
                                             for ( ; nImO::gKeepRunning; )
                                             {

@@ -150,12 +150,12 @@ nImO::ServiceContext::addHandler
 
 void
 nImO::ServiceContext::addStandardHandlers
-    (SpServiceContext   context,
-     const bool         dontWait,
-     CRef(VoidLambda) stopCallback)
+    (SpServiceContext       context,
+     const bool             dontWait,
+     Ptr(CallbackWithVoid)  stopCallback)
 {
     ODL_ENTER(); //####
-    ODL_P1(context.get()); //####
+    ODL_P2(context.get(), stopCallback); //####
     ODL_B1(dontWait); //####
     if (context)
     {

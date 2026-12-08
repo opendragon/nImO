@@ -85,9 +85,9 @@
 static bool
 processRequest
     (nImO::SpServiceContext owner,
-     nImO::SpSocketTCP  socket,
-     CRef(std::string)  incoming,
-     Ref(std::string)   reason)
+     nImO::SpSocketTCP      socket,
+     CRef(std::string)      incoming,
+     Ref(std::string)       reason)
 {
     ODL_ENTER(); //####
     ODL_P3(owner.get(), socket.get(), &reason); //####
@@ -121,10 +121,13 @@ processRequest
                     }
                     else
                     {
-                        if (auto handler{owner->getHandler(request->getValue())}; nullptr == handler)
+                        auto    requestString{request->getValue()};
+
+                        ODL_S1s(requestString); //####
+                        if (auto handler{owner->getHandler(requestString)}; nullptr == handler)
                         {
                             ODL_LOG("(nullptr == handler)"); //####
-                            reason = "Request not recognized"s;
+                            reason = "Request (" + requestString + ") not recognized"s;
                         }
                         else
                         {

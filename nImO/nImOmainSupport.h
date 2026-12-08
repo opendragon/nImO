@@ -40,7 +40,7 @@
 # define nImOmainSupport_H_ /* Header guard */
 
 # include <Contexts/nImOutilityContext.h>
-# include <nImOcallbackFunction.h>
+# include <nImOcallbackWithVoid.h>
 # include <nImOregistryProxy.h>
 
 # if defined(__APPLE__)
@@ -104,7 +104,7 @@ namespace nImO
      @param[in] sigFunctor The function lambda to be invoked. */
     void
     SetBreakHandler
-        (CRef(VoidLambda) sigFunctor = kDoNothingVoidCallback);
+        (Ptr(CallbackWithVoid)  sigFunctor = nullptr);
 
     /*! @brief Remove a connection between two channels.
      @param[in] ourContext A context to use for requests.

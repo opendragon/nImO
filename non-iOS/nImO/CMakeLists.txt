@@ -190,8 +190,11 @@ add_library(${THIS_TARGET}
             "${THIS_SOURCE_DIR}/nImOaddInputChannelCallbackHandler.cpp"
             "${THIS_SOURCE_DIR}/nImOaddOutputChannelCallbackHandler.cpp"
             "${THIS_SOURCE_DIR}/nImOannounceServiceData.cpp"
+            "${THIS_SOURCE_DIR}/nImObaseCallback.cpp"
             "${THIS_SOURCE_DIR}/nImObaseChannel.cpp"
-            "${THIS_SOURCE_DIR}/nImOcallbackFunction.cpp"
+            "${THIS_SOURCE_DIR}/nImOcallbackWithBool.cpp"
+            "${THIS_SOURCE_DIR}/nImOcallbackWithString.cpp"
+            "${THIS_SOURCE_DIR}/nImOcallbackWithVoid.cpp"
             "${THIS_SOURCE_DIR}/nImOchannelName.cpp"
             "${THIS_SOURCE_DIR}/nImOchannelStatistics.cpp"
             "${THIS_SOURCE_DIR}/nImOcommandHandler.cpp"
@@ -212,7 +215,9 @@ add_library(${THIS_TARGET}
             "${THIS_SOURCE_DIR}/nImOrequestResponse.cpp"
             "${THIS_SOURCE_DIR}/nImOsendToMulticast.cpp"
             "${THIS_SOURCE_DIR}/nImOserviceOptions.cpp"
+            "${THIS_SOURCE_DIR}/nImOstandardErrorCallback.cpp"
             "${THIS_SOURCE_DIR}/nImOstandardOptions.cpp"
+            "${THIS_SOURCE_DIR}/nImOstopInputCallback.cpp"
             "${nImO_THIRD_PARTY_DIR}/optionparser.cpp"
             "${nImO_THIRD_PARTY_DIR}/whereami.c")
 
@@ -246,8 +251,11 @@ install(FILES
         "${THIS_SOURCE_DIR}/nImOaddOutputChannelCallbackHandler.h"
         "${THIS_SOURCE_DIR}/nImOannounceServiceData.h"
         "${THIS_SOURCE_DIR}/nImOargumentParameterKeys.h"
+        "${THIS_SOURCE_DIR}/nImObaseCallback.h"
         "${THIS_SOURCE_DIR}/nImObaseChannel.h"
-        "${THIS_SOURCE_DIR}/nImOcallbackFunction.h"
+        "${THIS_SOURCE_DIR}/nImOcallbackWithBool.h"
+        "${THIS_SOURCE_DIR}/nImOcallbackWithString.h"
+        "${THIS_SOURCE_DIR}/nImOcallbackWithVoid.h"
         "${THIS_SOURCE_DIR}/nImOchannelName.h"
         "${THIS_SOURCE_DIR}/nImOchannelStatistics.h"
         "${THIS_SOURCE_DIR}/nImOcommandHandler.h"
@@ -275,7 +283,9 @@ install(FILES
         "${THIS_SOURCE_DIR}/nImOrequestResponse.h"
         "${THIS_SOURCE_DIR}/nImOsendToMulticast.h"
         "${THIS_SOURCE_DIR}/nImOserviceOptions.h"
+        "${THIS_SOURCE_DIR}/nImOstandardErrorCallback.h"
         "${THIS_SOURCE_DIR}/nImOstandardOptions.h"
+        "${THIS_SOURCE_DIR}/nImOstopInputCallback.h"
         "${nImO_THIRD_PARTY_DIR}/optionparser.hpp"
         "${nImO_THIRD_PARTY_DIR}/whereami.h"
         DESTINATION ${INCLUDE_DEST}
@@ -661,8 +671,11 @@ if(nImO_DO_SWIG)
         ${THIS_SOURCE_DIR}/nImOaddInputChannelCallbackHandler.cpp ${THIS_SOURCE_DIR}/nImOaddInputChannelCallbackHandler.h
         ${THIS_SOURCE_DIR}/nImOaddOutputChannelCallbackHandler.cpp ${THIS_SOURCE_DIR}/nImOaddOutputChannelCallbackHandler.h
         ${THIS_SOURCE_DIR}/nImOannounceServiceData.cpp ${THIS_SOURCE_DIR}/nImOannounceServiceData.h
+        ${THIS_SOURCE_DIR}/nImObaseCallback.cpp ${THIS_SOURCE_DIR}/nImObaseCallback.h
         ${THIS_SOURCE_DIR}/nImObaseChannel.cpp ${THIS_SOURCE_DIR}/nImObaseChannel.h
-        ${THIS_SOURCE_DIR}/nImOcallbackFunction.cpp ${THIS_SOURCE_DIR}/nImOcallbackFunction.h
+        ${THIS_SOURCE_DIR}/nImOcallbackWithBool.cpp ${THIS_SOURCE_DIR}/nImOcallbackWithBool.h
+        ${THIS_SOURCE_DIR}/nImOcallbackWithString.cpp ${THIS_SOURCE_DIR}/nImOcallbackWithString.h
+        ${THIS_SOURCE_DIR}/nImOcallbackWithVoid.cpp ${THIS_SOURCE_DIR}/nImOcallbackWithVoid.h
         ${THIS_SOURCE_DIR}/nImOchannelName.cpp ${THIS_SOURCE_DIR}/nImOchannelName.h
         ${THIS_SOURCE_DIR}/nImOchannelStatistics.cpp ${THIS_SOURCE_DIR}/nImOchannelStatistics.h
         ${THIS_SOURCE_DIR}/nImOcommandHandler.cpp ${THIS_SOURCE_DIR}/nImOcommandHandler.h
@@ -689,7 +702,9 @@ if(nImO_DO_SWIG)
         ${THIS_SOURCE_DIR}/nImOrequestResponse.cpp ${THIS_SOURCE_DIR}/nImOrequestResponse.h
         ${THIS_SOURCE_DIR}/nImOsendToMulticast.cpp ${THIS_SOURCE_DIR}/nImOsendToMulticast.h
         ${THIS_SOURCE_DIR}/nImOserviceOptions.cpp ${THIS_SOURCE_DIR}/nImOserviceOptions.h
-        ${THIS_SOURCE_DIR}/nImOstandardOptions.cpp ${THIS_SOURCE_DIR}/nImOstandardOptions.h)
+        ${THIS_SOURCE_DIR}/nImOstandardErrorCallback.cpp ${THIS_SOURCE_DIR}/nImOstandardErrorCallback.h
+        ${THIS_SOURCE_DIR}/nImOstandardOptions.cpp ${THIS_SOURCE_DIR}/nImOstandardOptions.h
+        ${THIS_SOURCE_DIR}/nImOstopInputCallback.cpp ${THIS_SOURCE_DIR}/nImOstopInputCallback.h)
 
     include_directories("${nImO_SOURCE_DIR}/nImO")
     set_source_files_properties(swig_nImO_in/nImOcommon.i PROPERTIES CPLUSPLUS ON)

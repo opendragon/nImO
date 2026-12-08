@@ -92,8 +92,6 @@
 # pragma mark Namespace references
 #endif // defined(__APPLE__)
 
-using namespace nImO;
-
 #if defined(__APPLE__)
 # pragma mark Private structures, constants and variables
 #endif // defined(__APPLE__)
@@ -905,9 +903,10 @@ nImO::ReportVersions
     std::string source{BOOST_LIB_VERSION};
     std::regex  exp{"_"};
 
-    std::cout << "nImO Version: " << nImO::SanitizeString(nImO_VERSION_, true) << ", ODL Version: " << nImO::SanitizeString(ODL_VERSION_, true) <<
+    std::cout << "nImO Version: " << nImO::SanitizeString(nImO_VERSION_, true) << ", ODL Version: " << nImO::SanitizeString(odl_VERSION_, true) <<
                 ", mdns_plusplus Version: " << nImO::SanitizeString(mdns_plusplus_VERSION_, true) << ", Boost Version: " <<
                 std::regex_replace(source, exp, ".") << "\n";
+    std::cout.flush();
 #endif /* defined(nImO_ChattyStart) */
 } // nImO::ReportVersions
 

@@ -62,8 +62,6 @@
 # pragma mark Namespace references
 #endif // defined(__APPLE__)
 
-using namespace nImO;
-
 #if defined(__APPLE__)
 # pragma mark Private structures, constants and variables
 #endif // defined(__APPLE__)
@@ -84,7 +82,7 @@ using namespace nImO;
 # pragma mark Constructors and Destructors
 #endif // defined(__APPLE__)
 
-TimeArgumentDescriptor::TimeArgumentDescriptor
+nImO::TimeArgumentDescriptor::TimeArgumentDescriptor
     (CRef(std::string)  argName,
      CRef(std::string)  argDescription,
      const ArgumentMode argMode,
@@ -97,18 +95,18 @@ TimeArgumentDescriptor::TimeArgumentDescriptor
     setValidity(setDefaultValue(defaultValue));
     ODL_B1(isValid()); //####
     ODL_EXIT_P(this); //####
-} // TimeArgumentDescriptor::TimeArgumentDescriptor
+} // nImO::TimeArgumentDescriptor::TimeArgumentDescriptor
 
-TimeArgumentDescriptor::TimeArgumentDescriptor
+nImO::TimeArgumentDescriptor::TimeArgumentDescriptor
     (CRef(TimeArgumentDescriptor)   other) :
         inherited{other}, _currentValue{other._currentValue}, _defaultValue{other._defaultValue}
 {
     ODL_ENTER(); //####
     ODL_P1(&other); //####
     ODL_EXIT_P(this); //####
-} // TimeArgumentDescriptor::TimeArgumentDescriptor
+} // nImO::TimeArgumentDescriptor::TimeArgumentDescriptor
 
-TimeArgumentDescriptor::TimeArgumentDescriptor
+nImO::TimeArgumentDescriptor::TimeArgumentDescriptor
     (TimeArgumentDescriptor &&   other)
     noexcept :
         inherited{std::move(other)}, _currentValue{std::exchange(other._currentValue, 0)}, _defaultValue{std::exchange(other._defaultValue, 0)}
@@ -116,14 +114,14 @@ TimeArgumentDescriptor::TimeArgumentDescriptor
     ODL_ENTER(); //####
     ODL_P1(&other); //####
     ODL_EXIT_P(this); //####
-} // TimeArgumentDescriptor::TimeArgumentDescriptor
+} // nImO::TimeArgumentDescriptor::TimeArgumentDescriptor
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
 #endif // defined(__APPLE__)
 
 void
-TimeArgumentDescriptor::addFieldsToMap
+nImO::TimeArgumentDescriptor::addFieldsToMap
     (SpMap  theMap)
 {
     ODL_OBJENTER(); //####
@@ -131,10 +129,10 @@ TimeArgumentDescriptor::addFieldsToMap
     inherited::addFieldsToMap(theMap);
     theMap->addValue(std::make_shared<String>(kDefaultParameterKey), std::make_shared<String>(getDefaultValue()));
     ODL_OBJEXIT(); //####
-} // TimeArgumentDescriptor::addFieldsToMap
+} // nImO::TimeArgumentDescriptor::addFieldsToMap
 
-UpBaseArgumentDescriptor
-TimeArgumentDescriptor::clone
+nImO::UpBaseArgumentDescriptor
+nImO::TimeArgumentDescriptor::clone
     (void)
     const
 {
@@ -143,10 +141,10 @@ TimeArgumentDescriptor::clone
 
     ODL_OBJEXIT_P(result.get());
     return result;
-} // TimeArgumentDescriptor::clone
+} // nImO::TimeArgumentDescriptor::clone
 
 std::string
-TimeArgumentDescriptor::describe
+nImO::TimeArgumentDescriptor::describe
     (void)
 {
     ODL_OBJENTER(); //####
@@ -155,10 +153,10 @@ TimeArgumentDescriptor::describe
     result += ", a time"s;
     ODL_OBJEXIT_s(result); //####
     return result;
-} // TimeArgumentDescriptor::describe
+} // nImO::TimeArgumentDescriptor::describe
 
 std::string
-TimeArgumentDescriptor::getDefaultValue
+nImO::TimeArgumentDescriptor::getDefaultValue
     (void)
 {
     ODL_OBJENTER(); //####
@@ -166,10 +164,10 @@ TimeArgumentDescriptor::getDefaultValue
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // TimeArgumentDescriptor::getDefaultValue
+} // nImO::TimeArgumentDescriptor::getDefaultValue
 
 std::string
-TimeArgumentDescriptor::getPrintableDefaultValue
+nImO::TimeArgumentDescriptor::getPrintableDefaultValue
     (void)
 {
     ODL_OBJENTER(); //####
@@ -177,10 +175,10 @@ TimeArgumentDescriptor::getPrintableDefaultValue
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // TimeArgumentDescriptor::getPrintableDefaultValue
+} // nImO::TimeArgumentDescriptor::getPrintableDefaultValue
 
 std::string
-TimeArgumentDescriptor::getProcessedValue
+nImO::TimeArgumentDescriptor::getProcessedValue
     (void)
 {
     ODL_OBJENTER(); //####
@@ -188,18 +186,18 @@ TimeArgumentDescriptor::getProcessedValue
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // TimeArgumentDescriptor::getProcessedValue
+} // nImO::TimeArgumentDescriptor::getProcessedValue
 
 nImO::ArgumentTypeTag
-TimeArgumentDescriptor::getType
+nImO::TimeArgumentDescriptor::getType
     (void)
     const
 {
     return ArgumentTypeTag::TimeTypeTag;
-} // TimeArgumentDescriptor::getType
+} // nImO::TimeArgumentDescriptor::getType
 
-TimeArgumentDescriptor &
-TimeArgumentDescriptor::operator=
+nImO::TimeArgumentDescriptor &
+nImO::TimeArgumentDescriptor::operator=
     (CRef(TimeArgumentDescriptor)   other)
 {
     if (this != &other)
@@ -209,10 +207,10 @@ TimeArgumentDescriptor::operator=
         swap(temp);
     }
     return *this;
-} // TimeArgumentDescriptor::operator=
+} // nImO::TimeArgumentDescriptor::operator=
 
-TimeArgumentDescriptor &
-TimeArgumentDescriptor::operator=
+nImO::TimeArgumentDescriptor &
+nImO::TimeArgumentDescriptor::operator=
     (TimeArgumentDescriptor &&   other)
     noexcept
 {
@@ -226,10 +224,10 @@ TimeArgumentDescriptor::operator=
     }
     ODL_OBJEXIT_P(this); //####
     return *this;
-} // TimeArgumentDescriptor::operator=
+} // nImO::TimeArgumentDescriptor::operator=
 
-SpBaseArgumentDescriptor
-TimeArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
+nImO::SpBaseArgumentDescriptor
+nImO::TimeArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
     (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
@@ -255,10 +253,10 @@ TimeArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
     }
     ODL_EXIT_P(result.get()); //####
     return result;
-} // TimeArgumentDescriptor::parseArgString
+} // nImO::TimeArgumentDescriptor::parseArgString
 
 bool
-TimeArgumentDescriptor::setCurrentValue
+nImO::TimeArgumentDescriptor::setCurrentValue
     (CRef(std::string)  newValue)
 {
     ODL_OBJENTER(); //####
@@ -273,10 +271,10 @@ TimeArgumentDescriptor::setCurrentValue
     }
     ODL_OBJEXIT_B(okSoFar); //####
     return okSoFar;
-} // TimeArgumentDescriptor::setCurrentValue
+} // nImO::TimeArgumentDescriptor::setCurrentValue
 
 bool
-TimeArgumentDescriptor::setDefaultValue
+nImO::TimeArgumentDescriptor::setDefaultValue
     (CRef(std::string)  newValue)
 {
     ODL_OBJENTER(); //####
@@ -291,20 +289,20 @@ TimeArgumentDescriptor::setDefaultValue
     }
     ODL_OBJEXIT_B(okSoFar); //####
     return okSoFar;
-} // TimeArgumentDescriptor::setDefaultValue
+} // nImO::TimeArgumentDescriptor::setDefaultValue
 
 void
-TimeArgumentDescriptor::setToDefaultValue
+nImO::TimeArgumentDescriptor::setToDefaultValue
     (void)
 {
     ODL_OBJENTER(); //####
     _currentValue = _defaultValue;
     ODL_I1(_currentValue); //####
     ODL_OBJEXIT(); //####
-} // TimeArgumentDescriptor::setToDefaultValue
+} // nImO::TimeArgumentDescriptor::setToDefaultValue
 
 void
-TimeArgumentDescriptor::swap
+nImO::TimeArgumentDescriptor::swap
     (Ref(TimeArgumentDescriptor)    other)
 {
     ODL_OBJENTER(); //####
@@ -312,10 +310,10 @@ TimeArgumentDescriptor::swap
     inherited::swap(other);
     std::swap(_currentValue, other._currentValue);
     ODL_OBJEXIT(); //####
-} // TimeArgumentDescriptor::swap
+} // nImO::TimeArgumentDescriptor::swap
 
 std::string
-TimeArgumentDescriptor::toString
+nImO::TimeArgumentDescriptor::toString
     (void)
 {
     ODL_OBJENTER(); //####
@@ -323,10 +321,10 @@ TimeArgumentDescriptor::toString
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // TimeArgumentDescriptor::toString
+} // nImO::TimeArgumentDescriptor::toString
 
 bool
-TimeArgumentDescriptor::validate
+nImO::TimeArgumentDescriptor::validate
     (CRef(std::string)  value)
 {
     ODL_OBJENTER(); //####
@@ -342,7 +340,7 @@ TimeArgumentDescriptor::validate
     }
     ODL_OBJEXIT_B(isValid()); //####
     return isValid();
-} // TimeArgumentDescriptor::validate
+} // nImO::TimeArgumentDescriptor::validate
 
 #if defined(__APPLE__)
 # pragma mark Global functions

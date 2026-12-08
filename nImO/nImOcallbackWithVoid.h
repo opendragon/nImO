@@ -1,14 +1,14 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  File:       nImO/nImOcallbackFunction.h
+//  File:       nImO/nImOcallbackWithVoid.h
 //
 //  Project:    nImO
 //
-//  Contains:   The class declaration for nImO handling callbacks.
+//  Contains:   The class declaration for nImO handling callbacks that have no arguments.
 //
 //  Written by: Norman Jaffe
 //
-//  Copyright:  (c) 2024 by OpenDragon.
+//  Copyright:  (c) 2026 by OpenDragon.
 //
 //              All rights reserved. Redistribution and use in source and binary forms, with or
 //              without modification, are permitted provided that the following conditions are met:
@@ -32,14 +32,14 @@
 //              ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
 //              DAMAGE.
 //
-//  Created:    2024-01-11
+//  Created:    2026-12-08
 //
 //--------------------------------------------------------------------------------------------------
 
-#if (! defined(nImOcallbackFunction_H_))
-# define nImOcallbackFunction_H_ /* Header guard */
+#if (! defined(nImOcallbackWithVoid_H_))
+# define nImOcallbackWithVoid_H_ /* Header guard */
 
-# include <nImOcommon.h>
+# include <nImObaseCallback.h>
 
 # if defined(__APPLE__)
 #  pragma clang diagnostic push
@@ -47,15 +47,15 @@
 #  pragma clang diagnostic ignored "-Wdocumentation-unknown-command"
 # endif // defined(__APPLE__)
 /*! @file
- @brief The class declaration for %nImO callbacks. */
+ @brief The class declaration for %nImO callbacks that have no arguments. */
 # if defined(__APPLE__)
 #  pragma clang diagnostic pop
 # endif // defined(__APPLE__)
 
 namespace nImO
 {
-    /*! @brief A class to provide values that are used to handling callbacks. */
-    class CallbackFunction
+    /*! @brief A class to provide values that are used to handling callbacks that have no arguments. */
+    class CallbackWithVoid : public nImO::BaseCallback
     {
 
         public :
@@ -67,30 +67,24 @@ namespace nImO
         private :
             // Private type definitions.
 
+            /*! @brief The class that this class is derived from. */
+            using inherited = BaseCallback;
+
         public :
             // Public methods.
 
-            /*! @brief The constructor. */
-            CallbackFunction
-                (void) = default;
-
-            /*! @brief Return the reason for a failure.
-             @return The reason for a failure. */
-            inline CRef(std::string)
-            failureReason
-                (void)
-                const
-            {
-                return _failureReason;
-            }
-
-            /*! @brief Process the callback. */
+            /*! @brief Process the callback.
+             @return @c true on success. */
             virtual bool
             operator()
                 (void) = 0;
 
         protected :
             // Protected methods.
+
+            /*! @brief The constructor. */
+            CallbackWithVoid
+                (void) = default;
 
         private :
             // Private methods.
@@ -101,14 +95,11 @@ namespace nImO
         protected :
             // Protected fields.
 
-            /*! @brief If the callback fails, the reason for the failure. */
-            std::string _failureReason;
-
         private :
             // Private fields.
 
-    }; // CallbackFunction
+    }; // CallbackWithVoid
 
 } // nImO
 
-#endif // not defined(nImOcallbackFunction_H_)
+#endif // not defined(nImOcallbackWithVoid_H_)

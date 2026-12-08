@@ -36,6 +36,16 @@
 		F60E4C702F00493D0070AC11 /* nImOgetKeysForAllUnconnectedChannelsOnNodeCommandHandler.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOgetKeysForAllUnconnectedChannelsOnNodeCommandHandler.cpp; path = Registry/CommandHandlers/nImOgetKeysForAllUnconnectedChannelsOnNodeCommandHandler.cpp; sourceTree = "<group>"; };
 		F60F7F9F2991530500F26E19 /* nImOregistryProxy.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = nImOregistryProxy.h; path = nImO/nImOregistryProxy.h; sourceTree = "<group>"; };
 		F60F7FA02991530600F26E19 /* nImOregistryProxy.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = nImOregistryProxy.cpp; path = nImO/nImOregistryProxy.cpp; sourceTree = "<group>"; };
+		F612A35630C8729A00479849 /* nImOcallbackWithBool.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = nImOcallbackWithBool.h; path = nImO/nImOcallbackWithBool.h; sourceTree = "<group>"; };
+		F612A35E30C8780B00479849 /* nImObaseCallback.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = nImObaseCallback.h; path = nImO/nImObaseCallback.h; sourceTree = "<group>"; };
+		F612A35F30C8780B00479849 /* nImObaseCallback.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImObaseCallback.cpp; path = nImO/nImObaseCallback.cpp; sourceTree = "<group>"; };
+		F612A36030C8780B00479849 /* nImOcallbackWithBool.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOcallbackWithBool.cpp; path = nImO/nImOcallbackWithBool.cpp; sourceTree = "<group>"; };
+		F612A36130C8780B00479849 /* nImOcallbackWithString.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = nImOcallbackWithString.h; path = nImO/nImOcallbackWithString.h; sourceTree = "<group>"; };
+		F612A36230C8780B00479849 /* nImOcallbackWithString.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOcallbackWithString.cpp; path = nImO/nImOcallbackWithString.cpp; sourceTree = "<group>"; };
+		F612A36330C884D600479849 /* nImOstandardErrorCallback.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = nImOstandardErrorCallback.h; path = nImO/nImOstandardErrorCallback.h; sourceTree = "<group>"; };
+		F612A36430C884D600479849 /* nImOstandardErrorCallback.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOstandardErrorCallback.cpp; path = nImO/nImOstandardErrorCallback.cpp; sourceTree = "<group>"; };
+		F612A36530C88FF400479849 /* nImOstopInputCallback.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = nImOstopInputCallback.h; path = nImO/nImOstopInputCallback.h; sourceTree = "<group>"; };
+		F612A36630C88FF400479849 /* nImOstopInputCallback.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOstopInputCallback.cpp; path = nImO/nImOstopInputCallback.cpp; sourceTree = "<group>"; };
 		F613D15A288D82D9008712C9 /* resource.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = resource.h; path = Registry/resource.h; sourceTree = "<group>"; };
 		F613D15B288D82D9008712C9 /* nImOregistry.rc.in */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = nImOregistry.rc.in; path = Registry/nImOregistry.rc.in; sourceTree = "<group>"; };
 		F613D15C288D82D9008712C9 /* nImOregistryMain.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = nImOregistryMain.cpp; path = Registry/nImOregistryMain.cpp; sourceTree = "<group>"; };
@@ -267,8 +277,8 @@
 		F66ADECC29CB0BE6002F0C8E /* nImOmainSupport.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOmainSupport.cpp; path = nImO/nImOmainSupport.cpp; sourceTree = "<group>"; };
 		F66ADECD29CB0BE6002F0C8E /* nImOmainSupport.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = nImOmainSupport.h; path = nImO/nImOmainSupport.h; sourceTree = "<group>"; };
 		F66B81922CD95A12009C1F05 /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = CMakeLists.txt; path = "non-iOS/Wiring/Bridge/CMakeLists.txt"; sourceTree = SOURCE_ROOT; };
-		F66E44A62B5009D50091A1ED /* nImOcallbackFunction.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOcallbackFunction.cpp; path = nImO/nImOcallbackFunction.cpp; sourceTree = "<group>"; };
-		F66E44A72B5009D50091A1ED /* nImOcallbackFunction.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = nImOcallbackFunction.h; path = nImO/nImOcallbackFunction.h; sourceTree = "<group>"; };
+		F66E44A62B5009D50091A1ED /* nImOcallbackWithVoid.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOcallbackWithVoid.cpp; path = nImO/nImOcallbackWithVoid.cpp; sourceTree = "<group>"; };
+		F66E44A72B5009D50091A1ED /* nImOcallbackWithVoid.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = nImOcallbackWithVoid.h; path = nImO/nImOcallbackWithVoid.h; sourceTree = "<group>"; };
 		F66E75422A1AAA9C002C03B5 /* nImOgetInformationForAllChannelsResponseHandler.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = nImOgetInformationForAllChannelsResponseHandler.h; path = nImO/ResponseHandlers/nImOgetInformationForAllChannelsResponseHandler.h; sourceTree = "<group>"; };
 		F66E75432A1AAA9C002C03B5 /* nImOgetInformationForAllChannelsResponseHandler.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOgetInformationForAllChannelsResponseHandler.cpp; path = nImO/ResponseHandlers/nImOgetInformationForAllChannelsResponseHandler.cpp; sourceTree = "<group>"; };
 		F66E75442A1AAAB9002C03B5 /* nImOgetInformationForAllChannelsCommandHandler.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOgetInformationForAllChannelsCommandHandler.cpp; path = Registry/CommandHandlers/nImOgetInformationForAllChannelsCommandHandler.cpp; sourceTree = "<group>"; };
@@ -2019,10 +2029,16 @@
 				F60394F52986FEC3004A7F8C /* nImOannounceServiceData.cpp */,
 				F60394F62986FEC3004A7F8C /* nImOannounceServiceData.h */,
 				F682AEA32EC8F2560084C719 /* nImOargumentParameterKeys.h */,
+				F612A35F30C8780B00479849 /* nImObaseCallback.cpp */,
+				F612A35E30C8780B00479849 /* nImObaseCallback.h */,
 				F62FE69D29FBCF39002D5FE3 /* nImObaseChannel.cpp */,
 				F62FE69E29FBCF39002D5FE3 /* nImObaseChannel.h */,
-				F66E44A62B5009D50091A1ED /* nImOcallbackFunction.cpp */,
-				F66E44A72B5009D50091A1ED /* nImOcallbackFunction.h */,
+				F612A36030C8780B00479849 /* nImOcallbackWithBool.cpp */,
+				F612A35630C8729A00479849 /* nImOcallbackWithBool.h */,
+				F612A36230C8780B00479849 /* nImOcallbackWithString.cpp */,
+				F612A36130C8780B00479849 /* nImOcallbackWithString.h */,
+				F66E44A62B5009D50091A1ED /* nImOcallbackWithVoid.cpp */,
+				F66E44A72B5009D50091A1ED /* nImOcallbackWithVoid.h */,
 				F6811BD2240FFD9700B09333 /* nImOchannelName.cpp */,
 				F6811BD3240FFD9700B09333 /* nImOchannelName.h */,
 				F6D796332B6FC99100B2E807 /* nImOchannelStatistics.cpp */,
@@ -2072,8 +2088,12 @@
 				F6B23BDF2F9EA7DF009B7867 /* nImOsendToMulticast.h */,
 				F67B359529BCF738000FC147 /* nImOserviceOptions.cpp */,
 				F67B359629BCF738000FC147 /* nImOserviceOptions.h */,
+				F612A36430C884D600479849 /* nImOstandardErrorCallback.cpp */,
+				F612A36330C884D600479849 /* nImOstandardErrorCallback.h */,
 				F67B359329BCD51E000FC147 /* nImOstandardOptions.cpp */,
 				F67B359429BCD51E000FC147 /* nImOstandardOptions.h */,
+				F612A36630C88FF400479849 /* nImOstopInputCallback.cpp */,
+				F612A36530C88FF400479849 /* nImOstopInputCallback.h */,
 				F6EE0A9D1CA2C425004748ED /* swig */,
 			);
 			name = nImO;

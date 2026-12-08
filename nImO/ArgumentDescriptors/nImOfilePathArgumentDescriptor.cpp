@@ -69,8 +69,6 @@
 # pragma mark Namespace references
 #endif // defined(__APPLE__)
 
-using namespace nImO;
-
 #if defined(__APPLE__)
 # pragma mark Private structures, constants and variables
 #endif // defined(__APPLE__)
@@ -102,7 +100,7 @@ checkFilePath
     if (forOutput)
     {
         std::string dirPath{thePath};
-        size_t      lastDelim{dirPath.rfind(kDirectorySeparator[0])};
+        size_t      lastDelim{dirPath.rfind(nImO::kDirectorySeparator[0])};
 
         if (dirPath.npos == lastDelim)
         {
@@ -159,7 +157,7 @@ checkFilePath
 # pragma mark Constructors and Destructors
 #endif // defined(__APPLE__)
 
-FilePathArgumentDescriptor::FilePathArgumentDescriptor
+nImO::FilePathArgumentDescriptor::FilePathArgumentDescriptor
     (CRef(std::string)  argName,
      CRef(std::string)  argDescription,
      const ArgumentMode argMode,
@@ -176,9 +174,9 @@ FilePathArgumentDescriptor::FilePathArgumentDescriptor
     ODL_B2(forOutput, useRandomPath); //####
     getDefaultValue();
     ODL_EXIT_P(this); //####
-} // FilePathArgumentDescriptor::FilePathArgumentDescriptor
+} // nImO::FilePathArgumentDescriptor::FilePathArgumentDescriptor
 
-FilePathArgumentDescriptor::FilePathArgumentDescriptor
+nImO::FilePathArgumentDescriptor::FilePathArgumentDescriptor
     (CRef(FilePathArgumentDescriptor)   other) :
         inherited{other}, _defaultSet{false}, _forOutput{other._forOutput}, _pathPrefix{other._pathPrefix}, _pathSuffix{other._pathSuffix},
         _useRandomPath{other._useRandomPath}
@@ -186,9 +184,9 @@ FilePathArgumentDescriptor::FilePathArgumentDescriptor
     ODL_ENTER(); //####
     ODL_P1(&other); //####
     ODL_EXIT_P(this); //####
-} // FilePathArgumentDescriptor::FilePathArgumentDescriptor
+} // nImO::FilePathArgumentDescriptor::FilePathArgumentDescriptor
 
-FilePathArgumentDescriptor::FilePathArgumentDescriptor
+nImO::FilePathArgumentDescriptor::FilePathArgumentDescriptor
     (FilePathArgumentDescriptor &&  other)
     noexcept :
         inherited{std::move(other)}, _defaultSet{std::exchange(other._defaultSet, false)}, _forOutput{std::exchange(other._forOutput, false)},
@@ -197,14 +195,14 @@ FilePathArgumentDescriptor::FilePathArgumentDescriptor
     ODL_ENTER(); //####
     ODL_P1(&other); //####
     ODL_EXIT_P(this); //####
-} // FilePathArgumentDescriptor::FilePathArgumentDescriptor
+} // nImO::FilePathArgumentDescriptor::FilePathArgumentDescriptor
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
 #endif // defined(__APPLE__)
 
 void
-FilePathArgumentDescriptor::addFieldsToMap
+nImO::FilePathArgumentDescriptor::addFieldsToMap
     (SpMap  theMap)
 {
     ODL_OBJENTER(); //####
@@ -215,10 +213,10 @@ FilePathArgumentDescriptor::addFieldsToMap
     theMap->addValue(std::make_shared<String>(kForOutputParameterKey), std::make_shared<Logical>(_forOutput));
     theMap->addValue(std::make_shared<String>(kUseRandomPathParameterKey), std::make_shared<Logical>(_useRandomPath));
     ODL_OBJEXIT(); //####
-} // FilePathArgumentDescriptor::addFieldsToMap
+} // nImO::FilePathArgumentDescriptor::addFieldsToMap
 
-UpBaseArgumentDescriptor
-FilePathArgumentDescriptor::clone
+nImO::UpBaseArgumentDescriptor
+nImO::FilePathArgumentDescriptor::clone
     (void)
     const
 {
@@ -227,10 +225,10 @@ FilePathArgumentDescriptor::clone
 
     ODL_OBJEXIT_P(result.get());
     return result;
-} // FilePathArgumentDescriptor::clone
+} // nImO::FilePathArgumentDescriptor::clone
 
 std::string
-FilePathArgumentDescriptor::describe
+nImO::FilePathArgumentDescriptor::describe
     (void)
 {
     ODL_OBJENTER(); //####
@@ -239,10 +237,10 @@ FilePathArgumentDescriptor::describe
     result += ", a file path for "s + (_forOutput ? "output"s : "input"s) + " with a default value of "s + getDefaultValue();
     ODL_OBJEXIT_s(result); //####
     return result;
-} // FilePathArgumentDescriptor::describe
+} // nImO::FilePathArgumentDescriptor::describe
 
 std::string
-FilePathArgumentDescriptor::getDefaultValue
+nImO::FilePathArgumentDescriptor::getDefaultValue
     (void)
 {
     ODL_OBJENTER(); //####
@@ -262,10 +260,10 @@ FilePathArgumentDescriptor::getDefaultValue
     }
     ODL_OBJEXIT_s(inherited::getDefaultValue()); //####
     return inherited::getDefaultValue();
-} // FilePathArgumentDescriptor::getDefaultValue
+} // nImO::FilePathArgumentDescriptor::getDefaultValue
 
 std::string
-FilePathArgumentDescriptor::getPrintableDefaultValue
+nImO::FilePathArgumentDescriptor::getPrintableDefaultValue
     (void)
 {
     ODL_OBJENTER(); //####
@@ -273,18 +271,18 @@ FilePathArgumentDescriptor::getPrintableDefaultValue
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // FilePathArgumentDescriptor::getPrintableDefaultValue
+} // nImO::FilePathArgumentDescriptor::getPrintableDefaultValue
 
 nImO::ArgumentTypeTag
-FilePathArgumentDescriptor::getType
+nImO::FilePathArgumentDescriptor::getType
     (void)
     const
 {
     return ArgumentTypeTag::FilePathTypeTag;
-} // FilePathArgumentDescriptor::getType
+} // nImO::FilePathArgumentDescriptor::getType
 
 bool
-FilePathArgumentDescriptor::isForFiles
+nImO::FilePathArgumentDescriptor::isForFiles
     (Ref(bool)  isForOutput)
     const
 {
@@ -293,10 +291,10 @@ FilePathArgumentDescriptor::isForFiles
     isForOutput = _forOutput;
     ODL_OBJEXIT_B(true); //####
     return true;
-} // FilePathArgumentDescriptor::isForFiles
+} // nImO::FilePathArgumentDescriptor::isForFiles
 
-FilePathArgumentDescriptor &
-FilePathArgumentDescriptor::operator=
+nImO::FilePathArgumentDescriptor &
+nImO::FilePathArgumentDescriptor::operator=
     (CRef(FilePathArgumentDescriptor)   other)
 {
     ODL_OBJENTER(); //####
@@ -309,10 +307,10 @@ FilePathArgumentDescriptor::operator=
     }
     ODL_OBJEXIT_P(this); //####
     return *this;
-} // FilePathArgumentDescriptor::operator=
+} // nImO::FilePathArgumentDescriptor::operator=
 
-FilePathArgumentDescriptor &
-FilePathArgumentDescriptor::operator=
+nImO::FilePathArgumentDescriptor &
+nImO::FilePathArgumentDescriptor::operator=
     (FilePathArgumentDescriptor &&   other)
     noexcept
 {
@@ -329,10 +327,10 @@ FilePathArgumentDescriptor::operator=
     }
     ODL_OBJEXIT_P(this); //####
     return *this;
-} // FilePathArgumentDescriptor::operator=
+} // nImO::FilePathArgumentDescriptor::operator=
 
-SpBaseArgumentDescriptor
-FilePathArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
+nImO::SpBaseArgumentDescriptor
+nImO::FilePathArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
     (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
@@ -400,20 +398,20 @@ FilePathArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMem
     }
     ODL_EXIT_P(result.get()); //####
     return result;
-} // FilePathArgumentDescriptor::parseArgString
+} // nImO::FilePathArgumentDescriptor::parseArgString
 
 void
-FilePathArgumentDescriptor::setToDefaultValue
+nImO::FilePathArgumentDescriptor::setToDefaultValue
     (void)
 {
     ODL_OBJENTER(); //####
     setCurrentValue(getDefaultValue());
     ODL_S1s(getCurrentValue()); //####
     ODL_OBJEXIT(); //####
-} // FilePathArgumentDescriptor::setToDefaultValue
+} // nImO::FilePathArgumentDescriptor::setToDefaultValue
 
 void
-FilePathArgumentDescriptor::swap
+nImO::FilePathArgumentDescriptor::swap
     (Ref(FilePathArgumentDescriptor)    other)
 {
     ODL_OBJENTER(); //####
@@ -425,10 +423,10 @@ FilePathArgumentDescriptor::swap
     std::swap(_forOutput, other._forOutput);
     std::swap(_useRandomPath, other._useRandomPath);
     ODL_OBJEXIT(); //####
-} // FilePathArgumentDescriptor::swap
+} // nImO::FilePathArgumentDescriptor::swap
 
 std::string
-FilePathArgumentDescriptor::toString
+nImO::FilePathArgumentDescriptor::toString
     (void)
 {
     ODL_OBJENTER(); //####
@@ -440,10 +438,10 @@ FilePathArgumentDescriptor::toString
     NIMO_UNUSED_VAR_(oldDefault);
     ODL_OBJEXIT_s(result); //####
     return result;
-} // FilePathArgumentDescriptor::toString
+} // nImO::FilePathArgumentDescriptor::toString
 
 bool
-FilePathArgumentDescriptor::validate
+nImO::FilePathArgumentDescriptor::validate
     (CRef(std::string)  value)
 {
     ODL_OBJENTER(); //####
@@ -457,7 +455,7 @@ FilePathArgumentDescriptor::validate
     }
     ODL_OBJEXIT_B(isValid()); //####
     return isValid();
-} // FilePathArgumentDescriptor::validate
+} // nImO::FilePathArgumentDescriptor::validate
 
 #if defined(__APPLE__)
 # pragma mark Global functions

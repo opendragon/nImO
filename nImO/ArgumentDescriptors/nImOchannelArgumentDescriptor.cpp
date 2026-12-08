@@ -63,8 +63,6 @@
 # pragma mark Namespace references
 #endif // defined(__APPLE__)
 
-using namespace nImO;
-
 #if defined(__APPLE__)
 # pragma mark Private structures, constants and variables
 #endif // defined(__APPLE__)
@@ -85,7 +83,7 @@ using namespace nImO;
 # pragma mark Constructors and Destructors
 #endif // defined(__APPLE__)
 
-ChannelArgumentDescriptor::ChannelArgumentDescriptor
+nImO::ChannelArgumentDescriptor::ChannelArgumentDescriptor
     (CRef(std::string)  argName,
      CRef(std::string)  argDescription,
      const ArgumentMode argMode,
@@ -96,18 +94,18 @@ ChannelArgumentDescriptor::ChannelArgumentDescriptor
     ODL_S3s(argName, argDescription, defaultValue); //####
     ODL_I1(argMode); //####
     ODL_EXIT_P(this); //####
-} // ChannelArgumentDescriptor::ChannelArgumentDescriptor
+} // nImO::ChannelArgumentDescriptor::ChannelArgumentDescriptor
 
-ChannelArgumentDescriptor::ChannelArgumentDescriptor
+nImO::ChannelArgumentDescriptor::ChannelArgumentDescriptor
     (CRef(ChannelArgumentDescriptor)    other) :
         inherited{other}, _currentValue{other._currentValue}, _defaultValue{other._defaultValue}
 {
     ODL_ENTER(); //####
     ODL_P1(&other); //####
     ODL_EXIT_P(this); //####
-} // ChannelArgumentDescriptor::ChannelArgumentDescriptor
+} // nImO::ChannelArgumentDescriptor::ChannelArgumentDescriptor
 
-ChannelArgumentDescriptor::ChannelArgumentDescriptor
+nImO::ChannelArgumentDescriptor::ChannelArgumentDescriptor
     (ChannelArgumentDescriptor &&   other)
     noexcept :
         inherited{std::move(other)}, _currentValue{std::move(other._currentValue)},
@@ -116,14 +114,14 @@ ChannelArgumentDescriptor::ChannelArgumentDescriptor
     ODL_ENTER(); //####
     ODL_P1(&other); //####
     ODL_EXIT_P(this); //####
-} // ChannelArgumentDescriptor::ChannelArgumentDescriptor
+} // nImO::ChannelArgumentDescriptor::ChannelArgumentDescriptor
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
 #endif // defined(__APPLE__)
 
 void
-ChannelArgumentDescriptor::addFieldsToMap
+nImO::ChannelArgumentDescriptor::addFieldsToMap
     (SpMap  theMap)
 {
     ODL_OBJENTER(); //####
@@ -131,10 +129,10 @@ ChannelArgumentDescriptor::addFieldsToMap
     inherited::addFieldsToMap(theMap);
     theMap->addValue(std::make_shared<String>(kDefaultParameterKey), std::make_shared<String>(getDefaultValue()), true);
     ODL_OBJEXIT(); //####
-} // ChannelArgumentDescriptor::addFieldsToMap
+} // nImO::ChannelArgumentDescriptor::addFieldsToMap
 
-UpBaseArgumentDescriptor
-ChannelArgumentDescriptor::clone
+nImO::UpBaseArgumentDescriptor
+nImO::ChannelArgumentDescriptor::clone
     (void)
     const
 {
@@ -143,10 +141,10 @@ ChannelArgumentDescriptor::clone
 
     ODL_OBJEXIT_P(result.get());
     return result;
-} // ChannelArgumentDescriptor::clone
+} // nImO::ChannelArgumentDescriptor::clone
 
 std::string
-ChannelArgumentDescriptor::describe
+nImO::ChannelArgumentDescriptor::describe
     (void)
 {
     ODL_OBJENTER(); //####
@@ -155,10 +153,10 @@ ChannelArgumentDescriptor::describe
     result += ", a channel with a default value of "s + getDefaultValue();
     ODL_OBJEXIT_s(result); //####
     return result;
-} // ChannelArgumentDescriptor::describe
+} // nImO::ChannelArgumentDescriptor::describe
 
 std::string
-ChannelArgumentDescriptor::getDefaultValue
+nImO::ChannelArgumentDescriptor::getDefaultValue
     (void)
 {
     ODL_OBJENTER(); //####
@@ -166,10 +164,10 @@ ChannelArgumentDescriptor::getDefaultValue
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // ChannelArgumentDescriptor::getDefaultValue
+} // nImO::ChannelArgumentDescriptor::getDefaultValue
 
 std::string
-ChannelArgumentDescriptor::getPrintableDefaultValue
+nImO::ChannelArgumentDescriptor::getPrintableDefaultValue
     (void)
 {
     ODL_OBJENTER(); //####
@@ -177,10 +175,10 @@ ChannelArgumentDescriptor::getPrintableDefaultValue
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // ChannelArgumentDescriptor::getPrintableDefaultValue
+} // nImO::ChannelArgumentDescriptor::getPrintableDefaultValue
 
 std::string
-ChannelArgumentDescriptor::getProcessedValue
+nImO::ChannelArgumentDescriptor::getProcessedValue
     (void)
 {
     ODL_OBJENTER(); //####
@@ -192,18 +190,18 @@ ChannelArgumentDescriptor::getProcessedValue
     }
     ODL_OBJEXIT_s(result); //####
     return result;
-} // ChannelArgumentDescriptor::getProcessedValue
+} // nImO::ChannelArgumentDescriptor::getProcessedValue
 
 nImO::ArgumentTypeTag
-ChannelArgumentDescriptor::getType
+nImO::ChannelArgumentDescriptor::getType
     (void)
     const
 {
     return ArgumentTypeTag::ChannelTypeTag;
-} // ChannelArgumentDescriptor::getType
+} // nImO::ChannelArgumentDescriptor::getType
 
-ChannelArgumentDescriptor &
-ChannelArgumentDescriptor::operator=
+nImO::ChannelArgumentDescriptor &
+nImO::ChannelArgumentDescriptor::operator=
     (CRef(ChannelArgumentDescriptor)    other)
 {
     ODL_OBJENTER(); //####
@@ -216,10 +214,10 @@ ChannelArgumentDescriptor::operator=
     }
     ODL_OBJEXIT_P(this); //####
     return *this;
-} // ChannelArgumentDescriptor::operator=
+} // nImO::ChannelArgumentDescriptor::operator=
 
-ChannelArgumentDescriptor &
-ChannelArgumentDescriptor::operator=
+nImO::ChannelArgumentDescriptor &
+nImO::ChannelArgumentDescriptor::operator=
     (ChannelArgumentDescriptor &&   other)
     noexcept
 {
@@ -233,10 +231,10 @@ ChannelArgumentDescriptor::operator=
     }
     ODL_OBJEXIT_P(this); //####
     return *this;
-} // ChannelArgumentDescriptor::operator=
+} // nImO::ChannelArgumentDescriptor::operator=
 
-SpBaseArgumentDescriptor
-ChannelArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
+nImO::SpBaseArgumentDescriptor
+nImO::ChannelArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
     (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
@@ -259,10 +257,10 @@ ChannelArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMemb
     }
     ODL_EXIT_P(result.get()); //####
     return result;
-} // ChannelArgumentDescriptor::parseArgString
+} // nImO::ChannelArgumentDescriptor::parseArgString
 
 void
-ChannelArgumentDescriptor::setToDefaultValue
+nImO::ChannelArgumentDescriptor::setToDefaultValue
     (void)
 {
     ODL_OBJENTER(); //####
@@ -278,10 +276,10 @@ ChannelArgumentDescriptor::setToDefaultValue
     }
     ODL_P1(_currentValue.get()); //####
     ODL_OBJEXIT(); //####
-} // ChannelArgumentDescriptor::setToDefaultValue
+} // nImO::ChannelArgumentDescriptor::setToDefaultValue
 
 void
-ChannelArgumentDescriptor::swap
+nImO::ChannelArgumentDescriptor::swap
     (Ref(ChannelArgumentDescriptor) other)
 {
     ODL_OBJENTER(); //####
@@ -290,10 +288,10 @@ ChannelArgumentDescriptor::swap
     std::swap(_currentValue, other._currentValue);
     std::swap(_defaultValue, other._defaultValue);
     ODL_OBJEXIT(); //####
-} // ChannelArgumentDescriptor::swap
+} // nImO::ChannelArgumentDescriptor::swap
 
 std::string
-ChannelArgumentDescriptor::toString
+nImO::ChannelArgumentDescriptor::toString
     (void)
 {
     ODL_OBJENTER(); //####
@@ -301,10 +299,10 @@ ChannelArgumentDescriptor::toString
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // ChannelArgumentDescriptor::toString
+} // nImO::ChannelArgumentDescriptor::toString
 
 bool
-ChannelArgumentDescriptor::validate
+nImO::ChannelArgumentDescriptor::validate
     (CRef(std::string)  value)
 {
     ODL_OBJENTER(); //####
@@ -321,7 +319,7 @@ ChannelArgumentDescriptor::validate
     }
     ODL_OBJEXIT_B(isValid()); //####
     return isValid();
-} // ChannelArgumentDescriptor::validate
+} // nImO::ChannelArgumentDescriptor::validate
 
 #if defined(__APPLE__)
 # pragma mark Global functions

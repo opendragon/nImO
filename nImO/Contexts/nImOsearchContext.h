@@ -108,7 +108,7 @@ namespace nImO
              @return @c true if the Registry was launched. */
             bool
             findAndLaunchTheRegistry
-                (CRef(StringLambda) reportCallback = kDoNothingStringCallback);
+                (Ptr(CallbackWithString)    reportCallback = nullptr);
 
             /*! @brief Find the Registry if it's running.
              @param[out] connection The IP address and port of the Registry, if found.
@@ -116,15 +116,15 @@ namespace nImO
              @return @c true if the Registry is located. */
             bool
             findTheRegistry
-                (Ref(Connection)    connection,
-                 CRef(StringLambda) reportCallback = kDoNothingStringCallback);
+                (Ref(Connection)            connection,
+                 Ptr(CallbackWithString)    reportCallback = nullptr);
 
             /*! @brief Find the Registry if it's running.
              @param[in] reportCallback A callback to be used to report the launch activities.
              @return @c true if the Registry is located. */
             inline bool
             findTheRegistry
-                (CRef(StringLambda) reportCallback = kDoNothingStringCallback)
+                (Ptr(CallbackWithString)    reportCallback = nullptr)
             {
                 Connection  ignoredConnection;
 
@@ -224,7 +224,7 @@ namespace nImO
              @param[in] reportCallback A callback to be used to report the announcement activities. */
             void
             gatherAnnouncements
-                (CRef(StringLambda) reportCallback = kDoNothingStringCallback);
+                (Ptr(CallbackWithString)    reportCallback = nullptr);
 
             /*! @brief The function to call when a timer has expired.
              @param[in,out] timer The active timer object. */

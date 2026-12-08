@@ -132,7 +132,7 @@ nImO::InputOutputContext::addInputChannel
     ODL_OBJENTER(); //####
     ODL_S1s(path); //####
     auto        adjustedName{ConvertToLowerCase(path)};
-    auto        newChannel{std::make_shared<InChannel>(_receiveQueue, *this, adjustedName, _inputChannelMap.size())};
+    auto        newChannel{std::make_shared<InChannel>(_inputQueue, *this, adjustedName, _inputChannelMap.size())};
     const auto  result{_inputChannelMap.insert({adjustedName, newChannel})};
 
     if (result.second)
@@ -271,6 +271,17 @@ nImO::InputOutputContext::getInputChannelNames
     ODL_OBJEXIT(); //####
 } // nImO::InputOutputContext::getInputChannelNames
 
+nImO::SpReceivedData
+nImO::InputOutputContext::getNextMessage
+    (void)
+{
+    ODL_OBJENTER(); //####
+    SpReceivedData  received{_inputQueue.getNextMessage()};
+
+    ODL_OBJEXIT_P(received.get()); //####
+    return received;
+} // nImO::InputOutputContext::getNextMessage
+
 nImO::SpOutChannel
 nImO::InputOutputContext::getOutputChannel
     (CRef(std::string)  path)
@@ -371,7 +382,7 @@ nImO::InputOutputContext::stopInputQueue
     (void)
 {
     ODL_OBJENTER(); //####
-    _receiveQueue.stop();
+    _inputQueue.stop();
     ODL_OBJEXIT(); //####
 } // nImO::InputOutputContext::stopInputQueue
 
@@ -384,12 +395,14 @@ nImO::AddInputOutputHandlers
     (SpInputOutputContext   context,
      Ref(DescriptorVector)  argumentList,
      const bool             dontWait,
-     CRef(VoidLambda)     stopCallback,
-     Ptr(CallbackFunction)  addInputChannelCallback,
-     Ptr(CallbackFunction)  addOutputChannelCallback)
+     Ptr(CallbackWithVoid)  stopCallback,
+     Ptr(CallbackWithVoid)  addInputChannelCallback,
+     Ptr(CallbackWithVoid)  addOutputChannelCallback)
 {
     ODL_ENTER(); //####
-    ODL_P4(context.get(), &argumentList, addInputChannelCallback, addOutputChannelCallback); //####
+    ODL_P4(context.get(), &argumentList, stopCallback, addInputChannelCallback); //####
+    ODL_P1(addOutputChannelCallback); //####
+    ODL_B1(dontWait); //####
     // Note that we have to add our handlers first, since adding the standard handlers initiates an acceptor.
     if (context)
     {

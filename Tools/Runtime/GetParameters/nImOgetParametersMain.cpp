@@ -508,6 +508,7 @@ writeOutArgTypeDependentFields
             break;
 
     }
+    std::cout.flush();
 } // writeOutArgTypeDependentFields
 
 #if defined(__APPLE__)
@@ -712,6 +713,7 @@ main
                             ourContext->report("Problem getting the parameters of node "s + nodeName + ": "s + status.second + "."s);
                             exitCode = 1;
                         }
+                        std::cout.flush();
                     }
                     else
                     {

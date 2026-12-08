@@ -44,6 +44,8 @@
 #include <nImOmainSupport.h>
 #include <nImOregistryProxy.h>
 #include <nImOserviceOptions.h>
+#include <nImOstandardErrorCallback.h>
+#include <nImOstopInputCallback.h>
 
 //#include <odlEnable.h>
 #include <odlInclude.h>
@@ -126,20 +128,13 @@ main
             auto                ourContext{std::make_shared<nImO::FilterContext>(argc, argv, optionValues._missingMode, thisService, optionValues._logging, nodeName)};
             nImO::Connection    registryConnection;
             auto                longName{progName + " ["s + nodeName + "]"s};
-            auto                cleanup{[ourContext]
-                                        (void)
-                                            {
-                                                if (ourContext)
-                                                {
-                                                    ourContext->stopInputQueue();
-                                                }
-                                            }};
+            auto                cleanup{new nImO::StopInputCallback{ourContext.get()}};
 
             nImO::SetBreakHandler(cleanup);
             ourContext->setChannelLimits(1, 1);
             if (optionValues._autoLaunch)
             {
-                ourContext->findAndLaunchTheRegistry(nImO::kDoCerrStringCallback);
+                ourContext->findAndLaunchTheRegistry(new nImO::StandardErrorCallback);
             }
             nImO::AddInputOutputHandlers(ourContext, argumentList, false, cleanup);
             if (ourContext->findTheRegistry(registryConnection))
@@ -250,6 +245,7 @@ main
                                             auto    inChannel{ourContext->getInputChannel(inChannelPath)};
 
                                             std::cout << "Waiting for connections.\n";
+                                            std::cout.flush();
                                             ourContext->report("Waiting for connections."s);
                                             for ( ; nImO::gKeepRunning; )
                                             {

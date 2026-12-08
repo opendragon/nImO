@@ -63,8 +63,6 @@
 # pragma mark Namespace references
 #endif // defined(__APPLE__)
 
-using namespace nImO;
-
 #if defined(__APPLE__)
 # pragma mark Private structures, constants and variables
 #endif // defined(__APPLE__)
@@ -85,7 +83,7 @@ using namespace nImO;
 # pragma mark Constructors and Destructors
 #endif // defined(__APPLE__)
 
-LogicalArgumentDescriptor::LogicalArgumentDescriptor
+nImO::LogicalArgumentDescriptor::LogicalArgumentDescriptor
     (CRef(std::string)  argName,
      CRef(std::string)  argDescription,
      const ArgumentMode argMode,
@@ -97,18 +95,18 @@ LogicalArgumentDescriptor::LogicalArgumentDescriptor
     ODL_I1(argMode); //####
     ODL_B1(defaultValue); //####
     ODL_EXIT_P(this); //####
-} // LogicalArgumentDescriptor::LogicalArgumentDescriptor
+} // nImO::LogicalArgumentDescriptor::LogicalArgumentDescriptor
 
-LogicalArgumentDescriptor::LogicalArgumentDescriptor
+nImO::LogicalArgumentDescriptor::LogicalArgumentDescriptor
     (CRef(LogicalArgumentDescriptor)    other) :
         inherited{other}, _defaultValue{other._defaultValue}, _currentValue{other._currentValue}
 {
     ODL_ENTER(); //####
     ODL_P1(&other); //####
     ODL_EXIT_P(this); //####
-} // LogicalArgumentDescriptor::LogicalArgumentDescriptor
+} // nImO::LogicalArgumentDescriptor::LogicalArgumentDescriptor
 
-LogicalArgumentDescriptor::LogicalArgumentDescriptor
+nImO::LogicalArgumentDescriptor::LogicalArgumentDescriptor
     (LogicalArgumentDescriptor &&   other)
     noexcept :
         inherited{std::move(other)}, _defaultValue{std::exchange(other._defaultValue, false)}, _currentValue{std::exchange(other._currentValue, false)}
@@ -116,14 +114,14 @@ LogicalArgumentDescriptor::LogicalArgumentDescriptor
     ODL_ENTER(); //####
     ODL_P1(&other); //####
     ODL_EXIT_P(this); //####
-} // LogicalArgumentDescriptor::LogicalArgumentDescriptor
+} // nImO::LogicalArgumentDescriptor::LogicalArgumentDescriptor
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
 #endif // defined(__APPLE__)
 
 void
-LogicalArgumentDescriptor::addFieldsToMap
+nImO::LogicalArgumentDescriptor::addFieldsToMap
     (SpMap  theMap)
 {
     ODL_OBJENTER(); //####
@@ -131,10 +129,10 @@ LogicalArgumentDescriptor::addFieldsToMap
     inherited::addFieldsToMap(theMap);
     theMap->addValue(std::make_shared<String>(kDefaultParameterKey), std::make_shared<Logical>(_defaultValue));
     ODL_OBJEXIT(); //####
-} // LogicalArgumentDescriptor::addFieldsToMap
+} // nImO::LogicalArgumentDescriptor::addFieldsToMap
 
-UpBaseArgumentDescriptor
-LogicalArgumentDescriptor::clone
+nImO::UpBaseArgumentDescriptor
+nImO::LogicalArgumentDescriptor::clone
     (void)
     const
 {
@@ -143,10 +141,10 @@ LogicalArgumentDescriptor::clone
 
     ODL_OBJEXIT_P(result.get());
     return result;
-} // LogicalArgumentDescriptor::clone
+} // nImO::LogicalArgumentDescriptor::clone
 
 std::string
-LogicalArgumentDescriptor::describe
+nImO::LogicalArgumentDescriptor::describe
     (void)
 {
     ODL_OBJENTER(); //####
@@ -155,10 +153,10 @@ LogicalArgumentDescriptor::describe
     result += ", a logical with a default value of "s + getDefaultValue();
     ODL_OBJEXIT_s(result); //####
     return result;
-} // LogicalArgumentDescriptor::describe
+} // nImO::LogicalArgumentDescriptor::describe
 
 std::string
-LogicalArgumentDescriptor::getDefaultValue
+nImO::LogicalArgumentDescriptor::getDefaultValue
     (void)
 {
     ODL_OBJENTER(); //####
@@ -166,10 +164,10 @@ LogicalArgumentDescriptor::getDefaultValue
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // LogicalArgumentDescriptor::getDefaultValue
+} // nImO::LogicalArgumentDescriptor::getDefaultValue
 
 std::string
-LogicalArgumentDescriptor::getPrintableDefaultValue
+nImO::LogicalArgumentDescriptor::getPrintableDefaultValue
     (void)
 {
     ODL_OBJENTER(); //####
@@ -177,10 +175,10 @@ LogicalArgumentDescriptor::getPrintableDefaultValue
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // LogicalArgumentDescriptor::getPrintableDefaultValue
+} // nImO::LogicalArgumentDescriptor::getPrintableDefaultValue
 
 std::string
-LogicalArgumentDescriptor::getProcessedValue
+nImO::LogicalArgumentDescriptor::getProcessedValue
     (void)
 {
     ODL_OBJENTER(); //####
@@ -188,28 +186,28 @@ LogicalArgumentDescriptor::getProcessedValue
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // LogicalArgumentDescriptor::getProcessedValue
+} // nImO::LogicalArgumentDescriptor::getProcessedValue
 
 nImO::ArgumentTypeTag
-LogicalArgumentDescriptor::getType
+nImO::LogicalArgumentDescriptor::getType
     (void)
     const
 {
     return ArgumentTypeTag::LogicalTypeTag;
-} // LogicalArgumentDescriptor::getType
+} // nImO::LogicalArgumentDescriptor::getType
 
 bool
-LogicalArgumentDescriptor::isLogical
+nImO::LogicalArgumentDescriptor::isLogical
     (void)
     const
 {
     ODL_OBJENTER(); //####
     ODL_OBJEXIT_B(true); //####
     return true;
-} // LogicalArgumentDescriptor::isLogical
+} // nImO::LogicalArgumentDescriptor::isLogical
 
-LogicalArgumentDescriptor &
-LogicalArgumentDescriptor::operator=
+nImO::LogicalArgumentDescriptor &
+nImO::LogicalArgumentDescriptor::operator=
     (CRef(LogicalArgumentDescriptor)    other)
 {
     ODL_OBJENTER(); //####
@@ -222,10 +220,10 @@ LogicalArgumentDescriptor::operator=
     }
     ODL_OBJEXIT_P(this); //####
     return *this;
-} // LogicalArgumentDescriptor::operator=
+} // nImO::LogicalArgumentDescriptor::operator=
 
-LogicalArgumentDescriptor &
-LogicalArgumentDescriptor::operator=
+nImO::LogicalArgumentDescriptor &
+nImO::LogicalArgumentDescriptor::operator=
     (LogicalArgumentDescriptor &&   other)
     noexcept
 {
@@ -239,10 +237,10 @@ LogicalArgumentDescriptor::operator=
     }
     ODL_OBJEXIT_P(this); //####
     return *this;
-} // LogicalArgumentDescriptor::operator=
+} // nImO::LogicalArgumentDescriptor::operator=
 
-SpBaseArgumentDescriptor
-LogicalArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
+nImO::SpBaseArgumentDescriptor
+nImO::LogicalArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMember
     (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
@@ -290,20 +288,20 @@ LogicalArgumentDescriptor::parseArgString // cppcheck-suppress duplInheritedMemb
     }
     ODL_EXIT_P(result.get()); //####
     return result;
-} // LogicalArgumentDescriptor::parseArgString
+} // nImO::LogicalArgumentDescriptor::parseArgString
 
 void
-LogicalArgumentDescriptor::setToDefaultValue
+nImO::LogicalArgumentDescriptor::setToDefaultValue
     (void)
 {
     ODL_OBJENTER(); //####
     _currentValue = _defaultValue;
     ODL_B1(_currentValue); //####
     ODL_OBJEXIT(); //####
-} // LogicalArgumentDescriptor::setToDefaultValue
+} // nImO::LogicalArgumentDescriptor::setToDefaultValue
 
 void
-LogicalArgumentDescriptor::swap
+nImO::LogicalArgumentDescriptor::swap
     (Ref(LogicalArgumentDescriptor)   other)
 {
     ODL_OBJENTER(); //####
@@ -312,10 +310,10 @@ LogicalArgumentDescriptor::swap
     std::swap(_defaultValue, other._defaultValue);
     std::swap(_currentValue, other._currentValue);
     ODL_OBJEXIT(); //####
-} // LogicalArgumentDescriptor::swap
+} // nImO::LogicalArgumentDescriptor::swap
 
 std::string
-LogicalArgumentDescriptor::toString
+nImO::LogicalArgumentDescriptor::toString
     (void)
 {
     ODL_OBJENTER(); //####
@@ -323,10 +321,10 @@ LogicalArgumentDescriptor::toString
 
     ODL_OBJEXIT_s(result); //####
     return result;
-} // LogicalArgumentDescriptor::toString
+} // nImO::LogicalArgumentDescriptor::toString
 
 bool
-LogicalArgumentDescriptor::validate
+nImO::LogicalArgumentDescriptor::validate
     (CRef(std::string)  value)
 {
     ODL_OBJENTER(); //####
@@ -361,7 +359,7 @@ LogicalArgumentDescriptor::validate
     }
     ODL_OBJEXIT_B(isValid()); //####
     return isValid();
-} // LogicalArgumentDescriptor::validate
+} // nImO::LogicalArgumentDescriptor::validate
 
 #if defined(__APPLE__)
 # pragma mark Global functions

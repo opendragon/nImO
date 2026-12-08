@@ -42,6 +42,8 @@
 #include <nImOmainSupport.h>
 #include <nImOregistryProxy.h>
 #include <nImOserviceOptions.h>
+#include <nImOstandardErrorCallback.h>
+#include <nImOstopInputCallback.h>
 
 //#include <odlEnable.h>
 #include <odlInclude.h>
@@ -123,20 +125,13 @@ main
             auto                ourContext{std::make_shared<nImO::SinkContext>(argc, argv, thisService, optionValues._logging, nodeName)};
             nImO::Connection    registryConnection;
             auto                longName{progName + " ["s + nodeName + "]"s};
-            auto                cleanup{[ourContext]
-                                        (void)
-                                          {
-                                              if (ourContext)
-                                              {
-                                                  ourContext->stopInputQueue();
-                                              }
-                                          }};
+            auto                cleanup{new nImO::StopInputCallback{ourContext.get()}};
 
             nImO::SetBreakHandler(cleanup);
             ourContext->setChannelLimits(1, 0);
             if (optionValues._autoLaunch)
             {
-                ourContext->findAndLaunchTheRegistry(nImO::kDoCerrStringCallback);
+                ourContext->findAndLaunchTheRegistry(new nImO::StandardErrorCallback);
             }
             nImO::AddInputOutputHandlers(ourContext, argumentList, false, cleanup);
             if (ourContext->findTheRegistry(registryConnection))
@@ -209,6 +204,7 @@ main
                                         auto    inChannel{ourContext->getInputChannel(inChannelPath)};
 
                                         std::cout << "Waiting for connection.\n";
+                                        std::cout.flush();
                                         ourContext->report("Waiting for connection."s);
                                         for ( ; nImO::gKeepRunning; )
                                         {
@@ -229,34 +225,41 @@ main
                                     for ( ; nImO::gKeepRunning; )
                                     {
                                         boost::this_thread::yield();
-                                        auto    nextData{ourContext->getNextMessage()};
 
-                                        if (nImO::gKeepRunning)
+                                        if (ourContext->hasMessage())
                                         {
-                                            if (nextData)
+                                            auto    nextData{ourContext->getNextMessage()};
+
+                                            if (nImO::gKeepRunning)
                                             {
-                                                auto                contents{nextData->_receivedMessage};
-                                                bool                okSoFar;
-                                                nImO::StringBuffer  buff;
+                                                if (nextData)
+                                                {
+                                                    auto                contents{nextData->_receivedMessage};
+                                                    bool                okSoFar;
+                                                    nImO::StringBuffer  buff;
 
-                                                contents->printToStringBuffer(buff);
-                                                auto    valString{buff.getString()};
+                                                    contents->printToStringBuffer(buff);
+                                                    if (isInSignal)
+                                                    {
+                                                        okSoFar = ((nullptr != contents->asNumber()) || (nullptr != contents->asLogical()));
+                                                    }
+                                                    else
+                                                    {
+                                                        okSoFar = true;
+                                                    }
+                                                    ODL_B1(okSoFar); //####
+                                                    auto    valString{buff.getString()};
 
-                                                if (isInSignal)
-                                                {
-                                                    okSoFar = ((nullptr != contents->asNumber()) || (nullptr != contents->asLogical()));
-                                                }
-                                                else
-                                                {
-                                                    okSoFar = true;
-                                                }
-                                                if (okSoFar)
-                                                {
-                                                    std::cout << valString << "\n";
-                                                }
-                                                else
-                                                {
-                                                    std::cout << "Non-numeric or non-logical seen '" << valString << "'.\n";
+                                                    ODL_S1s(valString); //####
+                                                    if (okSoFar)
+                                                    {
+                                                        std::cout << valString << "\n";
+                                                    }
+                                                    else
+                                                    {
+                                                        std::cout << "Non-numeric or non-logical seen '" << valString << "'.\n";
+                                                    }
+                                                    std::cout.flush();
                                                 }
                                             }
                                         }

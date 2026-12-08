@@ -151,6 +151,7 @@ nImO::OutChannel::send
                     EncodeBytesAsMIME(outVec, asString);
                     auto    outString{PackageMessage(outVec)};
 
+                    ODL_S1s(*outString); //####
                     // send the encoded message to the receiver
                     if (TransportType::kUDP == _connection._transport)
                     {
@@ -216,6 +217,7 @@ nImO::OutChannel::send
                                                             }
                                                          });
                             }
+                            else{ODL_B1(_tcpConnected);}
                             okSoFar = true;
                             ODL_B1(okSoFar); //####
                         }

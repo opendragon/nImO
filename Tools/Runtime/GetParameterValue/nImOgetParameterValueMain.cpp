@@ -152,6 +152,7 @@ main
                         if (status.first)
                         {
                             std::cout << "Value: "s << handler->result() << "\n";
+                            std::cout.flush();
                         }
                         else
                         {

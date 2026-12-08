@@ -943,9 +943,10 @@ nImO::SearchContext::executeBrowser
 
 bool
 nImO::SearchContext::findAndLaunchTheRegistry
-    (CRef(StringLambda) reportCallback)
+    (Ptr(CallbackWithString)    reportCallback)
 {
     ODL_OBJENTER(); //####
+    ODL_P1(reportCallback); //####
     bool    launched{false};
     bool    wasEnabled{lWaitForRegistry};
 
@@ -1022,11 +1023,11 @@ nImO::SearchContext::findAndLaunchTheRegistry
 
 bool
 nImO::SearchContext::findTheRegistry
-    (Ref(Connection)    connection,
-     CRef(StringLambda) reportCallback)
+    (Ref(Connection)            connection,
+     Ptr(CallbackWithString)    reportCallback)
 {
     ODL_OBJENTER(); //####
-    ODL_P1(&connection); //####
+    ODL_P2(&connection, reportCallback); //####
     bool    found{false};
 
     if (lWaitForRegistry && ((! _havePort) || (! _haveAddress)))
@@ -1046,9 +1047,10 @@ nImO::SearchContext::findTheRegistry
 
 void
 nImO::SearchContext::gatherAnnouncements
-    (CRef(StringLambda) reportCallback)
+    (Ptr(CallbackWithString)    reportCallback)
 {
     ODL_OBJENTER(); //####
+    ODL_P1(reportCallback); //####
     if (_startBrowser && (RegistryMode::kUnknown != _registrySearchMode))
     {
         bool    okSoFar{true};

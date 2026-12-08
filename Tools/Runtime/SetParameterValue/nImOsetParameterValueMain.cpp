@@ -158,6 +158,7 @@ main
                         if (status.first)
                         {
                             std::cout << "Previous value: "s << handler->result() << "\n";
+                            std::cout.flush();
                         }
                         else
                         {

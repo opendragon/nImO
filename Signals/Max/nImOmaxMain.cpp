@@ -46,6 +46,8 @@
 #include <nImOmainSupport.h>
 #include <nImOregistryProxy.h>
 #include <nImOserviceOptions.h>
+#include <nImOstandardErrorCallback.h>
+#include <nImOstopInputCallback.h>
 
 //#include <odlEnable.h>
 #include <odlInclude.h>
@@ -81,7 +83,7 @@
 #endif // defined(__APPLE__)
 
 /*! @brief A class to accumulate received values. */
-class MaximumValueCollector final : public nImO::CallbackFunction
+class MaximumValueCollector final : public nImO::CallbackWithVoid
 {
     public :
         // Public type definitions.
@@ -93,7 +95,7 @@ class MaximumValueCollector final : public nImO::CallbackFunction
         // Private type definitions.
 
         /*! @brief The class that this class is derived from. */
-        using inherited = CallbackFunction;
+        using inherited = CallbackWithVoid;
 
     public :
         // Public methods.
@@ -271,20 +273,13 @@ main
                     basePath = "/"s + basePath;
                 }
             }
-            auto                cleanup{[ourContext]
-                                        (void)
-                                            {
-                                                if (ourContext)
-                                                {
-                                                    ourContext->stopInputQueue();
-                                                }
-                                            }};
+            auto    cleanup{new nImO::StopInputCallback{ourContext.get()}};
 
             nImO::SetBreakHandler(cleanup);
             ourContext->setChannelLimits(nImO::kUnlimitedChannels, 1);
             if (optionValues._autoLaunch)
             {
-                ourContext->findAndLaunchTheRegistry(nImO::kDoCerrStringCallback);
+                ourContext->findAndLaunchTheRegistry(new nImO::StandardErrorCallback);
             }
             nImO::AddInputOutputHandlers(ourContext, argumentList, false, cleanup, addInputChannelCallback);
             if (ourContext->findTheRegistry(registryConnection))
@@ -386,6 +381,7 @@ main
                                         if (optionValues._waitForConnections)
                                         {
                                             std::cout << "Waiting for connections.\n";
+                                            std::cout.flush();
                                             ourContext->report("Waiting for connections."s);
                                             for ( ; nImO::gKeepRunning; )
                                             {

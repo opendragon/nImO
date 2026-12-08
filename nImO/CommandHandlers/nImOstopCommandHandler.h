@@ -39,7 +39,7 @@
 #if (! defined(nImOstopCommandHandler_H_))
 # define nImOstopCommandHandler_H_ /* Header guard */
 
-# include <nImOcallbackFunction.h>
+# include <nImOcallbackWithVoid.h>
 # include <nImOcommandHandler.h>
 
 # if defined(__APPLE__)
@@ -79,7 +79,7 @@ namespace nImO
              @param[in] callback The function to invoke when the command is received. */
             StopCommandHandler // cppcheck-suppress noExplicitConstructor
                 (SpServiceContext       owner,
-                 CRef(VoidLambda)   callback = kDoNothingVoidCallback);
+                 Ptr(CallbackWithVoid)  callback);
 
             /*! @brief Handle the command, returning @c true if successful.
              @param[in] socket The socket where the response should be sent.
@@ -110,7 +110,7 @@ namespace nImO
             // Private fields.
 
             /*! @brief A function to invoke when the command is triggered via doIt(). */
-            VoidLambda  _callback{kDoNothingVoidCallback};
+            Ptr(CallbackWithVoid)   _callback{nullptr};
 
     }; // StopCommandHandler
 

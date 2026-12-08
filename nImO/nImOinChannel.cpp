@@ -142,7 +142,7 @@ nImO::InChannel::receiveTcpMessages
                                             std::string receivedAsString{buffers_begin(rB->data()), buffers_end(rB->data())};
                                             auto        trimmed{UnpackageMessage(receivedAsString)};
 
-                                            ODL_S1s(trimmed); //####
+                                            ODL_S2s(receivedAsString, trimmed); //####
 #if defined(nImO_ChattyTcpUdpLogging)
                                             _context.report("Got message."s);
 #endif /* defined(nImO_ChattyTcpUdpLogging) */
@@ -153,6 +153,7 @@ nImO::InChannel::receiveTcpMessages
                                         }
                                     });
     }
+    else{ODL_B1(gKeepRunning);}
     ODL_EXIT(); //####
 } // nImO::InChannel::receiveTcpMessages
 

@@ -38,11 +38,13 @@
 
 #include <Containers/nImOstringBuffer.h>
 #include <Contexts/nImOsourceContext.h>
-#include <nImOcallbackFunction.h>
+#include <nImOcallbackWithVoid.h>
 #include <nImOchannelName.h>
 #include <nImOmainSupport.h>
 #include <nImOregistryProxy.h>
 #include <nImOserviceOptions.h>
+#include <nImOstandardErrorCallback.h>
+#include <nImOstopInputCallback.h>
 
 #include <chrono>
 
@@ -72,6 +74,9 @@ using namespace std::chrono_literals;
 #if defined(__APPLE__)
 # pragma mark Private structures, constants and variables
 #endif // defined(__APPLE__)
+
+/*! @brief A string used to signal that the input needs to be flushed due to garbage entries. */
+static const std::string    kInputFlushString{"!!!"s};
 
 /*! @brief Used to indicate that there is some received text. */
 static std::condition_variable lReceivedCondition;
@@ -157,20 +162,13 @@ main
             auto                ourContext{std::make_shared<nImO::SourceContext>(argc, argv, thisService, optionValues._logging, nodeName)};
             nImO::Connection    registryConnection;
             auto                longName{progName + " ["s + nodeName + "]"s};
-            auto                cleanup{[ourContext]
-                                        (void)
-                                          {
-                                              if (ourContext)
-                                              {
-                                                  ourContext->stopInputQueue();
-                                              }
-                                          }};
+            auto                cleanup{new nImO::StopInputCallback{ourContext.get()}};
 
             nImO::SetBreakHandler(cleanup);
             ourContext->setChannelLimits(0, 1);
             if (optionValues._autoLaunch)
             {
-                ourContext->findAndLaunchTheRegistry(nImO::kDoCerrStringCallback);
+                ourContext->findAndLaunchTheRegistry(new nImO::StandardErrorCallback);
             }
             nImO::AddInputOutputHandlers(ourContext, argumentList, false, cleanup);
             if (ourContext->findTheRegistry(registryConnection))
@@ -245,6 +243,7 @@ main
                                         if (optionValues._waitForConnections)
                                         {
                                             std::cout << "Waiting for connection.\n";
+                                            std::cout.flush();
                                             ourContext->report("Waiting for connection."s);
                                             for ( ; nImO::gKeepRunning; )
                                             {
@@ -288,29 +287,40 @@ main
                                             }
                                             if (nImO::gKeepRunning)
                                             {
-                                                inBuffer.addString("\n" + inLine);
-                                                inLine.clear();
-                                                if (auto readValue{inBuffer.convertToValue()}; readValue)
+                                                if (kInputFlushString == inLine)
                                                 {
                                                     inBuffer.reset();
-                                                    if (nImO::gKeepRunning)
+                                                }
+                                                else
+                                                {
+                                                    inBuffer.addString("\n" + inLine);
+                                                    inLine.clear();
+                                                    if (auto readValue{inBuffer.convertToValue()}; readValue)
                                                     {
-                                                        bool    okToSend;
-
-                                                        if (isOutSignal)
+                                                        inBuffer.reset();
+                                                        if (nImO::gKeepRunning)
                                                         {
-                                                            if (nullptr == readValue->asNumber())
+                                                            bool    okToSend;
+
+                                                            if (isOutSignal)
                                                             {
-                                                                if (nullptr == readValue->asLogical())
+                                                                if (nullptr == readValue->asNumber())
                                                                 {
-                                                                    nImO::StringBuffer  buff;
+                                                                    if (nullptr == readValue->asLogical())
+                                                                    {
+                                                                        nImO::StringBuffer  buff;
 
-                                                                    readValue->printToStringBuffer(buff);
-                                                                    auto    valString{buff.getString()};
+                                                                        readValue->printToStringBuffer(buff);
+                                                                        auto    valString{buff.getString()};
 
-                                                                    ourContext->report("Value '"s + valString + "' cannot be used with SIGNAL channels; ignored."s);
-                                                                    std::cerr << "Value '" << valString << "' cannot be used with SIGNAL channels; ignored.\n";
-                                                                    okToSend = false;
+                                                                        ourContext->report("Value '"s + valString + "' cannot be used with SIGNAL channels; ignored."s);
+                                                                        std::cerr << "Value '" << valString << "' cannot be used with SIGNAL channels; ignored.\n";
+                                                                        okToSend = false;
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        okToSend = true;
+                                                                    }
                                                                 }
                                                                 else
                                                                 {
@@ -321,24 +331,21 @@ main
                                                             {
                                                                 okToSend = true;
                                                             }
-                                                        }
-                                                        else
-                                                        {
-                                                            okToSend = true;
-                                                        }
-                                                        if (okToSend)
-                                                        {
-                                                            if (! outChannel->send(readValue))
+                                                            if (okToSend)
                                                             {
-                                                                ourContext->report("Problem sending to '"s + outChannelPath + "'."s);
-                                                                std::cerr << "Problem sending to " << outChannelPath << ".\n";
-                                                                exitCode = 1;
-                                                                break;
+                                                                if (! outChannel->send(readValue))
+                                                                {
+                                                                    ourContext->report("Problem sending to '"s + outChannelPath + "'."s);
+                                                                    std::cerr << "Problem sending to " << outChannelPath << ".\n";
+                                                                    exitCode = 1;
+                                                                    break;
 
+                                                                }
                                                             }
                                                         }
                                                     }
                                                 }
+
                                             }
                                         }
                                         if (! nImO::gPendingStop)

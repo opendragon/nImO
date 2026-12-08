@@ -120,6 +120,7 @@ nImO::DecodeMIMEToBytes
     (CRef(StdStringVector)  inValue,
      Ref(ByteVector)        outBytes)
 {
+    ODL_ENTER(); //####
     bool        okSoFar{true};
     uint8_t     group6[4];
     uint8_t     group8[3];
@@ -212,6 +213,7 @@ nImO::DecodeMIMEToBytes
             }
         }
     }
+    ODL_EXIT_B(okSoFar); //####
     return okSoFar;
 } // nImO::DecodeMIMEToBytes
 
@@ -220,10 +222,14 @@ nImO::DecodeMIMEToBytes
     (CRef(std::string)  inValue,
      Ref(ByteVector)    outBytes)
 {
+    ODL_ENTER(); //####
     StdStringVector tempValues;
 
     boost::split(tempValues, inValue, boost::is_any_of("\n"));
-    return DecodeMIMEToBytes(tempValues, outBytes);
+    auto    okSoFar{DecodeMIMEToBytes(tempValues, outBytes)};
+
+    ODL_EXIT_B(okSoFar); //####
+    return okSoFar;
 } // nImO::DecodeMIMEToBytes
 
 void
@@ -232,6 +238,8 @@ nImO::EncodeBytesAsMIME
      CPtr(void)             inBytes,
      const size_t           numBytes)
 {
+    ODL_ENTER(); //####
+    ODL_I1(numBytes); //####
     auto        rawBytes{StaticCast(CPtr(uint8_t), inBytes)};
     uint8_t     group8[3];
     uint8_t     group6[4];
@@ -243,6 +251,7 @@ nImO::EncodeBytesAsMIME
     size_t  numQuads{(numBytes + 2) / 3};
     size_t  numRows{((4 * numQuads) + kMaxMIMELine - 1) / kMaxMIMELine};
 
+    ODL_I2(numQuads, numRows); //####
     outValue.reserve(numRows);
     for (size_t ii{0}; ii < numBytes; ++ii)
     {
@@ -257,6 +266,7 @@ nImO::EncodeBytesAsMIME
             {
                 if (kMaxMIMELine <= line.length())
                 {
+                    ODL_S1s(line); //####
                     outValue.push_back(line);
                     line = ""s;
                 }
@@ -279,6 +289,7 @@ nImO::EncodeBytesAsMIME
         {
             if (kMaxMIMELine <= line.length())
             {
+                ODL_S1s(line); //####
                 outValue.push_back(line);
                 line = ""s;
             }
@@ -288,6 +299,7 @@ nImO::EncodeBytesAsMIME
         {
             if (kMaxMIMELine <= line.length())
             {
+                ODL_S1s(line); //####
                 outValue.push_back(line);
                 line = ""s;
             }
@@ -296,8 +308,10 @@ nImO::EncodeBytesAsMIME
     }
     if (! line.empty())
     {
+        ODL_S1s(line); //####
         outValue.push_back(line);
     }
+    ODL_EXIT(); //####
 } // nImO::EncodeBytesAsMIME
 
 #if defined(__APPLE__)

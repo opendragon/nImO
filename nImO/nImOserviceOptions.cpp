@@ -383,8 +383,8 @@ nImO::ProcessServiceOptions
     {
         ++descriptorCount;
     }
-    Ptr(Option_::Descriptor)    usage{new Option_::Descriptor[descriptorCount]};
-    Ptr(Option_::Descriptor)    usageWalker{usage};
+    auto    usage{new Option_::Descriptor[descriptorCount]};
+    auto    usageWalker{usage};
 
 #if MAC_OR_LINUX_OR_BSD_
     firstDescriptor.help = strdup(usageString.c_str());

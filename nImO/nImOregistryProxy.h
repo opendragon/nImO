@@ -162,15 +162,10 @@ namespace nImO
             /*! @brief Creates a new RegistryProxy.
              @param[in] context The application context to use.
              @param[in] connection The IP address and port of the Registry. */
-            inline static SpRegistryProxy
+            static SpRegistryProxy
             create
                 (SpNetworkingContext    context,
-                 CRef(Connection)       connection)
-            {
-                SpRegistryProxy newProxy{new RegistryProxy{context, connection}};
-
-                return newProxy;
-            }
+                 CRef(Connection)       connection);
 
             /*! @brief Get information on the channel stored in the Registry.
              @param[in] nodeName The name of the node for the channel to be located in the Registry.

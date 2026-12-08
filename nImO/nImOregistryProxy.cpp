@@ -1040,3 +1040,16 @@ nImO::ConvertApplicationListToMap
     ODL_EXIT_P(result.get()); //####
     return result;
 } // nImO::ConvertApplicationListToMap
+
+nImO::SpRegistryProxy
+nImO::RegistryProxy::create
+    (SpNetworkingContext    context,
+     CRef(Connection)       connection)
+{
+    ODL_ENTER(); //####
+    ODL_P2(context.get(), &connection); //####
+    SpRegistryProxy newProxy{new RegistryProxy{context, connection}};
+
+    ODL_EXIT_P(newProxy.get()); //####
+    return newProxy;
+} // nImO::RegistryProxy::create

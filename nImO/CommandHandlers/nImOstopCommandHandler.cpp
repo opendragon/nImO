@@ -81,7 +81,7 @@
 
 nImO::StopCommandHandler::StopCommandHandler
     (SpServiceContext       owner,
-     CRef(SimpleLambda)   callback) :
+     CRef(VoidLambda)   callback) :
         inherited{owner}, _callback(callback)
 {
     ODL_ENTER(); //####

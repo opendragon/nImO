@@ -152,7 +152,7 @@ void
 nImO::ServiceContext::addStandardHandlers
     (SpServiceContext   context,
      const bool         dontWait,
-     CRef(SimpleLambda) stopCallback)
+     CRef(VoidLambda) stopCallback)
 {
     ODL_ENTER(); //####
     ODL_P1(context.get()); //####

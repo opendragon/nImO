@@ -71,7 +71,7 @@
 # pragma mark Private structures, constants and variables
 #endif // defined(__APPLE__)
 
-static nImO::SimpleLambda   lSpecialSignalLambda = [](){};
+static nImO::VoidLambda lSpecialSignalLambda{nImO::kDoNothingVoidCallback};
 
 #if defined(__APPLE__)
 # pragma mark Global constants and variables
@@ -307,7 +307,7 @@ nImO::MakeOption
 
 void
 nImO::SetBreakHandler
-    (CRef(SimpleLambda) sigFunctor)
+    (CRef(VoidLambda) sigFunctor)
 {
     lSpecialSignalLambda = sigFunctor;
 } // nImO::SetBreakHandler

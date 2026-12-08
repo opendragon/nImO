@@ -120,7 +120,7 @@ namespace nImO
             addStandardHandlers
                 (SpServiceContext   context,
                  const bool         dontWait,
-                 CRef(SimpleLambda) stopCallback = kDoNothingCallback);
+                 CRef(VoidLambda) stopCallback = kDoNothingVoidCallback);
 
             /*! @brief Is this a ServiceContext?
              @return @c this. */

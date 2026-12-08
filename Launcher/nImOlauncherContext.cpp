@@ -116,7 +116,7 @@ void
 nImO::AddLauncherHandlers
     (SpLauncherContext  context,
      const bool         dontWait,
-     CRef(SimpleLambda) stopCallback)
+     CRef(VoidLambda) stopCallback)
 {
     ODL_ENTER(); //####
     ODL_P1(context.get()); //####

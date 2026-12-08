@@ -380,7 +380,7 @@ namespace nImO
         (SpInputOutputContext   context,
          Ref(DescriptorVector)  argumentList,
          const bool             dontWait = false,
-         CRef(SimpleLambda)     stopCallback = kDoNothingCallback,
+         CRef(VoidLambda)     stopCallback = kDoNothingVoidCallback,
          Ptr(CallbackFunction)  addInputChannelCallback = nullptr,
          Ptr(CallbackFunction)  addOutputChannelCallback = nullptr);
 

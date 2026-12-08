@@ -384,7 +384,7 @@ nImO::AddInputOutputHandlers
     (SpInputOutputContext   context,
      Ref(DescriptorVector)  argumentList,
      const bool             dontWait,
-     CRef(SimpleLambda)     stopCallback,
+     CRef(VoidLambda)     stopCallback,
      Ptr(CallbackFunction)  addInputChannelCallback,
      Ptr(CallbackFunction)  addOutputChannelCallback)
 {

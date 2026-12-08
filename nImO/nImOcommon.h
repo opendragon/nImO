@@ -931,14 +931,17 @@ namespace nImO
     /*! @brief The line length for command-line help output. */
     constexpr size_t    kHelpLineLength{250};
 
-    /*! @brief A callback function with a string argument that does writes to std::cerr. */
-    const auto  kDoCerrStringCallback = [](CRef(std::string) arg){std::cerr << arg << "\n";};
+    /*! @brief A callback function with a string argument that writes to std::cerr. */
+    const auto  kDoCerrStringCallback{[](CRef(std::string) arg){std::cerr << arg << "\n";}};
 
-    /*! @brief A callback function that does nothing. */
-    const auto  kDoNothingCallback = [](void){};
+    /*! @brief A callback function with a bool argument that does nothing. */
+    const auto  kDoNothingBoolCallback{[](const bool){}};
 
     /*! @brief A callback function with a string argument that does nothing. */
-    const auto  kDoNothingStringCallback = [](CRef(std::string)){};
+    const auto  kDoNothingStringCallback{[](CRef(std::string)){}};
+
+    /*! @brief A callback function that does nothing. */
+    const auto  kDoNothingVoidCallback{[](void){}};
 
     /*! @brief The standard copyright holder name to use for nImO-created executables. */
     const std::string   kCopyrightName{"OpenDragon"s};
@@ -970,11 +973,11 @@ namespace nImO
     /*! @brief A simple lambda function that has a bool argument to use for 'callbacks'. */
     using BoolLambda = std::function<void(const bool)>;
 
-    /*! @brief A simple lambda function to use for 'callbacks'. */
-    using SimpleLambda = std::function<void(void)>;
-
     /*! @brief A simple lambda function that has a string argument to use for 'callbacks'. */
     using StringLambda = std::function<void(CRef(std::string))>;
+
+    /*! @brief A simple lambda function to use for 'callbacks'. */
+    using VoidLambda = std::function<void(void)>;
 
     /*! @brief A byte array that is the same size as an integer. */
     using NumberAsBytes = uint8_t[sizeof(int64_t)];

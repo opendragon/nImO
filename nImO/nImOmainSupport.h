@@ -104,7 +104,7 @@ namespace nImO
      @param[in] sigFunctor The function lambda to be invoked. */
     void
     SetBreakHandler
-        (CRef(SimpleLambda) sigFunctor = kDoNothingCallback);
+        (CRef(VoidLambda) sigFunctor = kDoNothingVoidCallback);
 
     /*! @brief Remove a connection between two channels.
      @param[in] ourContext A context to use for requests.

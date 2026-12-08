@@ -601,7 +601,7 @@ main
                                             std::cout << nImO::kStartMapChar << " ";
                                         }
                                     }
-                                    bool    canHaveQuotes{(nImO::OutputFlavour::kFlavourJSON != optionValues._flavour) &&
+                                    auto    canHaveQuotes{(nImO::OutputFlavour::kFlavourJSON != optionValues._flavour) &&
                                                             (nImO::OutputFlavour::kFlavourNiMo != optionValues._flavour)};
                                     auto    nameFieldIter{aParamMap->find(std::make_shared<nImO::String>(nImO::kNameParameterKey))};
                                     auto    modeFieldIter{aParamMap->find(std::make_shared<nImO::String>(nImO::kModeParameterKey))};

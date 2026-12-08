@@ -970,7 +970,7 @@ main
 
             if (ConvertToInt64(argv[1], selector) && (0 < selector))
             {
-                bool    expected{('t' == *argv[2]) || ('T' == *argv[2])};
+                auto    expected{('t' == *argv[2]) || ('T' == *argv[2])};
 
                 SetSignalHandlers(catchSignal);
                 ODL_B1(expected); //####

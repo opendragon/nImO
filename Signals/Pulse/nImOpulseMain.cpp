@@ -253,7 +253,7 @@ main
                                                 double  actualValue;
                                                 auto    numMilliseconds{StaticCast(int, 1000.0 * firstArg->getCurrentValue())};
                                                 auto    delayTime{std::chrono::milliseconds(numMilliseconds / 2)};
-                                                bool    valueIsRandom{secondArg->getCurrentValue()};
+                                                auto    valueIsRandom{secondArg->getCurrentValue()};
                                                 double  lowValue{thirdArg->getCurrentValue()};
                                                 double  highValue{fourthArg->getCurrentValue()};
 

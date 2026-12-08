@@ -139,7 +139,7 @@ main
                 {
                     if (statusWithInfo.second._found)
                     {
-                        bool    forOutput{secondArg->getCurrentValue()};
+                        auto    forOutput{secondArg->getCurrentValue()};
                         int64_t existingChannelCount{0};
 
                         if (forOutput)

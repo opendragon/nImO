@@ -240,7 +240,7 @@ main
 
                                     if (outChannel)
                                     {
-                                        bool    isOutSignal{nImO::kSignalType == optionValues._outType};
+                                        auto    isOutSignal{nImO::kSignalType == optionValues._outType};
 
                                         if (optionValues._waitForConnections)
                                         {

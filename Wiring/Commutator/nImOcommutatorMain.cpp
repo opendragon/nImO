@@ -294,7 +294,7 @@ main
                                                 if (contents)
                                                 {
                                                     size_t  thisChannel;
-                                                    bool    randomRouting{secondArg->getCurrentValue()};
+                                                    auto    randomRouting{secondArg->getCurrentValue()};
 
                                                     if (randomRouting)
                                                     {

@@ -394,7 +394,7 @@ nImO::Value::extractInt64FromMessage
 
     if (DataKind::Integer == (leadByte & DataKind::Mask))
     {
-        bool    isShort{DataKind::IntegerShortValue == (DataKind::IntegerSizeMask & leadByte)};
+        auto    isShort{DataKind::IntegerShortValue == (DataKind::IntegerSizeMask & leadByte)};
 
         ++position; // We can accept the lead byte
         ODL_I1(position); //####
@@ -402,7 +402,7 @@ nImO::Value::extractInt64FromMessage
         {
             ODL_LOG("(isShort)"); //####
             DataKind    shortBits{DataKind::IntegerShortValueValueMask & leadByte};
-            bool        isNegative{DataKind::IntegerShortValueSignBit == (DataKind::IntegerShortValueSignBit & leadByte)};
+            auto        isNegative{DataKind::IntegerShortValueSignBit == (DataKind::IntegerShortValueSignBit & leadByte)};
 
             if (isNegative)
             {

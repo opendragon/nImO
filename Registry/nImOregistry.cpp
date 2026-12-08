@@ -1115,7 +1115,7 @@ setupInsertIntoChannels
             auto    channelData{StaticCast(CPtr(ChannelInsertData), stuff)};
             auto    node{channelData->_node};
             auto    path{channelData->_path};
-            bool    isOutput{channelData->_isOutput};
+            auto    isOutput{channelData->_isOutput};
             auto    dataType{channelData->_dataType};
             auto    modes{channelData->_modes};
 

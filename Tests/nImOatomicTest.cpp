@@ -736,7 +736,7 @@ doTestStringBufferWithLogical
             {
                 if (auto stuff{std::make_unique<StringBuffer>()}; stuff)
                 {
-                    bool asBool{0 != value};
+                    auto    asBool{0 != value};
 
                     stuff->addBool(asBool);
                     auto    resultString{stuff->getString()};

@@ -154,7 +154,7 @@ nImO::Double::deeplyEqualTo
     ODL_OBJENTER(); //####
     ODL_P1(&other); //####
     ODL_B1(ignoreCase); //####
-    bool    result{&other == this};
+    auto    result{&other == this};
 
     if (! result)
     {
@@ -241,7 +241,7 @@ nImO::Double::extractValue
     ODL_X1(leadByte); //####
     SpValue result;
     bool    atEnd{false};
-    bool    isShort{DataKind::DoubleShortCount == (DataKind::DoubleCountMask & leadByte)};
+    auto    isShort{DataKind::DoubleShortCount == (DataKind::DoubleCountMask & leadByte)};
     int64_t howMany;
 
     ++position; // We will always accept the lead byte
@@ -286,7 +286,7 @@ nImO::Double::extractValue
     }
     if (0 < howMany)
     {
-        bool            okSoFar{(1 == howMany) || (nullptr != parentValue)};
+        auto            okSoFar{(1 == howMany) || (nullptr != parentValue)};
         NumberAsBytes   holder;
 
         if (! okSoFar)

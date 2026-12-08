@@ -276,8 +276,8 @@ main
 
                                     if (inChannel && outChannel)
                                     {
-                                        bool    isInSignal{nImO::kSignalType == optionValues._inType};
-                                        bool    isOutSignal{nImO::kSignalType == optionValues._outType};
+                                        auto    isInSignal{nImO::kSignalType == optionValues._inType};
+                                        auto    isOutSignal{nImO::kSignalType == optionValues._outType};
 
                                         if (optionValues._waitForConnections)
                                         {

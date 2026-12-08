@@ -202,7 +202,7 @@ main
                                 }
                                 if (0 == exitCode)
                                 {
-                                    bool    isInSignal{nImO::kSignalType == optionValues._inType};
+                                    auto    isInSignal{nImO::kSignalType == optionValues._inType};
 
                                     if (optionValues._waitForConnections)
                                     {

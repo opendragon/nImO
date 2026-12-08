@@ -117,7 +117,7 @@ main
         {
             nImO::NetworkingContext ourContext{"post"s, optionValues._logging};
             auto                    header{secondArg->getCurrentValue()};
-            bool                    readFromStdin{firstArg->getCurrentValue()};
+            auto                    readFromStdin{firstArg->getCurrentValue()};
 
             if (readFromStdin)
             {

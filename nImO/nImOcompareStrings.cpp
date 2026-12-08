@@ -102,7 +102,7 @@ nImO::CompareStrings::operator()
     ODL_S2(lhs.c_str(), rhs.c_str()); //####
     std::string lowerLeft{ConvertToLowerCase(lhs)};
     std::string lowerRight{ConvertToLowerCase(rhs)};
-    bool        result{lowerLeft < lowerRight};
+    auto        result{lowerLeft < lowerRight};
 
     ODL_OBJEXIT_B(result); //####
     return result;
@@ -118,7 +118,7 @@ nImO::CompareStrings::operator()
     ODL_S2s(lhs->getValue(), rhs->getValue()); //####
     std::string lowerLeft{ConvertToLowerCase(lhs->getValue())};
     std::string lowerRight{ConvertToLowerCase(rhs->getValue())};
-    bool        result{lowerLeft < lowerRight};
+    auto        result{lowerLeft < lowerRight};
 
     ODL_OBJEXIT_B(result); //####
     return result;

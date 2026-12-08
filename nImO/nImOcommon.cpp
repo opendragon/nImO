@@ -149,7 +149,7 @@ nImO::B2I
     ODL_ENTER(); //####
     ODL_P1(&inString); //####
     ODL_I1(numBytes); //####
-    bool                            isNegative{0 != (0x080 & inString[0])};
+    auto                            isNegative{0 != (0x080 & inString[0])};
     boost::endian::big_int64_buf_t  holder;
     int64_t                         result;
 

@@ -202,7 +202,7 @@ nImO::DateTime::readFromStringBuffer // cppcheck-suppress duplInheritedMember
         if ((! atEnd) && ((kSecondCharForDate == aChar) || (kSecondCharForTime == aChar) ||
                           (kAltSecondCharForDate == aChar) || (kAltSecondCharForTime == aChar)))
         {
-            bool    isDate{(kSecondCharForDate == aChar) || (kAltSecondCharForDate == aChar)};
+            auto    isDate{(kSecondCharForDate == aChar) || (kAltSecondCharForDate == aChar)};
             size_t  processed{0};
 
             if (isDate)

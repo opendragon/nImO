@@ -142,7 +142,7 @@ announcementServiceCallback
                     // "<hostname>.<_service-name>._tcp.local."
                     mDNS::record_t  answer;
                     // Send the answer, unicast or multicast depending on flag in query
-                    bool            unicast{0 != (rClass & MDNS_UNICAST_RESPONSE)};
+                    auto            unicast{0 != (rClass & MDNS_UNICAST_RESPONSE)};
 
                     answer.name = name;
                     answer.type = mDNS::kRecordTypePTR;
@@ -200,7 +200,7 @@ announcementServiceCallback
                             additional[additionalCount++] = serviceData._recordTXT[ii];
                         }
                         // Send the answer, unicast or multicast depending on flag in query
-                        bool    unicast{0 != (rClass & MDNS_UNICAST_RESPONSE)};
+                        auto    unicast{0 != (rClass & MDNS_UNICAST_RESPONSE)};
 
                         // Send the answer, unicast or multicast depending on flag in query
                         if (unicast)
@@ -252,7 +252,7 @@ announcementServiceCallback
                                 additional[additionalCount++] = serviceData._recordTXT[ii];
                             }
                             // Send the answer, unicast or multicast depending on flag in query
-                            bool    unicast{0 != (rClass & MDNS_UNICAST_RESPONSE)};
+                            auto    unicast{0 != (rClass & MDNS_UNICAST_RESPONSE)};
 
                             if (unicast)
                             {
@@ -297,7 +297,7 @@ announcementServiceCallback
                                     additional[additionalCount++] = serviceData._recordTXT[ii];
                                 }
                                 // Send the answer, unicast or multicast depending on flag in query
-                                bool    unicast{0 != (rClass & MDNS_UNICAST_RESPONSE)};
+                                auto    unicast{0 != (rClass & MDNS_UNICAST_RESPONSE)};
 
                                 if (unicast)
                                 {

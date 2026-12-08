@@ -170,7 +170,7 @@ nImO::String::deeplyEqualTo
     ODL_OBJENTER(); //####
     ODL_P1(&other); //####
     ODL_B1(ignoreCase); //####
-    bool    result{&other == this};
+    auto    result{&other == this};
 
     if (! result)
     {
@@ -259,7 +259,7 @@ nImO::String::extractValue
     ODL_X1(leadByte); //####
     SpValue result;
     bool    atEnd;
-    bool    isShort{DataKind::StringOrBlobShortLengthValue == (DataKind::StringOrBlobLengthMask & leadByte)};
+    auto    isShort{DataKind::StringOrBlobShortLengthValue == (DataKind::StringOrBlobLengthMask & leadByte)};
     size_t  numBytes{0};
 
     ++position; // We will always accept the lead byte
@@ -302,7 +302,7 @@ nImO::String::extractValue
     if (0 < numBytes)
     {
         auto    holder{std::make_unique<char[]>(numBytes + 1)};
-        bool    okSoFar{nullptr != holder};
+        auto    okSoFar{nullptr != holder};
 
         for (size_t ii{0}; okSoFar && (numBytes > ii); ++ii)
         {

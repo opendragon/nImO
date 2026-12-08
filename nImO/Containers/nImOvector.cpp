@@ -205,7 +205,7 @@ nImO::Vector::deeplyEqualTo
     ODL_OBJENTER(); //####
     ODL_P1(&other); //####
     ODL_B1(ignoreCase); //####
-    bool    result{&other == this};
+    auto    result{&other == this};
 
     if (! result)
     {
@@ -333,7 +333,7 @@ nImO::Vector::extractValue
     ODL_X1(leadByte); //####
     SpValue result;
     bool    atEnd;
-    bool    isEmpty{DataKind::OtherContainerEmptyValue == (DataKind::OtherContainerEmptyMask & leadByte)};
+    auto    isEmpty{DataKind::OtherContainerEmptyValue == (DataKind::OtherContainerEmptyMask & leadByte)};
     int     aByte;
 
     ++position; // We will always accept the lead byte

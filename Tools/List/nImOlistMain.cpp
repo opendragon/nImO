@@ -1691,7 +1691,7 @@ main
             if (ourContext->asUtilityContext()->findTheRegistry(registryConnection))
             {
                 auto    choice{firstArg->getCurrentValue()};
-                bool    shouldSanitize{nImO::OutputFlavour::kFlavourJSON == optionValues._flavour};
+                auto    shouldSanitize{nImO::OutputFlavour::kFlavourJSON == optionValues._flavour};
 
                 if (auto match{lChoiceMap.find(choice)}; match != lChoiceMap.end())
                 {

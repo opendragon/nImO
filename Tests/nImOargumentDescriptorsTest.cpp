@@ -1634,7 +1634,7 @@ main
         {
             int64_t selector;
             int64_t subSelector;
-            bool    expected{('t' == *argv[2]) || ('T' == *argv[2])};
+            auto    expected{('t' == *argv[2]) || ('T' == *argv[2])};
 
             ODL_B1(expected); //####
             if (ConvertToInt64(argv[1], selector) && (0 < selector) && ConvertToInt64(argv[3], subSelector) && (0 < subSelector))

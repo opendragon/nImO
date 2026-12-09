@@ -91,7 +91,6 @@ nImO::StopInputCallback::operator()
 
     if (nullptr != _context)
     {
-        _context->report("*** stopping input queue ***");//!!!
         _context->stopInputQueue();
     }
     ODL_OBJEXIT_B(result); //####

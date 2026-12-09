@@ -94,7 +94,6 @@ nImO::ReceiveQueue::addRawBytesAsMessage
     ODL_OBJENTER(); //####
     ODL_I3(tag, senderAddress, senderPort); //####
     ODL_S1s(receivedAsString); //####
-ODL_B2(_stop, gKeepRunning);//!!!!
     if ((! _stop) && gKeepRunning)
     {
         ByteVector  inBytes;

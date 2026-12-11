@@ -187,8 +187,8 @@ add_library(${THIS_TARGET}
             "${THIS_SOURCE_DIR}/ResponseHandlers/nImOstartSenderResponseHandler.cpp"
             "${THIS_SOURCE_DIR}/ResponseHandlers/nImOstopReceiverResponseHandler.cpp"
             "${THIS_SOURCE_DIR}/ResponseHandlers/nImOstopSenderResponseHandler.cpp"
-            "${THIS_SOURCE_DIR}/nImOaddInputChannelCallbackHandler.cpp"
-            "${THIS_SOURCE_DIR}/nImOaddOutputChannelCallbackHandler.cpp"
+            "${THIS_SOURCE_DIR}/nImOaddInputChannelCallback.cpp"
+            "${THIS_SOURCE_DIR}/nImOaddOutputChannelCallback.cpp"
             "${THIS_SOURCE_DIR}/nImOannounceServiceData.cpp"
             "${THIS_SOURCE_DIR}/nImObaseCallback.cpp"
             "${THIS_SOURCE_DIR}/nImObaseChannel.cpp"
@@ -247,8 +247,8 @@ install(TARGETS
         COMPONENT libraries)
 
 install(FILES
-        "${THIS_SOURCE_DIR}/nImOaddInputChannelCallbackHandler.h"
-        "${THIS_SOURCE_DIR}/nImOaddOutputChannelCallbackHandler.h"
+        "${THIS_SOURCE_DIR}/nImOaddInputChannelCallback.h"
+        "${THIS_SOURCE_DIR}/nImOaddOutputChannelCallback.h"
         "${THIS_SOURCE_DIR}/nImOannounceServiceData.h"
         "${THIS_SOURCE_DIR}/nImOargumentParameterKeys.h"
         "${THIS_SOURCE_DIR}/nImObaseCallback.h"
@@ -668,8 +668,8 @@ if(nImO_DO_SWIG)
         ${THIS_SOURCE_DIR}/ResponseHandlers/nImOstopReceiverResponseHandler.h
         ${THIS_SOURCE_DIR}/ResponseHandlers/nImOstopSenderResponseHandler.cpp
         ${THIS_SOURCE_DIR}/ResponseHandlers/nImOstopSenderResponseHandler.h
-        ${THIS_SOURCE_DIR}/nImOaddInputChannelCallbackHandler.cpp ${THIS_SOURCE_DIR}/nImOaddInputChannelCallbackHandler.h
-        ${THIS_SOURCE_DIR}/nImOaddOutputChannelCallbackHandler.cpp ${THIS_SOURCE_DIR}/nImOaddOutputChannelCallbackHandler.h
+        ${THIS_SOURCE_DIR}/nImOaddInputChannelCallback.cpp ${THIS_SOURCE_DIR}/nImOaddInputChannelCallback.h
+        ${THIS_SOURCE_DIR}/nImOaddOutputChannelCallback.cpp ${THIS_SOURCE_DIR}/nImOaddOutputChannelCallback.h
         ${THIS_SOURCE_DIR}/nImOannounceServiceData.cpp ${THIS_SOURCE_DIR}/nImOannounceServiceData.h
         ${THIS_SOURCE_DIR}/nImObaseCallback.cpp ${THIS_SOURCE_DIR}/nImObaseCallback.h
         ${THIS_SOURCE_DIR}/nImObaseChannel.cpp ${THIS_SOURCE_DIR}/nImObaseChannel.h

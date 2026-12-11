@@ -1,6 +1,6 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  File:       nImO/nImOaddInputChannelCallbackHandler.h
+//  File:       nImO/nImOaddInputChannelCallback.h
 //
 //  Project:    nImO
 //
@@ -36,8 +36,8 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-#if (! defined(nImOaddInputChannelCallbackHandler_H_))
-# define nImOaddInputChannelCallbackHandler_H_ /* Header guard */
+#if (! defined(nImOaddInputChannelCallback_H_))
+# define nImOaddInputChannelCallback_H_ /* Header guard */
 
 # include <Contexts/nImOinputOutputContext.h>
 # include <nImOcallbackWithVoid.h>
@@ -65,7 +65,7 @@
 namespace nImO
 {
     /*! @brief A class to provide values that are used for handling callbacks for the application. */
-    class AddInputChannelCallbackHandler final : public nImO::CallbackWithVoid
+    class AddInputChannelCallback final : public nImO::CallbackWithVoid
     {
         public :
             // Public type definitions.
@@ -86,7 +86,7 @@ namespace nImO
              @param[in] theContext The filter context that is active.
              @param[in] basePath The base part of the channel name.
              @param[in] secondaryFunction A function object to be invoked if the channel was added. */
-            inline AddInputChannelCallbackHandler
+            inline AddInputChannelCallback
                 (Ptr(nImO::InputOutputContext)  theContext,
                  CRef(std::string)              basePath,
                  Ptr(CallbackWithVoid)          secondaryFunction = nullptr) :
@@ -174,8 +174,8 @@ namespace nImO
             /* @brief A function object to be invoked when the channel was successfully added. */
             Ptr(CallbackWithVoid)   _secondaryFunction{nullptr};
 
-    }; // AddInputChannelCallbackHandler
+    }; // AddInputChannelCallback
 
 } // nImO
 
-#endif // not defined(nImOaddInputChannelCallbackHandler_H_)
+#endif // not defined(nImOaddInputChannelCallback_H_)

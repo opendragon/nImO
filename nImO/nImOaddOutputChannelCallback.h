@@ -1,6 +1,6 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  File:       nImO/nImOaddOutputChannelCallbackHandler.h
+//  File:       nImO/nImOaddOutputChannelCallback.h
 //
 //  Project:    nImO
 //
@@ -36,8 +36,8 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-#if (! defined(nImOaddOutputChannelCallbackHandler_H_))
-# define nImOaddOutputChannelCallbackHandler_H_ /* Header guard */
+#if (! defined(nImOaddOutputChannelCallback_H_))
+# define nImOaddOutputChannelCallback_H_ /* Header guard */
 
 # include <Contexts/nImOinputOutputContext.h>
 # include <nImOcallbackWithVoid.h>
@@ -65,7 +65,7 @@
 namespace nImO
 {
     /*! @brief A class to provide values that are used for handling callbacks for the application. */
-    class AddOutputChannelCallbackHandler final : public nImO::CallbackWithVoid
+    class AddOutputChannelCallback final : public nImO::CallbackWithVoid
     {
         public :
             // Public type definitions.
@@ -86,7 +86,7 @@ namespace nImO
              @param[in] theContext The filter context that is active.
              @param[in] basePath The base part of the channel name.
              @param[in] secondaryFunction A function object to be invoked if the channel was added. */
-            inline AddOutputChannelCallbackHandler
+            inline AddOutputChannelCallback
                 (Ptr(nImO::InputOutputContext)  theContext,
                  CRef(std::string)              basePath,
                  Ptr(CallbackWithVoid)          secondaryFunction = nullptr) :
@@ -187,8 +187,8 @@ namespace nImO
             /* @brief A function object to be invoked when the channel was successfully added. */
             Ptr(CallbackWithVoid)   _secondaryFunction{nullptr};
 
-    }; // AddOutputChannelCallbackHandler
+    }; // AddOutputChannelCallback
 
 } // nImO
 
-#endif // not defined(nImOaddOutputChannelCallbackHandler_H_)
+#endif // not defined(nImOaddOutputChannelCallback_H_)

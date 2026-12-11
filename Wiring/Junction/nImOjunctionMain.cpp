@@ -38,8 +38,8 @@
 
 #include <ArgumentDescriptors/nImOintegerArgumentDescriptor.h>
 #include <Contexts/nImOfilterContext.h>
-#include <nImOaddInputChannelCallbackHandler.h>
-#include <nImOaddOutputChannelCallbackHandler.h>
+#include <nImOaddInputChannelCallback.h>
+#include <nImOaddOutputChannelCallback.h>
 #include <nImOchannelName.h>
 #include <nImOinputOutputCommands.h>
 #include <nImOmainSupport.h>
@@ -132,8 +132,8 @@ main
             auto                basePath{optionValues._base};
             auto                ourContext{std::make_shared<nImO::FilterContext>(argc, argv, optionValues._missingMode, thisService, optionValues._logging, nodeName)};
             nImO::Connection    registryConnection;
-            auto                addInputChannelCallback{new nImO::AddInputChannelCallbackHandler{ourContext.get(), basePath}};
-            auto                addOutputChannelCallback{new nImO::AddOutputChannelCallbackHandler{ourContext.get(), basePath}};
+            auto                addInputChannelCallback{new nImO::AddInputChannelCallback{ourContext.get(), basePath}};
+            auto                addOutputChannelCallback{new nImO::AddOutputChannelCallback{ourContext.get(), basePath}};
             auto                longName{progName + " ["s + nodeName + "]"s};
             auto                cleanup{new nImO::StopInputCallback{ourContext.get()}};
 

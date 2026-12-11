@@ -1,10 +1,10 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  File:       nImO/nImOaddOutputChannelCallbackHandler.cpp
+//  File:       nImO/nImOaddInputChannelCallback.cpp
 //
 //  Project:    nImO
 //
-//  Contains:   The class definition for a callback function for adding output channels.
+//  Contains:   The class definition for a callback function for adding input channels.
 //
 //  Written by: Norman Jaffe
 //
@@ -36,7 +36,7 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-#include <nImOaddOutputChannelCallbackHandler.h>
+#include <nImOaddInputChannelCallback.h>
 
 #include <nImOchannelName.h>
 #include <nImOregistryProxy.h>
@@ -50,7 +50,7 @@
 # pragma clang diagnostic ignored "-Wdocumentation-unknown-command"
 #endif // defined(__APPLE__)
 /*! @file
- @brief The class definition for a callback function for adding output channels. */
+ @brief The class definition for a callback function for adding input channels. */
 #if defined(__APPLE__)
 # pragma clang diagnostic pop
 #endif // defined(__APPLE__)
@@ -84,7 +84,7 @@
 #endif // defined(__APPLE__)
 
 bool
-nImO::AddOutputChannelCallbackHandler::operator()
+nImO::AddInputChannelCallback::operator()
     (void)
 {
     ODL_OBJENTER(); //####
@@ -96,26 +96,26 @@ nImO::AddOutputChannelCallbackHandler::operator()
         {
             _active = true;
             std::string scratch;
-            int64_t     currentNumChannels{_context->getNumberOfOutputChannels()};
+            int64_t     currentNumChannels{_context->getNumberOfInputChannels()};
             int64_t     nextChannelNumber{currentNumChannels + 1};
 
             // Using one greater than the requested number of channels will ensure that all the
             // channel paths will have a number at the end.
-            if (nImO::ChannelName::generatePath(_basePath, ChannelName::ChannelType::Output, nextChannelNumber + 1, nextChannelNumber, scratch))
+            if (nImO::ChannelName::generatePath(_basePath, ChannelName::ChannelType::Input, nextChannelNumber + 1, nextChannelNumber, scratch))
             {
-                auto    statusWithBool{_proxy->addChannel(_nodeName, scratch, true, _dataType, nImO::TransportType::kAny)};
+                auto    statusWithBool{_proxy->addChannel(_nodeName, scratch, false, _dataType, nImO::TransportType::kAny)};
 
                 if (statusWithBool.first.first)
                 {
                     if (statusWithBool.second)
                     {
-                        if (_context->addOutputChannel(scratch))
+                        if (_context->addInputChannel(scratch))
                         {
                             if (nullptr != _secondaryFunction)
                             {
                                 (*_secondaryFunction)();
                             }
-                            _added = result = true;
+                            result = true;
                         }
                     }
                     else
@@ -147,7 +147,7 @@ nImO::AddOutputChannelCallbackHandler::operator()
     }
     ODL_OBJEXIT_B(result); //####
     return result;
-} // nImO::AddOutputChannelCallbackHandler::operator()
+} // nImO::AddInputChannelCallback::operator()
 
 #if defined(__APPLE__)
 # pragma mark Global functions

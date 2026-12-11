@@ -470,10 +470,10 @@
 		F6BCD17F2F0EFBCB0032E88D /* resource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = resource.h; sourceTree = "<group>"; };
 		F6BE1C242973491F009828BF /* nImOcommandSession.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = nImOcommandSession.h; path = nImO/nImOcommandSession.h; sourceTree = "<group>"; };
 		F6BE1C2529734A28009828BF /* nImOcommandSession.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOcommandSession.cpp; path = nImO/nImOcommandSession.cpp; sourceTree = "<group>"; };
-		F6BEEB522CBBFF61003167ED /* nImOaddInputChannelCallbackHandler.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOaddInputChannelCallbackHandler.cpp; path = nImO/nImOaddInputChannelCallbackHandler.cpp; sourceTree = "<group>"; };
-		F6BEEB532CBBFFE0003167ED /* nImOaddOutputChannelCallbackHandler.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOaddOutputChannelCallbackHandler.cpp; path = nImO/nImOaddOutputChannelCallbackHandler.cpp; sourceTree = "<group>"; };
-		F6BEEB542CBC004B003167ED /* nImOaddInputChannelCallbackHandler.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = nImOaddInputChannelCallbackHandler.h; path = nImO/nImOaddInputChannelCallbackHandler.h; sourceTree = "<group>"; };
-		F6BEEB552CBC004B003167ED /* nImOaddOutputChannelCallbackHandler.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = nImOaddOutputChannelCallbackHandler.h; path = nImO/nImOaddOutputChannelCallbackHandler.h; sourceTree = "<group>"; };
+		F6BEEB522CBBFF61003167ED /* nImOaddInputChannelCallback.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOaddInputChannelCallback.cpp; path = nImO/nImOaddInputChannelCallback.cpp; sourceTree = "<group>"; };
+		F6BEEB532CBBFFE0003167ED /* nImOaddOutputChannelCallback.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = nImOaddOutputChannelCallback.cpp; path = nImO/nImOaddOutputChannelCallback.cpp; sourceTree = "<group>"; };
+		F6BEEB542CBC004B003167ED /* nImOaddInputChannelCallback.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = nImOaddInputChannelCallback.h; path = nImO/nImOaddInputChannelCallback.h; sourceTree = "<group>"; };
+		F6BEEB552CBC004B003167ED /* nImOaddOutputChannelCallback.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = nImOaddOutputChannelCallback.h; path = nImO/nImOaddOutputChannelCallback.h; sourceTree = "<group>"; };
 		F6C4319B2B55CBF500836193 /* nImOlauncherContext.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = nImOlauncherContext.cpp; sourceTree = "<group>"; };
 		F6C4319C2B55CBF500836193 /* nImOlauncherContext.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = nImOlauncherContext.h; sourceTree = "<group>"; };
 		F6C907252B62C5770007A38F /* nImOgetRunOptionsForAppCommandHandler.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = nImOgetRunOptionsForAppCommandHandler.h; path = CommandHandlers/nImOgetRunOptionsForAppCommandHandler.h; sourceTree = "<group>"; };
@@ -2022,10 +2022,10 @@
 				F6263BF829DCC4890034A9F9 /* Contexts */,
 				F6263BF629DCC4040034A9F9 /* Response Handlers */,
 				F6546F132F51C50E00421044 /* ThirdParty */,
-				F6BEEB522CBBFF61003167ED /* nImOaddInputChannelCallbackHandler.cpp */,
-				F6BEEB542CBC004B003167ED /* nImOaddInputChannelCallbackHandler.h */,
-				F6BEEB532CBBFFE0003167ED /* nImOaddOutputChannelCallbackHandler.cpp */,
-				F6BEEB552CBC004B003167ED /* nImOaddOutputChannelCallbackHandler.h */,
+				F6BEEB522CBBFF61003167ED /* nImOaddInputChannelCallback.cpp */,
+				F6BEEB542CBC004B003167ED /* nImOaddInputChannelCallback.h */,
+				F6BEEB532CBBFFE0003167ED /* nImOaddOutputChannelCallback.cpp */,
+				F6BEEB552CBC004B003167ED /* nImOaddOutputChannelCallback.h */,
 				F60394F52986FEC3004A7F8C /* nImOannounceServiceData.cpp */,
 				F60394F62986FEC3004A7F8C /* nImOannounceServiceData.h */,
 				F682AEA32EC8F2560084C719 /* nImOargumentParameterKeys.h */,

@@ -1030,7 +1030,7 @@ nImO::SearchContext::findTheRegistry
     ODL_P2(&connection, reportCallback); //####
     bool    found{false};
 
-    if (lWaitForRegistry && ((! _havePort) || (! _haveAddress)))
+    if ((lWaitForRegistry || lPerformSingleRegistryCheck) && ((! _havePort) || (! _haveAddress)))
     {
         gatherAnnouncements(reportCallback);
     }

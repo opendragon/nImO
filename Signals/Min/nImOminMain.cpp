@@ -40,7 +40,7 @@
 #include <BasicTypes/nImOdouble.h>
 #include <Containers/nImOstringBuffer.h>
 #include <Contexts/nImOfilterContext.h>
-#include <nImOaddInputChannelCallbackHandler.h>
+#include <nImOaddInputChannelCallback.h>
 #include <nImOchannelName.h>
 #include <nImOinputOutputCommands.h>
 #include <nImOmainSupport.h>
@@ -263,7 +263,7 @@ main
             auto                ourContext{std::make_shared<nImO::FilterContext>(argc, argv, optionValues._missingMode, thisService, optionValues._logging, nodeName)};
             nImO::Connection    registryConnection;
             auto                valueCollection{std::make_shared<MinimumValueCollector>()};
-            auto                addInputChannelCallback{new nImO::AddInputChannelCallbackHandler{ourContext.get(), basePath, valueCollection.get()}};
+            auto                addInputChannelCallback{new nImO::AddInputChannelCallback{ourContext.get(), basePath, valueCollection.get()}};
             auto                longName{progName + " ["s + nodeName + "]"s};
 
             if (! basePath.empty())

@@ -1091,14 +1091,12 @@ nImO::SearchContext::gatherAnnouncements
         }
         if (okSoFar)
         {
+            _retryCount = (lPerformSingleRegistryCheck ? _registrySearchRetries : 0);
+            ODL_I1(_retryCount); //####
             _timedOut = false;
             ODL_B1(_timedOut); //####
-            _retryCount = 0;
-            ODL_I1(_retryCount); //####
             BAS_t   timeOutTimer{*getService()};
-            int     maxTime{_registrySearchTimeout * _registrySearchRetries};
 
-            report("Timeout = "s + std::to_string(maxTime) + " seconds."s, reportCallback);
             timeOutTimer.expires_after(std::chrono::seconds(_registrySearchTimeout));
             timeOutTimer.async_wait([this, &timeOutTimer]
                                     (CRef(BSErr)    error)
@@ -1320,6 +1318,35 @@ nImO::SearchContext::setUpMulticastPorts
     ODL_OBJEXIT_B(okSoFar); //####
     return okSoFar;
 } // nImO::SearchContext::setUpMulticastPorts
+
+void
+nImO::SearchContext::sleepForSeconds
+    (const int  numSeconds)
+{
+    ODL_OBJENTER(); //####
+    ODL_I1(numSeconds); //####
+    std::atomic_bool    localTimeOut{false};
+    BAS_t               timeOutTimer{*getService()};
+
+    timeOutTimer.expires_after(std::chrono::seconds(numSeconds * 3 / 2));
+    timeOutTimer.async_wait([&localTimeOut]
+                            (CRef(BSErr)    error)
+                            {
+                                NIMO_UNUSED_VAR_(error);
+                               localTimeOut = true;
+                                ODL_B1(localTimeOut); //####
+                            });
+    report("Sleeping..."s);
+    for ( ; (! localTimeOut) && gKeepRunning; )
+    {
+        boost::this_thread::yield();
+    }
+    if (! localTimeOut)
+    {
+        timeOutTimer.cancel();
+    }
+    ODL_OBJEXIT(); //####
+} // nImO::SearchContext::sleepForSeconds
 
 void
 nImO::SearchContext::stopGatheringAnnouncements

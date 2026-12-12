@@ -161,6 +161,16 @@ namespace nImO
                 return "_nimo_"s + getRegistryName() + "._tcp.local."s;
             }
 
+            /*! @brief Return the total time to wait for the Registry.
+             @return The number of seconds to wait for the Registry. */
+            inline int
+            getRegistryTimeoutSeconds
+                (void)
+                const
+            {
+                return (_registrySearchTimeout * _registrySearchRetries);
+            }
+
             /*! @brief Return the search mode for the Registry.
              @return The search mode to be used with the Registry. */
             inline RegistryMode
@@ -184,6 +194,12 @@ namespace nImO
             static std::string
             modeToName
                 (const RegistryMode aValue);
+
+            /*! @brief A simple delay.
+             @param[in] numSeconds The number of seconds to delay. */
+            void
+            sleepForSeconds
+                (const int  numSeconds);
 
         protected :
             // Protected methods.

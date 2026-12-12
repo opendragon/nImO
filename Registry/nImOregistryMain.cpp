@@ -173,7 +173,7 @@ main
             auto        statusConnection{ourContext->getStatusInfo()};
 
             ourContext->setTag(thisService + "-"s + ourContext->getRegistryName());
-            nImO::ServiceContext::addStandardHandlers(ourContext, false);
+            nImO::ServiceContext::addStandardHandlers(ourContext, true);
             if (ourContext->findTheRegistry())
             {
                 ourContext->report("Registry already running."s);

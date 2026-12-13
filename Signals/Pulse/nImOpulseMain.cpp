@@ -233,7 +233,7 @@ main
                                         }
                                         std::atomic_bool                doAnother{true};
                                         bool                            sendHigh{false};
-                                        std::set<nImO::SpSystemTimer>   timers;
+                                        nImO::ServiceContext::TimerSet  timers;
 
                                         if (nImO::gKeepRunning)
                                         {

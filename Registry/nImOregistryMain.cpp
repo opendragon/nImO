@@ -170,7 +170,6 @@ main
             nImO::DisableWaitForRegistry(true);
             std::string thisService{"Registry"s};
             auto        ourContext{std::make_shared<nImO::RegistryContext>(argc, argv, thisService + "-"s, optionValues._logging, true)};
-            auto        statusConnection{ourContext->getStatusInfo()};
 
             ourContext->setTag(thisService + "-"s + ourContext->getRegistryName());
             nImO::ServiceContext::addStandardHandlers(ourContext, true);
@@ -188,16 +187,15 @@ main
                     auto    asRegistryContext{ReinterpretCast(Ptr(nImO::RegistryContext), ourContext.get())};
 
                     asRegistryContext->addHandler(nImO::kAddAppToListRequest,
-                                                  std::make_shared<nImO::AddAppToListCommandHandler>(ourContext, theRegistry, statusConnection));
+                                                  std::make_shared<nImO::AddAppToListCommandHandler>(ourContext, theRegistry));
                     asRegistryContext->addHandler(nImO::kAddChannelRequest,
-                                                  std::make_shared<nImO::AddChannelCommandHandler>(ourContext, theRegistry, statusConnection));
+                                                  std::make_shared<nImO::AddChannelCommandHandler>(ourContext, theRegistry));
                     asRegistryContext->addHandler(nImO::kAddConnectionRequest,
-                                                  std::make_shared<nImO::AddConnectionCommandHandler>(ourContext, theRegistry, statusConnection));
+                                                  std::make_shared<nImO::AddConnectionCommandHandler>(ourContext, theRegistry));
                     asRegistryContext->addHandler(nImO::kAddNodeRequest,
-                                                  std::make_shared<nImO::AddNodeCommandHandler>(ourContext, theRegistry, statusConnection));
+                                                  std::make_shared<nImO::AddNodeCommandHandler>(ourContext, theRegistry));
                     asRegistryContext->addHandler(nImO::kClearAppListForLauncherRequest,
-                                                  std::make_shared<nImO::ClearAppListForLauncherCommandHandler>(ourContext, theRegistry,
-                                                                                                                statusConnection));
+                                                  std::make_shared<nImO::ClearAppListForLauncherCommandHandler>(ourContext, theRegistry));
                     asRegistryContext->addHandler(nImO::kClearChannelInUseRequest,
                                                   std::make_shared<nImO::ClearChannelInUseCommandHandler>(ourContext, theRegistry));
                     asRegistryContext->addHandler(nImO::kGetChannelInformationRequest,
@@ -283,14 +281,13 @@ main
                     asRegistryContext->addHandler(nImO::kIsNodePresentRequest,
                                                   std::make_shared<nImO::IsNodePresentCommandHandler>(ourContext, theRegistry));
                     asRegistryContext->addHandler(nImO::kRemoveChannelRequest,
-                                                  std::make_shared<nImO::RemoveChannelCommandHandler>(ourContext, theRegistry, statusConnection));
+                                                  std::make_shared<nImO::RemoveChannelCommandHandler>(ourContext, theRegistry));
                     asRegistryContext->addHandler(nImO::kRemoveChannelsForNodeRequest,
-                                                  std::make_shared<nImO::RemoveChannelsForNodeCommandHandler>(ourContext, theRegistry,
-                                                                                                              statusConnection));
+                                                  std::make_shared<nImO::RemoveChannelsForNodeCommandHandler>(ourContext, theRegistry));
                     asRegistryContext->addHandler(nImO::kRemoveConnectionRequest,
-                                                  std::make_shared<nImO::RemoveConnectionCommandHandler>(ourContext, theRegistry, statusConnection));
+                                                  std::make_shared<nImO::RemoveConnectionCommandHandler>(ourContext, theRegistry));
                     asRegistryContext->addHandler(nImO::kRemoveNodeRequest,
-                                                  std::make_shared<nImO::RemoveNodeCommandHandler>(ourContext, theRegistry, statusConnection));
+                                                  std::make_shared<nImO::RemoveNodeCommandHandler>(ourContext, theRegistry));
                     asRegistryContext->addHandler(nImO::kSetChannelInUseRequest,
                                                   std::make_shared<nImO::SetChannelInUseCommandHandler>(ourContext, theRegistry));
                     bool    okSoFar{false};
@@ -310,8 +307,11 @@ main
                     }
                     if (okSoFar)
                     {
+                        nImO::ServiceContext::TimerSet  timers;
+
                         std::cout << progName << " ready.\n";
                         std::cout.flush();
+                        asRegistryContext->sendPeriodicActiveMessages(timers);
                         for ( ; nImO::gKeepRunning; )
                         {
                             boost::this_thread::yield();
@@ -320,6 +320,10 @@ main
                         if (nImO::RegistryMode::kMDNS == (nImO::RegistryMode::kMDNS & asRegistryContext->getSearchMode()))
                         {
                             asRegistryContext->removeAnnouncement();
+                        }
+                        for (CRef(auto) walker : timers)
+                        {
+                            walker->cancel();
                         }
                         std::cout << progName << " done.\n";
                         std::cout.flush();

@@ -84,9 +84,8 @@
 
 nImO::AddNodeCommandHandler::AddNodeCommandHandler
     (SpServiceContext   owner,
-     SpRegistry         theRegistry,
-     CRef(Connection)   statusConnection) :
-        inherited{owner, theRegistry}, _statusConnection{statusConnection}
+     SpRegistry         theRegistry) :
+        inherited{owner, theRegistry}
 {
     ODL_ENTER(); //####
     ODL_P2(owner.get(), theRegistry.get()); //####
@@ -165,7 +164,7 @@ nImO::AddNodeCommandHandler::doIt
                     ODL_B1(okSoFar); //####
                     if (okSoFar)
                     {
-                        sendStatusReport(_owner, _statusConnection, kNodeAddedStatus + kStatusSeparator + nodeName);
+                        _owner->sendStatusReport(kNodeAddedStatus + kStatusSeparator + nodeName);
                     }
                 }
                 else

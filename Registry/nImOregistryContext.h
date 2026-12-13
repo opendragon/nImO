@@ -114,6 +114,12 @@ namespace nImO
             removeAnnouncement
                 (void);
 
+            /*! @brief Send a 'Registry Active' message periodically.
+             @param[in,out] timers The active timers. */
+            void
+            sendPeriodicActiveMessages
+                (TimerSet & timers);
+
             /*! @brief Set up the multicast ports for use with requests.
              @return @c true if the ports were set up. */
             inline bool
@@ -149,6 +155,9 @@ namespace nImO
 
             /*! @brief The thread which executes the announcer code. */
             Ptr(boost::thread)  _announcerThread{nullptr};
+
+            /*! @brief The number of seconds between Registry Active messages. */
+            int _registryActiveMessagePeriod{1};
 
             /*! @brief @c true if the announcer thread is to be launched. */
             bool  _startAnnouncer{false};

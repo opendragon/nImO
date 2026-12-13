@@ -260,6 +260,8 @@ main
                                                         }
                                                     }
                                                 }
+                                                nImO::ServiceContext::TimerSet  timers;
+
                                                 for ( ; nImO::gKeepRunning; )
                                                 {
                                                     auto    numMilliseconds{StaticCast(int, 1000.0 * secondArg->getCurrentValue())};
@@ -281,6 +283,7 @@ main
                                                             bool    doneFlag{false};
                                                             auto    aTimer{std::make_shared<BAS_t>(*ourContext->getService())};
 
+                                                            timers.insert(aTimer);
                                                             aTimer->expires_after(std::chrono::milliseconds(numMilliseconds));
                                                             aTimer->async_wait([&doneFlag, aTimer]
                                                                                (CRef(BSErr) error)
@@ -305,6 +308,10 @@ main
                                                         break;
 
                                                     }
+                                                }
+                                                for (CRef(auto) walker : timers)
+                                                {
+                                                    walker->cancel();
                                                 }
                                                 if (! nImO::gPendingStop)
                                                 {

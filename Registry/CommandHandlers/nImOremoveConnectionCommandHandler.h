@@ -77,12 +77,10 @@ namespace nImO
 
             /*! @brief The constructor.
              @param[in] owner The owning Context.
-             @param[in] theRegistry The Registry to use when processing a request.
-             @param[in] statusConnection Where to report status changes. */
+             @param[in] theRegistry The Registry to use when processing a request. */
             RemoveConnectionCommandHandler
                 (SpServiceContext   owner,
-                 SpRegistry         theRegistry,
-                 CRef(Connection)   statusConnection);
+                 SpRegistry         theRegistry);
 
             /*! @brief Handle the command, returning @c true if successful.
              @param[in] socket The socket where the response should be sent.
@@ -111,9 +109,6 @@ namespace nImO
 
         private :
             // Private fields.
-
-            /*! @brief The multicast connection used for status reports. */
-            Connection  _statusConnection;
 
     }; // RemoveConnectionCommandHandler
 

@@ -85,9 +85,8 @@
 
 nImO::ClearAppListForLauncherCommandHandler::ClearAppListForLauncherCommandHandler
     (SpServiceContext   owner,
-     SpRegistry         theRegistry,
-     CRef(Connection)   statusConnection) :
-        inherited{owner, theRegistry}, _statusConnection{statusConnection}
+     SpRegistry         theRegistry) :
+        inherited{owner, theRegistry}
 {
     ODL_ENTER(); //####
     ODL_P2(owner.get(), theRegistry.get()); //####
@@ -127,7 +126,7 @@ nImO::ClearAppListForLauncherCommandHandler::doIt
                 ODL_B1(okSoFar); //####
                 if (okSoFar)
                 {
-                    sendStatusReport(_owner, _statusConnection, kAppListClearedStatus + kStatusSeparator + launcherNodeName);
+                    _owner->sendStatusReport(kAppListClearedStatus + kStatusSeparator + launcherNodeName);
                 }
             }
             else

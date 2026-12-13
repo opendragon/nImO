@@ -85,9 +85,8 @@
 
 nImO::AddConnectionCommandHandler::AddConnectionCommandHandler
     (SpServiceContext   owner,
-     SpRegistry         theRegistry,
-     CRef(Connection)   statusConnection) :
-        inherited{owner, theRegistry}, _statusConnection{statusConnection}
+     SpRegistry         theRegistry) :
+        inherited{owner, theRegistry}
 {
     ODL_ENTER(); //####
     ODL_P2(owner.get(), theRegistry.get()); //####
@@ -136,9 +135,9 @@ nImO::AddConnectionCommandHandler::doIt
                 ODL_B1(okSoFar); //####
                 if (okSoFar)
                 {
-                    sendStatusReport(_owner, _statusConnection, kConnectionAddedStatus + kStatusSeparator + fromNodeName + kStatusSeparator +
-                                     fromPath + kStatusSeparator + toNodeName + kStatusSeparator + toPath + kStatusSeparator +
-                                     std::to_string(modeValue->getIntegerValue()));
+                    _owner->sendStatusReport(kConnectionAddedStatus + kStatusSeparator + fromNodeName + kStatusSeparator +
+                                             fromPath + kStatusSeparator + toNodeName + kStatusSeparator + toPath + kStatusSeparator +
+                                             std::to_string(modeValue->getIntegerValue()));
                 }
             }
             else

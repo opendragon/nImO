@@ -45,6 +45,7 @@
 #include <nImOcommandSession.h>
 #include <nImOcommonCommands.h>
 #include <nImOmainSupport.h>
+#include <nImOsendToMulticast.h>
 
 //#include <odlEnable.h>
 #include <odlInclude.h>
@@ -384,6 +385,18 @@ nImO::ServiceContext::removeHandlers
     _commandHandlers.clear();
     ODL_OBJEXIT(); //####
 } // nImO::ServiceContext::removeHandlers
+
+void
+nImO::ServiceContext::sendStatusReport
+    (CRef(std::string)  statusChange)
+{
+    ODL_OBJENTER(); //####
+    ODL_S1s(statusChange); //####
+    auto    multicastPort{std::make_shared<SendToMulticast>(getService(), getStatusInfo())};
+    auto    statusCopy{std::make_shared<String>(statusChange)};
+
+    multicastPort->sendValue(statusCopy);
+} // nImO::ServiceContext::sendStatusReport
 
 #if defined(__APPLE__)
 # pragma mark Global functions

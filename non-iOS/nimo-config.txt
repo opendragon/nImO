@@ -3,6 +3,7 @@
     "comment" > "Note that unknown keys are simply ignored" # As are comments
     "logger address" > @239.55.12.17 # This is a local multicast address
     "logger port" > 2261 # this should parse fine
+    "registry active period" > 5 # seconds between 'Registry Active' messages
     "registry name" > "registry_1" # to allow multiple nImO networks on a LAN
     "registry options" > ( "l" )
     "registry path" > "$$/nImOregistry"

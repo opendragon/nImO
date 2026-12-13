@@ -83,9 +83,8 @@
 
 nImO::RemoveNodeCommandHandler::RemoveNodeCommandHandler
     (SpServiceContext   owner,
-     SpRegistry         theRegistry,
-     CRef(Connection)   statusConnection) :
-        inherited{owner, theRegistry}, _statusConnection{statusConnection}
+     SpRegistry         theRegistry) :
+        inherited{owner, theRegistry}
 {
     ODL_ENTER(); //####
     ODL_P2(owner.get(), theRegistry.get()); //####
@@ -126,7 +125,7 @@ nImO::RemoveNodeCommandHandler::doIt
                 ODL_B1(okSoFar); //####
                 if (okSoFar)
                 {
-                    sendStatusReport(_owner, _statusConnection, kNodeRemovedStatus + kStatusSeparator + nodeName);
+                    _owner->sendStatusReport(kNodeRemovedStatus + kStatusSeparator + nodeName);
                 }
             }
             else

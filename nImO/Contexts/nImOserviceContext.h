@@ -71,6 +71,8 @@ namespace nImO
         public :
             // Public type definitions.
 
+            using TimerSet = std::set<nImO::SpSystemTimer>;
+
         protected :
             // Protected type definitions.
 
@@ -204,6 +206,12 @@ namespace nImO
             bool
             removeHandler
                 (CRef(std::string)  commandName);
+
+            /*! @brief Send a status report.
+             @param[in] statusChange The status change details. */
+            void
+            sendStatusReport
+                (CRef(std::string)  statusChange);
 
         protected :
             // Protected methods.

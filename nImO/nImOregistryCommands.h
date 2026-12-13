@@ -92,6 +92,9 @@ namespace nImO
     /*! @brief The prefix for a node removed status report. */
     const std::string   kNodeRemovedStatus{"n-"s};
 
+    /*! @brief The Registry is active. */
+    const std::string   kRegistryActiveStatus{"r!"};
+
     // Requests and responses
 
     /*! @brief The request to add an application entry to the Registry. */

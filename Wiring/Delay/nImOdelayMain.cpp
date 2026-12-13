@@ -258,7 +258,7 @@ main
                                             std::cout << longName << " ready.\n";
                                             std::cout.flush();
                                         }
-                                        std::set<nImO::SpSystemTimer>   timers;
+                                        nImO::ServiceContext::TimerSet  timers;
 
                                         for ( ; nImO::gKeepRunning; )
                                         {

@@ -38,11 +38,13 @@
 
 #include "nImOregistryContext.h"
 
+#include <BasicTypes/nImOinteger.h>
 #include <BasicTypes/nImOstring.h>
 #include <nImOannounceServiceData.h>
 #include <nImOmainSupport.h>
 #include <nImOregistryCommands.h>
 #include <nImOsendToMulticast.h>
+#include <nImOstandardOptions.h>
 
 //#include <odlEnable.h>
 #include <odlInclude.h>
@@ -75,6 +77,12 @@
 #if defined(__APPLE__)
 # pragma mark Private structures, constants and variables
 #endif // defined(__APPLE__)
+
+/*! @brief The Registry active message period value to be used if none is specified in the configuration file. */
+constexpr int   kDefaultRegistryActivePeriod{10};
+
+/*! @brief The key for the number of seconds between the 'Registry Active' messages. */
+static const std::string    kRegistryActiveKey{"registry active period"};
 
 /*! @brief Set to @c true to cause the announcer thread to terminate. */
 static std::atomic_bool lAnnouncerThreadStop;
@@ -386,6 +394,36 @@ nImO::RegistryContext::RegistryContext
     ODL_ENTER(); //####
     ODL_S1s(tagForLogging); //####
     ODL_B1(logging); //####
+    auto    retValue{GetConfiguredValue(kRegistryActiveKey)};
+
+    if (retValue)
+    {
+        SpValue actualValue{*retValue};
+
+        if (auto asInteger{actualValue->asInteger()}; nullptr == asInteger)
+        {
+            std::cerr << "Invalid registry active period (" << kRegistryActiveKey << ") in configuration file; using default.\n";
+            _registryActiveMessagePeriod = kDefaultRegistryActivePeriod;
+        }
+        else
+        {
+            auto    tempValue{StaticCast(int, asInteger->getIntegerValue())};
+
+            if (0 < tempValue)
+            {
+                _registryActiveMessagePeriod = tempValue;
+            }
+            else
+            {
+                std::cerr << "Invalid registry active period (" << kRegistryActiveKey << ") in configuration file; using default.\n";
+                _registryActiveMessagePeriod = kDefaultRegistryActivePeriod;
+            }
+        }
+    }
+    else
+    {
+        _registryActiveMessagePeriod = kDefaultRegistryActivePeriod;
+    }
     try
     {
 
@@ -696,6 +734,28 @@ nImO::RegistryContext::removeAnnouncement
     }
     ODL_OBJEXIT(); //####
 } // nImO::RegistryContext::removeAnnouncement
+
+void
+nImO::RegistryContext::sendPeriodicActiveMessages
+    (TimerSet & timers)
+{
+    ODL_OBJENTER(); //####
+    if (gKeepRunning && (0 < _registryActiveMessagePeriod))
+    {
+        sendStatusReport(kRegistryActiveStatus);
+        auto    aTimer{std::make_shared<BAS_t>(*getService())};
+
+        timers.insert(aTimer);
+        aTimer->expires_after(std::chrono::seconds(_registryActiveMessagePeriod));
+        aTimer->async_wait([this, &timers, aTimer]
+                            (CRef(BSErr)    error)
+                            {
+                                NIMO_UNUSED_VAR_(error);
+                                sendPeriodicActiveMessages(timers);
+                            });
+    }
+    ODL_OBJEXIT(); //####
+} // nImO::RegistryContext::sendPeriodicActiveMessages
 
 #if defined(__APPLE__)
 # pragma mark Global functions

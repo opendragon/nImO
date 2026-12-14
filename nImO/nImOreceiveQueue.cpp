@@ -113,7 +113,6 @@ nImO::ReceiveQueue::addRawBytesAsMessage
                 _receivedData.push_back(newData);
             }
             newMessage->close();
-            std::cerr << "size = " << _receivedData.size() << "\n";
             _receivedCondition.notify_one();
         }
     }

@@ -58,7 +58,7 @@ namespace nImO
     class InputOutputContext;
 
     /*! @brief A class to provide values that are used to handling callbacks that stop the input queue. */
-    class StopInputCallback final : public nImO::CallbackWithVoid
+    class StopInputCallback : public nImO::CallbackWithVoid
     {
 
         public :
@@ -76,7 +76,8 @@ namespace nImO
         public :
             // Public methods.
 
-            /*! @brief The constructor. */
+            /*! @brief The constructor.
+             @param[in] context The owning context. */
             inline StopInputCallback
                 (Ptr(InputOutputContext)    context) :
                     inherited{}, _context{context}
@@ -86,15 +87,15 @@ namespace nImO
         protected :
             // Protected methods.
 
-        private :
-            // Private methods.
-
             /*! @brief Process the callback.
              @return @c true on success. */
             bool
             operator()
                 (void)
                 override;
+
+        private :
+            // Private methods.
 
         public :
             // Public fields.

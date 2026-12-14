@@ -93,7 +93,7 @@
 #include <nImOregistryCommands.h>
 #include <nImOserviceOptions.h>
 
-//#include <odlEnable.h>
+#include <odlEnable.h>
 #include <odlInclude.h>
 
 #if defined(__APPLE__)
@@ -299,7 +299,7 @@ main
                     }
                     if (nImO::RegistryMode::kMulticast == (nImO::RegistryMode::kMulticast & asRegistryContext->getSearchMode()))
                     {
-                        if (asRegistryContext->setUpPorts())
+                        if (asRegistryContext->setUpMulticastPorts())
                         {
                             ourContext->report("Starting multicast receiver for Registry."s);
                             okSoFar = true;
@@ -312,6 +312,10 @@ main
                         std::cout << progName << " ready.\n";
                         std::cout.flush();
                         asRegistryContext->sendPeriodicActiveMessages(timers);
+                        if (nImO::RegistryMode::kMulticast == (nImO::RegistryMode::kMulticast & asRegistryContext->getSearchMode()))
+                        {
+                            asRegistryContext->restartQueue();
+                        }
                         for ( ; nImO::gKeepRunning; )
                         {
                             boost::this_thread::yield();
@@ -339,7 +343,14 @@ main
         }
         catch (CRef(std::string) fault)
         {
+            ODL_S1s(fault); //####
             std::cerr << "Exception: " << fault << "\n";
+            exitCode = -1;
+        }
+        catch (CRef(std::exception) except)
+        {
+            ODL_S1(except.what()); //####
+            std::cerr << "Exception: " << except.what() << '\n';
             exitCode = -1;
         }
         catch (...)

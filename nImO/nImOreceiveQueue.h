@@ -110,6 +110,11 @@ namespace nImO
             hasMessage
                 (void);
 
+            /*! @brief Allow adding to the queue again.  */
+            void
+            restart
+                (void);
+
             /*! @brief Empty the queue and stop adding to it. */
             void
             stop

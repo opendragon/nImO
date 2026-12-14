@@ -158,7 +158,6 @@ namespace nImO
                 (CRef(std::string)  nodeName,
                  CRef(std::string)  path);
 
-
             /*! @brief Creates a new RegistryProxy.
              @param[in] context The application context to use.
              @param[in] connection The IP address and port of the Registry. */

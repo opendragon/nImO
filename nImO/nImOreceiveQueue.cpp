@@ -113,6 +113,7 @@ nImO::ReceiveQueue::addRawBytesAsMessage
                 _receivedData.push_back(newData);
             }
             newMessage->close();
+            std::cerr << "size = " << _receivedData.size() << "\n";
             _receivedCondition.notify_one();
         }
     }
@@ -158,9 +159,6 @@ nImO::ReceiveQueue::getNextMessage
     return nextMessage;
 } // nImO::ReceiveQueue::getNextMessage
 
-#include <odlDisable.h>
-#include <odlInclude.h>
-
 bool
 nImO::ReceiveQueue::hasMessage
     (void)
@@ -179,6 +177,22 @@ nImO::ReceiveQueue::hasMessage
     ODL_OBJEXIT_B(found); //####
     return found;
 } // nImO::ReceiveQueue::hasMessage
+
+void
+nImO::ReceiveQueue::restart
+    (void)
+{
+    ODL_OBJENTER(); //####
+    _stop = false;
+    ODL_B1(_stop); //####
+    {
+        std::lock_guard<std::mutex>  lock{_receivedLock};
+
+        _receivedData.clear();
+    }
+    _receivedCondition.notify_one();
+    ODL_OBJEXIT(); //####
+} // nImO::ReceiveQueue::restart
 
 void
 nImO::ReceiveQueue::stop

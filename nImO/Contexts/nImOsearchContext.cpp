@@ -495,268 +495,284 @@ nImO::SearchContext::SearchContext
     ODL_ENTER(); //####
     ODL_S1s(tagForLogging); //####
     ODL_B2(logging, startBrowser); //####
-    auto    retValue{GetConfiguredValue(kRegistryNameKey)};
-
-    if (retValue)
+    try
     {
-        SpValue actualValue{*retValue};
+        auto    retValue{GetConfiguredValue(kRegistryNameKey)};
 
-        if (auto asString{actualValue->asString()}; nullptr == asString)
+        if (retValue)
         {
-            std::cerr << "Invalid name (" << kRegistryNameKey << ") in configuration file; using default name.\n";
-            _registryName = kDefaultRegistryName;
-        }
-        else
-        {
-            auto    candidate{asString->getValue()};
+            SpValue actualValue{*retValue};
 
-            if (std::regex_match(candidate, kNameMatch))
-            {
-                _registryName = candidate;
-            }
-            else
+            if (auto asString{actualValue->asString()}; nullptr == asString)
             {
                 std::cerr << "Invalid name (" << kRegistryNameKey << ") in configuration file; using default name.\n";
                 _registryName = kDefaultRegistryName;
             }
-        }
-    }
-    retValue = GetConfiguredValue(kRegistryTimeoutKey);
-    if (retValue)
-    {
-        SpValue actualValue{*retValue};
-
-        if (auto asInteger{actualValue->asInteger()}; nullptr == asInteger)
-        {
-            std::cerr << "Invalid timeout (" << kRegistryTimeoutKey << ") in configuration file; using default.\n";
-            _registrySearchTimeout = kDefaultRegistrySearchTimeout;
-        }
-        else
-        {
-            auto    tempValue{StaticCast(int, asInteger->getIntegerValue())};
-
-            if (0 < tempValue)
-            {
-                _registrySearchTimeout = tempValue;
-            }
             else
+            {
+                auto    candidate{asString->getValue()};
+
+                if (std::regex_match(candidate, kNameMatch))
+                {
+                    _registryName = candidate;
+                }
+                else
+                {
+                    std::cerr << "Invalid name (" << kRegistryNameKey << ") in configuration file; using default name.\n";
+                    _registryName = kDefaultRegistryName;
+                }
+            }
+        }
+        retValue = GetConfiguredValue(kRegistryTimeoutKey);
+        if (retValue)
+        {
+            SpValue actualValue{*retValue};
+
+            if (auto asInteger{actualValue->asInteger()}; nullptr == asInteger)
             {
                 std::cerr << "Invalid timeout (" << kRegistryTimeoutKey << ") in configuration file; using default.\n";
                 _registrySearchTimeout = kDefaultRegistrySearchTimeout;
             }
-        }
-    }
-    else
-    {
-        _registrySearchTimeout = kDefaultRegistrySearchTimeout;
-    }
-    retValue = GetConfiguredValue(kRegistrySearchRetriesKey);
-    if (retValue)
-    {
-        SpValue actualValue{*retValue};
+            else
+            {
+                auto    tempValue{StaticCast(int, asInteger->getIntegerValue())};
 
-        if (auto asInteger{actualValue->asInteger()}; nullptr == asInteger)
-        {
-            std::cerr << "Invalid retries (" << kRegistrySearchRetriesKey << ") in configuration file; using default.\n";
-            _registrySearchRetries = kDefaultRegistrySearchRetries;
+                if (0 < tempValue)
+                {
+                    _registrySearchTimeout = tempValue;
+                }
+                else
+                {
+                    std::cerr << "Invalid timeout (" << kRegistryTimeoutKey << ") in configuration file; using default.\n";
+                    _registrySearchTimeout = kDefaultRegistrySearchTimeout;
+                }
+            }
         }
         else
         {
-            auto    tempValue{StaticCast(int, asInteger->getIntegerValue())};
+            _registrySearchTimeout = kDefaultRegistrySearchTimeout;
+        }
+        retValue = GetConfiguredValue(kRegistrySearchRetriesKey);
+        if (retValue)
+        {
+            SpValue actualValue{*retValue};
 
-            if (0 < tempValue)
-            {
-                _registrySearchRetries = tempValue;
-            }
-            else
+            if (auto asInteger{actualValue->asInteger()}; nullptr == asInteger)
             {
                 std::cerr << "Invalid retries (" << kRegistrySearchRetriesKey << ") in configuration file; using default.\n";
                 _registrySearchRetries = kDefaultRegistrySearchRetries;
             }
-        }
-    }
-    else
-    {
-        _registrySearchRetries = kDefaultRegistrySearchRetries;
-    }
-    retValue = GetConfiguredValue(kRegistrySearchBailAfterKey);
-    if (retValue)
-    {
-        SpValue actualValue{*retValue};
-
-        if (auto asInteger{actualValue->asInteger()}; nullptr == asInteger)
-        {
-            std::cerr << "Invalid bail after (" << kRegistrySearchBailAfterKey << ") in configuration file; using default.\n";
-            _registrySearchBailAfter = kDefaultRegistrySearchBailAfter;
-        }
-        else
-        {
-            auto    tempValue{StaticCast(int, asInteger->getIntegerValue())};
-
-            if (0 < tempValue)
-            {
-                _registrySearchBailAfter = tempValue;
-            }
             else
             {
-                std::cerr << "Invalid retries (" << kRegistrySearchBailAfterKey << ") in configuration file; using default.\n";
-                _registrySearchBailAfter = kDefaultRegistrySearchBailAfter;
-            }
-        }
-    }
-    else
-    {
-        _registrySearchBailAfter = kDefaultRegistrySearchBailAfter;
-    }
-    // Get the address and port to use to search for the Registry.
-    retValue = GetConfiguredValue(kRegistrySearchAddressKey);
-    if (retValue)
-    {
-        SpValue actualValue{*retValue};
+                auto    tempValue{StaticCast(int, asInteger->getIntegerValue())};
 
-        if (auto asAddress{actualValue->asAddress()}; nullptr == asAddress)
-        {
-            std::cerr << "Invalid address (" << kRegistrySearchAddressKey << ") in configuration file; ignored.\n";
-        }
-        else
-        {
-            auto    tempValue{asAddress->getAddressValue()};
-
-            if (239 == (tempValue >> 24))
-            {
-                _registrySearchConnection._address = tempValue;
-            }
-            else
-            {
-                std::cerr << "Invalid address (" << kRegistrySearchAddressKey << ") in configuration file; using default address.\n";
-            }
-        }
-    }
-    retValue = GetConfiguredValue(kRegistrySearchPortKey);
-    if (retValue)
-    {
-        SpValue actualValue{*retValue};
-
-        if (auto asInteger{actualValue->asInteger()}; nullptr == asInteger)
-        {
-            std::cerr << "Invalid port (" << kRegistrySearchPortKey << ") in configuration file; ignored.\n";
-        }
-        else
-        {
-            int64_t tempValue{asInteger->getIntegerValue()};
-
-            if ((0 < tempValue) && (tempValue <= 0x0FFFF))
-            {
-                _registrySearchConnection._port = StaticCast(IPv4Port, tempValue);
-            }
-            else
-            {
-                std::cerr << "Invalid port (" << kRegistrySearchPortKey << ") in configuration file; using default port.\n";
-            }
-        }
-    }
-    retValue = GetConfiguredValue(kRegistryPathKey);
-    if (retValue)
-    {
-        SpValue actualValue{*retValue};
-
-        if (auto asString{actualValue->asString()}; nullptr == asString)
-        {
-            std::cerr << "Invalid path (" << kRegistryPathKey << ") in configuration file; using default path.\n";
-            _registryLaunchPath = kDefaultRegistryLaunchPath;
-        }
-        else
-        {
-            _registryLaunchPath = asString->getValue();
-        }
-        if (3 < _registryLaunchPath.length())
-        {
-            if (_registryLaunchPath.substr(0, 3) == "$$/"s)
-            {
-                _registryLaunchPath = nImO_BIN_DIR_ + _registryLaunchPath.substr(3);
-            }
-        }
-    }
-    retValue = GetConfiguredValue(kRegistryOptionsKey);
-    if (retValue)
-    {
-        SpValue actualValue{*retValue};
-
-        _registryLaunchOptions.clear();
-        if (auto asArray{actualValue->asArray()}; nullptr == asArray)
-        {
-            std::cerr << "Invalid options (" << kRegistryOptionsKey << ") in configuration file; ignored.\n";
-        }
-        else
-        {
-            for (CRef(auto) walker : *asArray)
-            {
-                if (auto anOptionString{walker->asString()}; nullptr == anOptionString)
+                if (0 < tempValue)
                 {
-                    ODL_LOG("(nullptr == anOptionString)"); //####
+                    _registrySearchRetries = tempValue;
                 }
                 else
                 {
-                    _registryLaunchOptions.addValue(walker);
+                    std::cerr << "Invalid retries (" << kRegistrySearchRetriesKey << ") in configuration file; using default.\n";
+                    _registrySearchRetries = kDefaultRegistrySearchRetries;
                 }
             }
         }
-    }
-    retValue = GetConfiguredValue(kRegistrySearchModeKey);
-    if (retValue)
-    {
-        SpValue actualValue{*retValue};
-
-        if (auto asString{actualValue->asString()}; nullptr == asString)
-        {
-            std::cerr << "Invalid mode (" << kRegistrySearchModeKey << ") in configuration file; using default mode.\n";
-            _registrySearchMode = kDefaultRegistrySearchMode;
-        }
         else
         {
-            auto    requested{asString->getValue()};
-            auto    mode{modeFromName(requested)};
+            _registrySearchRetries = kDefaultRegistrySearchRetries;
+        }
+        retValue = GetConfiguredValue(kRegistrySearchBailAfterKey);
+        if (retValue)
+        {
+            SpValue actualValue{*retValue};
 
-            if (RegistryMode::kUnknown == mode)
+            if (auto asInteger{actualValue->asInteger()}; nullptr == asInteger)
             {
-                std::cerr << "Invalid mode (" << kRegistrySearchModeKey << ") in configuration file; using default mode.\n";
+                std::cerr << "Invalid bail after (" << kRegistrySearchBailAfterKey << ") in configuration file; using default.\n";
+                _registrySearchBailAfter = kDefaultRegistrySearchBailAfter;
             }
             else
             {
-                _registrySearchMode = mode;
-            }
-        }
-    }
-    retValue = GetConfiguredValue(kRegistrySearchDoOnceKey);
-    if (retValue)
-    {
-        SpValue actualValue{*retValue};
+                auto    tempValue{StaticCast(int, asInteger->getIntegerValue())};
 
-        if (auto asLogical{actualValue->asLogical()}; nullptr == asLogical)
-        {
-            std::cerr << "Invalid mode (" << kRegistrySearchDoOnceKey << ") in configuration file; using default mode.\n";
-            _registryDoOnce = kDefaultRegistryDoOnce;
+                if (0 < tempValue)
+                {
+                    _registrySearchBailAfter = tempValue;
+                }
+                else
+                {
+                    std::cerr << "Invalid retries (" << kRegistrySearchBailAfterKey << ") in configuration file; using default.\n";
+                    _registrySearchBailAfter = kDefaultRegistrySearchBailAfter;
+                }
+            }
         }
         else
         {
-            _registryDoOnce = asLogical->getValue();
+            _registrySearchBailAfter = kDefaultRegistrySearchBailAfter;
         }
-    }
-    if (getLoggingInfo() == _registrySearchConnection)
-    {
-        throw "The logging connection and the Registry search connection are the same."s;
-
-    }
-    else
-    {
-        if (getStatusInfo() == _registrySearchConnection)
+        // Get the address and port to use to search for the Registry.
+        retValue = GetConfiguredValue(kRegistrySearchAddressKey);
+        if (retValue)
         {
-            throw "The Registry search connection and the status connection are the same."s;
+            SpValue actualValue{*retValue};
+
+            if (auto asAddress{actualValue->asAddress()}; nullptr == asAddress)
+            {
+                std::cerr << "Invalid address (" << kRegistrySearchAddressKey << ") in configuration file; ignored.\n";
+            }
+            else
+            {
+                auto    tempValue{asAddress->getAddressValue()};
+
+                if (239 == (tempValue >> 24))
+                {
+                    _registrySearchConnection._address = tempValue;
+                }
+                else
+                {
+                    std::cerr << "Invalid address (" << kRegistrySearchAddressKey << ") in configuration file; using default address.\n";
+                }
+            }
+        }
+        retValue = GetConfiguredValue(kRegistrySearchPortKey);
+        if (retValue)
+        {
+            SpValue actualValue{*retValue};
+
+            if (auto asInteger{actualValue->asInteger()}; nullptr == asInteger)
+            {
+                std::cerr << "Invalid port (" << kRegistrySearchPortKey << ") in configuration file; ignored.\n";
+            }
+            else
+            {
+                int64_t tempValue{asInteger->getIntegerValue()};
+
+                if ((0 < tempValue) && (tempValue <= 0x0FFFF))
+                {
+                    _registrySearchConnection._port = StaticCast(IPv4Port, tempValue);
+                }
+                else
+                {
+                    std::cerr << "Invalid port (" << kRegistrySearchPortKey << ") in configuration file; using default port.\n";
+                }
+            }
+        }
+        retValue = GetConfiguredValue(kRegistryPathKey);
+        if (retValue)
+        {
+            SpValue actualValue{*retValue};
+
+            if (auto asString{actualValue->asString()}; nullptr == asString)
+            {
+                std::cerr << "Invalid path (" << kRegistryPathKey << ") in configuration file; using default path.\n";
+                _registryLaunchPath = kDefaultRegistryLaunchPath;
+            }
+            else
+            {
+                _registryLaunchPath = asString->getValue();
+            }
+            if (3 < _registryLaunchPath.length())
+            {
+                if (_registryLaunchPath.substr(0, 3) == "$$/"s)
+                {
+                    _registryLaunchPath = nImO_BIN_DIR_ + _registryLaunchPath.substr(3);
+                }
+            }
+        }
+        retValue = GetConfiguredValue(kRegistryOptionsKey);
+        if (retValue)
+        {
+            SpValue actualValue{*retValue};
+
+            _registryLaunchOptions.clear();
+            if (auto asArray{actualValue->asArray()}; nullptr == asArray)
+            {
+                std::cerr << "Invalid options (" << kRegistryOptionsKey << ") in configuration file; ignored.\n";
+            }
+            else
+            {
+                for (CRef(auto) walker : *asArray)
+                {
+                    if (auto anOptionString{walker->asString()}; nullptr == anOptionString)
+                    {
+                        ODL_LOG("(nullptr == anOptionString)"); //####
+                    }
+                    else
+                    {
+                        _registryLaunchOptions.addValue(walker);
+                    }
+                }
+            }
+        }
+        retValue = GetConfiguredValue(kRegistrySearchModeKey);
+        if (retValue)
+        {
+            SpValue actualValue{*retValue};
+
+            if (auto asString{actualValue->asString()}; nullptr == asString)
+            {
+                std::cerr << "Invalid mode (" << kRegistrySearchModeKey << ") in configuration file; using default mode.\n";
+                _registrySearchMode = kDefaultRegistrySearchMode;
+            }
+            else
+            {
+                auto    requested{asString->getValue()};
+                auto    mode{modeFromName(requested)};
+
+                if (RegistryMode::kUnknown == mode)
+                {
+                    std::cerr << "Invalid mode (" << kRegistrySearchModeKey << ") in configuration file; using default mode.\n";
+                }
+                else
+                {
+                    _registrySearchMode = mode;
+                }
+            }
+        }
+        retValue = GetConfiguredValue(kRegistrySearchDoOnceKey);
+        if (retValue)
+        {
+            SpValue actualValue{*retValue};
+
+            if (auto asLogical{actualValue->asLogical()}; nullptr == asLogical)
+            {
+                std::cerr << "Invalid mode (" << kRegistrySearchDoOnceKey << ") in configuration file; using default mode.\n";
+                _registryDoOnce = kDefaultRegistryDoOnce;
+            }
+            else
+            {
+                _registryDoOnce = asLogical->getValue();
+            }
+        }
+        if (getLoggingInfo() == _registrySearchConnection)
+        {
+            throw "The logging connection and the Registry search connection are the same."s;
 
         }
+        else
+        {
+            if (getStatusInfo() == _registrySearchConnection)
+            {
+                throw "The Registry search connection and the status connection are the same."s;
+
+            }
+        }
+        getLocalAddresses();
+        openSockets();
     }
-    getLocalAddresses();
-    openSockets();
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
+    catch (...)
+    {
+        ODL_LOG("!!! Exception !!!"); //####
+        throw;
+
+    }
     ODL_EXIT_P(this); //####
 } // nImO::SearchContext::SearchContext
 
@@ -784,40 +800,56 @@ nImO::SearchContext::checkReceiveQueue
     (void)
 {
     ODL_OBJENTER(); //####
-    if (_receiveQueue.hasMessage() && gKeepRunning)
+    try
     {
-        auto    nextData{_receiveQueue.getNextMessage()};
-
-        if (nImO::gKeepRunning)
+        if (_receiveQueue.hasMessage() && gKeepRunning)
         {
-            if (nextData)
+            auto    nextData{_receiveQueue.getNextMessage()};
+
+            if (nImO::gKeepRunning)
             {
-                auto    contents{nextData->_receivedMessage};
-
-                if (contents)
+                if (nextData)
                 {
-                    if (auto asString{contents->asString()}; nullptr != asString)
+                    auto    contents{nextData->_receivedMessage};
+
+                    if (contents)
                     {
-                        auto            received{asString->getValue()};
-                        StdStringVector pieces;
-
-                        boost::algorithm::split(pieces, received, boost::is_any_of(kStatusSeparator));
-                        if ((3 == pieces.size()) && (kRegistryResponse == pieces[0]))
+                        if (auto asString{contents->asString()}; nullptr != asString)
                         {
-                            int64_t intValue;
+                            auto            received{asString->getValue()};
+                            StdStringVector pieces;
 
-                            if (ConvertToInt64(pieces[2], intValue))
+                            boost::algorithm::split(pieces, received, boost::is_any_of(kStatusSeparator));
+                            if ((3 == pieces.size()) && (kRegistryResponse == pieces[0]))
                             {
-                                _registryPreferredAddress = pieces[1];
-                                _registryPort = StaticCast(IPv4Port, intValue);
-                                _haveAddress = _havePort = true;
-                                ODL_B2(_haveAddress, _havePort); //####
+                                int64_t intValue;
+
+                                if (ConvertToInt64(pieces[2], intValue))
+                                {
+                                    setRegistryPreferredAddress(pieces[1]);
+                                    _registryPort = StaticCast(IPv4Port, intValue);
+                                    _haveAddress = _havePort = true;
+                                    ODL_B2(_haveAddress, _havePort); //####
+                                }
                             }
                         }
                     }
                 }
             }
         }
+    }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
+    catch (...)
+    {
+        ODL_LOG("!!! Exception !!!"); //####
+        throw;
+
     }
     ODL_OBJEXIT(); //####
 } // nImO::SearchContext::checkReceiveQueue
@@ -828,9 +860,25 @@ nImO::SearchContext::closeSockets
     const
 {
     ODL_OBJENTER(); //####
-    for (int isock{0}; isock < _numSockets; ++isock)
+    try
     {
-        mDNS::socket_close(_sockets[isock]);
+        for (int isock{0}; isock < _numSockets; ++isock)
+        {
+            mDNS::socket_close(_sockets[isock]);
+        }
+    }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
+    catch (...)
+    {
+        ODL_LOG("!!! Exception !!!"); //####
+        throw;
+
     }
     ODL_OBJEXIT(); //####
 } // nImO::SearchContext::closeSockets
@@ -842,61 +890,39 @@ nImO::SearchContext::executeBrowser
     ODL_ENTER(); //####
     ODL_P1(&owner); //####
     ODL_I1(owner._numSockets); //####
-    if (0 < owner._numSockets)
+    try
     {
-        RecordHandler   handler{owner};
-        struct timeval  timeout;
-
-        timeout.tv_sec = 10;
-        timeout.tv_usec = 0;
-        owner.report("browser thread starting."s);
-        lBrowserThreadStarted = true;
-        ODL_B1(lBrowserThreadStarted); //####
-        for ( ; ; )
+        if (0 < owner._numSockets)
         {
-            if (lBrowserThreadStop || (owner._havePort && owner._haveAddress))
-            {
-                break;
+            RecordHandler   handler{owner};
+            struct timeval  timeout;
 
-            }
-            int     nfds{0};
-            fd_set  readfs;
-
-            FD_ZERO(&readfs);
-            for (int isock{0}; isock < owner._numSockets; ++isock)
+            timeout.tv_sec = 10;
+            timeout.tv_usec = 0;
+            owner.report("browser thread starting."s);
+            lBrowserThreadStarted = true;
+            ODL_B1(lBrowserThreadStarted); //####
+            for ( ; ; )
             {
-                if (lBrowserThreadStop)
+                if (lBrowserThreadStop || (owner._havePort && owner._haveAddress))
                 {
                     break;
 
                 }
-                if (owner._sockets[isock] >= nfds)
-                {
-                    nfds = owner._sockets[isock] + 1;
-                }
-#if (! MAC_OR_LINUX_OR_BSD_)
-# pragma option push -w-csu
-#endif /* not MAC_OR_LINUX_OR_BSD_ */
-                FD_SET(owner._sockets[isock], &readfs);
-#if (! MAC_OR_LINUX_OR_BSD_)
-# pragma option pop
-#endif /* not MAC_OR_LINUX_OR_BSD_ */
-            }
-            auto    res{select(nfds, &readfs, nullptr, nullptr, &timeout)};
+                int     nfds{0};
+                fd_set  readfs;
 
-            if (res >= 0)
-            {
-                for (int isock{0}; (0 < res) && (isock < owner._numSockets); ++isock)
+                FD_ZERO(&readfs);
+                for (int isock{0}; isock < owner._numSockets; ++isock)
                 {
                     if (lBrowserThreadStop)
                     {
                         break;
 
                     }
-                    if (FD_ISSET(owner._sockets[isock], &readfs))
+                    if (owner._sockets[isock] >= nfds)
                     {
-                        mDNS::query_recv(owner._sockets[isock], owner._buffer, kBufferCapacity, queryCallback, &handler,
-                                         owner._queryId[isock]);
+                        nfds = owner._sockets[isock] + 1;
                     }
 #if (! MAC_OR_LINUX_OR_BSD_)
 # pragma option push -w-csu
@@ -906,38 +932,76 @@ nImO::SearchContext::executeBrowser
 # pragma option pop
 #endif /* not MAC_OR_LINUX_OR_BSD_ */
                 }
-                if (owner._requestNewScan)
+                auto    res{select(nfds, &readfs, nullptr, nullptr, &timeout)};
+
+                if (res >= 0)
                 {
-                    owner._requestNewScan = false;
-                    ODL_B1(owner._requestNewScan); //####
-                    owner.report("Sending mDNS query: "s + owner.getRegistryServiceName() + "."s);
-                    for (int isock{0}; isock < owner._numSockets; ++isock)
+                    for (int isock{0}; (0 < res) && (isock < owner._numSockets); ++isock)
                     {
                         if (lBrowserThreadStop)
                         {
                             break;
 
                         }
-                        owner._queryId[isock] = mDNS::query_send(owner._sockets[isock], mDNS::kRecordTypePTR, owner.getRegistryServiceName().c_str(),
-                                                                 owner.getRegistryServiceName().length(), owner._buffer, kBufferCapacity, 0);
-                        if (owner._queryId[isock] < 0)
+                        if (FD_ISSET(owner._sockets[isock], &readfs))
                         {
-                            owner.report("Failed to send mDNS query: "s + std::string(strerror(errno)) + "."s);
+                            mDNS::query_recv(owner._sockets[isock], owner._buffer, kBufferCapacity, queryCallback, &handler,
+                                             owner._queryId[isock]);
+                        }
+#if (! MAC_OR_LINUX_OR_BSD_)
+# pragma option push -w-csu
+#endif /* not MAC_OR_LINUX_OR_BSD_ */
+                        FD_SET(owner._sockets[isock], &readfs);
+#if (! MAC_OR_LINUX_OR_BSD_)
+# pragma option pop
+#endif /* not MAC_OR_LINUX_OR_BSD_ */
+                    }
+                    if (owner._requestNewScan)
+                    {
+                        owner._requestNewScan = false;
+                        ODL_B1(owner._requestNewScan); //####
+                        owner.report("Sending mDNS query: "s + owner.getRegistryServiceName() + "."s);
+                        for (int isock{0}; isock < owner._numSockets; ++isock)
+                        {
+                            if (lBrowserThreadStop)
+                            {
+                                break;
+
+                            }
+                            owner._queryId[isock] = mDNS::query_send(owner._sockets[isock], mDNS::kRecordTypePTR, owner.getRegistryServiceName().c_str(),
+                                                                     owner.getRegistryServiceName().length(), owner._buffer, kBufferCapacity, 0);
+                            if (owner._queryId[isock] < 0)
+                            {
+                                owner.report("Failed to send mDNS query: "s + std::string(strerror(errno)) + "."s);
+                            }
                         }
                     }
                 }
-            }
-            else
-            {
-                break;
+                else
+                {
+                    break;
 
+                }
             }
         }
+        lBrowserThreadStarted = false;
+        lBrowserThreadStopped = true;
+        ODL_B2(lBrowserThreadStarted, lBrowserThreadStopped); //####
+        owner.report("browser thread terminating."s);
     }
-    lBrowserThreadStarted = false;
-    lBrowserThreadStopped = true;
-    ODL_B2(lBrowserThreadStarted, lBrowserThreadStopped); //####
-    owner.report("browser thread terminating."s);
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
+    catch (...)
+    {
+        ODL_LOG("!!! Exception !!!"); //####
+        throw;
+
+    }
     ODL_EXIT(); //####
 } // nImO::SearchContext::executeBrowser
 
@@ -948,74 +1012,92 @@ nImO::SearchContext::findAndLaunchTheRegistry
     ODL_OBJENTER(); //####
     ODL_P1(reportCallback); //####
     bool    launched{false};
-    bool    wasEnabled{lWaitForRegistry};
 
-    lWaitForRegistry = false;
-    lPerformSingleRegistryCheck = true;
-    ODL_B2(lWaitForRegistry, lPerformSingleRegistryCheck); //####
-    gatherAnnouncements();
-    if ((! _havePort) || (! _haveAddress))
+    try
     {
-        auto            regPath{_registryLaunchPath};
-        auto            regOptions{_registryLaunchOptions};
-        StdStringVector commandLine;
+        bool    wasEnabled{lWaitForRegistry};
 
-        report("Registry was not found so it will be launched.", reportCallback);
-        for (CRef(auto) walker : regOptions)
+        lWaitForRegistry = false;
+        lPerformSingleRegistryCheck = true;
+        ODL_B2(lWaitForRegistry, lPerformSingleRegistryCheck); //####
+        gatherAnnouncements();
+        if ((! _havePort) || (! _haveAddress))
         {
-            if (auto anOptionString{walker->asString()}; nullptr == anOptionString)
-            {
-                ODL_LOG("(nullptr == anOptionString)"); //####
-            }
-            else
-            {
-                auto    anOption{anOptionString->getValue()};
+            auto            regPath{_registryLaunchPath};
+            auto            regOptions{_registryLaunchOptions};
+            StdStringVector commandLine;
 
-                if (0 < anOption.length())
+            report("Registry was not found so it will be launched.", reportCallback);
+            for (CRef(auto) walker : regOptions)
+            {
+                if (auto anOptionString{walker->asString()}; nullptr == anOptionString)
                 {
-                    auto    optionChar{anOption.substr(0, 1)};
-                    auto    optionValue{anOption.substr(1, anOption.length())};
-
-                    commandLine.push_back(MakeOption(optionChar));
-                    if (! optionValue.empty())
-                    {
-                        commandLine.push_back(optionValue);
-                    }
+                    ODL_LOG("(nullptr == anOptionString)"); //####
                 }
                 else
                 {
-                    ODL_LOG("! (0 < anOption.length())"); //####
+                    auto    anOption{anOptionString->getValue()};
+
+                    if (0 < anOption.length())
+                    {
+                        auto    optionChar{anOption.substr(0, 1)};
+                        auto    optionValue{anOption.substr(1, anOption.length())};
+
+                        commandLine.push_back(MakeOption(optionChar));
+                        if (! optionValue.empty())
+                        {
+                            commandLine.push_back(optionValue);
+                        }
+                    }
+                    else
+                    {
+                        ODL_LOG("! (0 < anOption.length())"); //####
+                    }
                 }
             }
-        }
-        // Add the standard logging option if the requesting application is being logged.
-        if (loggingIsEnabled())
-        {
-            commandLine.push_back(MakeOption(kLoggingShortOptionString));
-        }
-        // Add the standard terminal quit option!
-        commandLine.push_back(MakeOption(kNoKillShortOptionString));
+            // Add the standard logging option if the requesting application is being logged.
+            if (loggingIsEnabled())
+            {
+                commandLine.push_back(MakeOption(kLoggingShortOptionString));
+            }
+            // Add the standard terminal quit option!
+            commandLine.push_back(MakeOption(kNoKillShortOptionString));
 #if (CALC_BOOST_VERSION_(1, 85) >= BOOST_VERSION)
-        // We need to put the new process in it's own group so that it will be fully detached.
-        BP::group   aGroup;
+            // We need to put the new process in it's own group so that it will be fully detached.
+            BP::group   aGroup;
 
-        aGroup.detach();
-        // Make sure to 'throw away' any standard output from the child process.
-        BP::child   cc{regPath, BP::args(commandLine), BP::std_out > BP::null, aGroup};
+            aGroup.detach();
+            // Make sure to 'throw away' any standard output from the child process.
+            BP::child   cc{regPath, BP::args(commandLine), BP::std_out > BP::null, aGroup};
 
-        cc.detach();
+            cc.detach();
 #else /* CALC_BOOST_VERSION_(1, 85) < BOOST_VERSION */
-        BP::process cc{*getService(), regPath, commandLine, BP::process_stdio{nullptr, nullptr, nullptr}};
+            BP::process cc{*getService(), regPath, commandLine, BP::process_stdio{nullptr, nullptr, nullptr}};
 
-        cc.detach();
+            cc.detach();
 #endif /* CALC_BOOST_VERSION_(1, 85) < BOOST_VERSION */
-        launched = true;
+            launched = true;
+        }
+        if (wasEnabled)
+        {
+            lWaitForRegistry = true;
+            lPerformSingleRegistryCheck = false;
+            ODL_B2(lWaitForRegistry, lPerformSingleRegistryCheck); //####
+        }
+
     }
-    if (wasEnabled)
+    catch (CRef(std::exception) except)
     {
-        lWaitForRegistry = true;
-        lPerformSingleRegistryCheck = false;
-        ODL_B2(lWaitForRegistry, lPerformSingleRegistryCheck); //####
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
+    catch (...)
+    {
+        ODL_LOG("!!! Exception !!!"); //####
+        throw;
+
     }
     ODL_OBJEXIT_B(launched); //####
     return launched;
@@ -1030,16 +1112,32 @@ nImO::SearchContext::findTheRegistry
     ODL_P2(&connection, reportCallback); //####
     bool    found{false};
 
-    if ((lWaitForRegistry || lPerformSingleRegistryCheck) && ((! _havePort) || (! _haveAddress)))
+    try
     {
-        gatherAnnouncements(reportCallback);
+        if ((lWaitForRegistry || lPerformSingleRegistryCheck) && ((! _havePort) || (! _haveAddress)))
+        {
+            gatherAnnouncements(reportCallback);
+        }
+        if (_havePort && _haveAddress)
+        {
+            connection._address = BAIP::make_address_v4(_registryPreferredAddress).to_uint();
+            connection._port = _registryPort;
+            stopGatheringAnnouncements();
+            found = true;
+        }
     }
-    if (_havePort && _haveAddress)
+    catch (CRef(std::exception) except)
     {
-        connection._address = BAIP::make_address_v4(_registryPreferredAddress).to_uint();
-        connection._port = _registryPort;
-        stopGatheringAnnouncements();
-        found = true;
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
+    catch (...)
+    {
+        ODL_LOG("!!! Exception !!!"); //####
+        throw;
+
     }
     ODL_OBJEXIT_B(found); //####
     return found;
@@ -1051,81 +1149,97 @@ nImO::SearchContext::gatherAnnouncements
 {
     ODL_OBJENTER(); //####
     ODL_P1(reportCallback); //####
-    if (_startBrowser && (RegistryMode::kUnknown != _registrySearchMode))
+    try
     {
-        bool    okSoFar{true};
-
-        lBrowserThreadStopped = lBrowserThreadStop = false;
-        ODL_B2(lBrowserThreadStopped, lBrowserThreadStop); //####
-        _havePort = _haveAddress = false;
-        ODL_B2(_havePort, _haveAddress); //####
-        if (RegistryMode::kMDNS == (RegistryMode::kMDNS & _registrySearchMode))
+        if (_startBrowser && (RegistryMode::kUnknown != _registrySearchMode))
         {
-            _registryBrowserThread = new boost::thread([this]
-                                                (void)
-                                                {
-                                                    ODL_LOG("browser thread started"); //####
-                                                    executeBrowser(*this);
-                                                    ODL_LOG("browser thread ended"); //####
-                                                });
-            ODL_P1(_registryBrowserThread); //####
-            addCustomThread(_registryBrowserThread);
-            for (int isock{0}; isock < _numSockets; ++isock)
+            bool    okSoFar{true};
+
+            lBrowserThreadStopped = lBrowserThreadStop = false;
+            ODL_B2(lBrowserThreadStopped, lBrowserThreadStop); //####
+            _havePort = _haveAddress = false;
+            ODL_B2(_havePort, _haveAddress); //####
+            if (RegistryMode::kMDNS == (RegistryMode::kMDNS & _registrySearchMode))
             {
-                _queryId[isock] = mDNS::query_send(_sockets[isock], mDNS::kRecordTypePTR, getRegistryServiceName().c_str(),
-                                                   getRegistryServiceName().length(), _buffer, kBufferCapacity, 0);
-                if (_queryId[isock] < 0)
+                _registryBrowserThread = new boost::thread([this]
+                                                    (void)
+                                                    {
+                                                        ODL_LOG("browser thread started"); //####
+                                                        executeBrowser(*this);
+                                                        ODL_LOG("browser thread ended"); //####
+                                                    });
+                ODL_P1(_registryBrowserThread); //####
+                addCustomThread(_registryBrowserThread);
+                for (int isock{0}; isock < _numSockets; ++isock)
                 {
-                    report("Failed to send mDNS query: "s + std::string(strerror(errno)) + "."s, reportCallback);
-                    okSoFar = false;
-                    ODL_B1(okSoFar); //####
+                    _queryId[isock] = mDNS::query_send(_sockets[isock], mDNS::kRecordTypePTR, getRegistryServiceName().c_str(),
+                                                       getRegistryServiceName().length(), _buffer, kBufferCapacity, 0);
+                    if (_queryId[isock] < 0)
+                    {
+                        report("Failed to send mDNS query: "s + std::string(strerror(errno)) + "."s, reportCallback);
+                        okSoFar = false;
+                        ODL_B1(okSoFar); //####
+                    }
                 }
             }
-        }
-        if (RegistryMode::kMulticast == (RegistryMode::kMulticast & _registrySearchMode))
-        {
-            if (setUpMulticastPorts())
+            if (RegistryMode::kMulticast == (RegistryMode::kMulticast & _registrySearchMode))
             {
-                sendGetAddressRequest();
-            }
-        }
-        if (okSoFar)
-        {
-            _retryCount = (lPerformSingleRegistryCheck ? _registrySearchRetries : 0);
-            ODL_I1(_retryCount); //####
-            _timedOut = false;
-            ODL_B1(_timedOut); //####
-            BAS_t   timeOutTimer{*getService()};
-
-            timeOutTimer.expires_after(std::chrono::seconds(_registrySearchTimeout));
-            timeOutTimer.async_wait([this, &timeOutTimer]
-                                    (CRef(BSErr)    error)
-                                    {
-                                        if (error)
-                                        {
-                                            _timedOut = true;
-                                            ODL_B1(_timedOut); //####
-                                        }
-                                        else
-                                        {
-                                            handleTimerEvent(timeOutTimer);
-                                        }
-                                    });
-            report("Waiting..."s, reportCallback);
-            for ( ; (! _timedOut) && (! lStopRegistryLoop) && ((! _havePort) || (! _haveAddress)); )
-            {
-                boost::this_thread::yield();
-                if (RegistryMode::kMulticast == (RegistryMode::kMulticast & _registrySearchMode))
+                if (setUpMulticastPorts())
                 {
-                    checkReceiveQueue();
+                    sendGetAddressRequest();
                 }
             }
-            if (! _timedOut)
+            if (okSoFar)
             {
-                timeOutTimer.cancel();
+                _retryCount = (lPerformSingleRegistryCheck ? _registrySearchRetries : 0);
+                ODL_I1(_retryCount); //####
+                _timedOut = false;
+                ODL_B1(_timedOut); //####
+                BAS_t   timeOutTimer{*getService()};
+
+                timeOutTimer.expires_after(std::chrono::seconds(_registrySearchTimeout));
+                timeOutTimer.async_wait([this, &timeOutTimer]
+                                        (CRef(BSErr)    error)
+                                        {
+                                            if (error)
+                                            {
+                                                _timedOut = true;
+                                                ODL_B1(_timedOut); //####
+                                            }
+                                            else
+                                            {
+                                                handleTimerEvent(timeOutTimer);
+                                            }
+                                        });
+                report("Waiting..."s, reportCallback);
+                for ( ; (! _timedOut) && (! lStopRegistryLoop) && ((! _havePort) || (! _haveAddress)); )
+                {
+                    boost::this_thread::yield();
+                    if (RegistryMode::kMulticast == (RegistryMode::kMulticast & _registrySearchMode))
+                    {
+                        checkReceiveQueue();
+                    }
+                }
+                if (! _timedOut)
+                {
+                    timeOutTimer.cancel();
+                }
             }
+            stopGatheringAnnouncements();
         }
-        stopGatheringAnnouncements();
+    }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
+    catch (...)
+    {
+        ODL_LOG("!!! Exception !!!"); //####
+        throw;
+
     }
     ODL_OBJEXIT(); //####
 } // nImO::SearchContext::gatherAnnouncements
@@ -1136,42 +1250,58 @@ nImO::SearchContext::handleTimerEvent
 {
     ODL_OBJENTER(); //####
     ODL_P1(&timer); //####
-    ++_retryCount;
-    ODL_I1(_retryCount); //####
-    if (_retryCount >= _registrySearchRetries)
+    try
     {
-        report("Timed out!"s);
-        _timedOut = true;
-        ODL_B1(_timedOut); //####
-    }
-    else
-    {
-        if (gKeepRunning && (RegistryMode::kMulticast == (RegistryMode::kMulticast & _registrySearchMode)))
+        ++_retryCount;
+        ODL_I1(_retryCount); //####
+        if (_retryCount >= _registrySearchRetries)
         {
-            sendGetAddressRequest();
+            report("Timed out!"s);
+            _timedOut = true;
+            ODL_B1(_timedOut); //####
         }
-        timer.expires_after(std::chrono::seconds(_registrySearchTimeout));
-        timer.async_wait([this, &timer]
-                            (CRef(BSErr)    error)
-                            {
-                                if (error)
+        else
+        {
+            if (gKeepRunning && (RegistryMode::kMulticast == (RegistryMode::kMulticast & _registrySearchMode)))
+            {
+                sendGetAddressRequest();
+            }
+            timer.expires_after(std::chrono::seconds(_registrySearchTimeout));
+            timer.async_wait([this, &timer]
+                                (CRef(BSErr)    error)
                                 {
-                                    _timedOut = true;
-                                    ODL_B1(_timedOut); //####
-                                }
-                                else
-                                {
-                                    if (gKeepRunning)
+                                    if (error)
                                     {
-                                        report("Retrying..."s);
-                                        handleTimerEvent(timer);
+                                        _timedOut = true;
+                                        ODL_B1(_timedOut); //####
                                     }
                                     else
                                     {
-                                        lStopRegistryLoop = true;
+                                        if (gKeepRunning)
+                                        {
+                                            report("Retrying..."s);
+                                            handleTimerEvent(timer);
+                                        }
+                                        else
+                                        {
+                                            lStopRegistryLoop = true;
+                                        }
                                     }
-                                }
-                            });
+                                });
+        }
+    }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
+    catch (...)
+    {
+        ODL_LOG("!!! Exception !!!"); //####
+        throw;
+
     }
     ODL_OBJEXIT(); //####
 } // nImO::SearchContext::handleTimerEvent
@@ -1183,25 +1313,42 @@ nImO::SearchContext::modeFromName
     ODL_ENTER(); //####
     ODL_S1s(aName); //####
     auto    mode{RegistryMode::kUnknown};
-    auto    nameToCheck{ConvertToLowerCase(aName)};
 
-    if (nameToCheck == modeToName(RegistryMode::kBoth))
+    try
     {
-        mode = RegistryMode::kBoth;
-    }
-    else
-    {
-        if (nameToCheck == modeToName(RegistryMode::kMDNS))
+        auto    nameToCheck{ConvertToLowerCase(aName)};
+
+        if (nameToCheck == modeToName(RegistryMode::kBoth))
         {
-            mode = RegistryMode::kMDNS;
+            mode = RegistryMode::kBoth;
         }
         else
         {
-            if (nameToCheck == modeToName(RegistryMode::kMulticast))
+            if (nameToCheck == modeToName(RegistryMode::kMDNS))
             {
-                mode = RegistryMode::kMulticast;
+                mode = RegistryMode::kMDNS;
+            }
+            else
+            {
+                if (nameToCheck == modeToName(RegistryMode::kMulticast))
+                {
+                    mode = RegistryMode::kMulticast;
+                }
             }
         }
+    }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
+    catch (...)
+    {
+        ODL_LOG("!!! Exception !!!"); //####
+        throw;
+
     }
     ODL_EXIT_I(StaticCast(int, mode)); //####
     return mode;
@@ -1215,23 +1362,39 @@ nImO::SearchContext::modeToName
     ODL_I1(StaticCast(int64_t, aValue)); //####
     std::string result;
 
-    switch (aValue)
+    try
     {
-        case RegistryMode::kBoth :
-            result = kModeBothName;
-            break;
+        switch (aValue)
+        {
+            case RegistryMode::kBoth :
+                result = kModeBothName;
+                break;
 
-        case RegistryMode::kMDNS :
-            result = kModeMdnsName;
-            break;
+            case RegistryMode::kMDNS :
+                result = kModeMdnsName;
+                break;
 
-        case RegistryMode::kMulticast :
-            result = kModeMulticastName;
-            break;
+            case RegistryMode::kMulticast :
+                result = kModeMulticastName;
+                break;
 
-        default :
-            result = kModeUnknownName;
-            break;
+            default :
+                result = kModeUnknownName;
+                break;
+
+        }
+    }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
+    catch (...)
+    {
+        ODL_LOG("!!! Exception !!!"); //####
+        throw;
 
     }
     ODL_EXIT_s(result); //####
@@ -1243,35 +1406,51 @@ nImO::SearchContext::openSockets
     (void)
 {
     ODL_OBJENTER(); //####
-    if (gHasIpv4)
+    try
     {
-        struct sockaddr_in    sock_addr;
-
-        memset(&sock_addr, 0, sizeof(sock_addr));
-        sock_addr.sin_family = AF_INET;
-        sock_addr.sin_addr.s_addr = INADDR_ANY;
-        sock_addr.sin_port = htons(MDNS_PORT);
-        auto    sock{mDNS::socket_open_ipv4(sock_addr)};
-
-        if (sock >= 0)
+        if (gHasIpv4)
         {
-            _sockets[_numSockets++] = sock;
+            struct sockaddr_in    sock_addr;
+
+            memset(&sock_addr, 0, sizeof(sock_addr));
+            sock_addr.sin_family = AF_INET;
+            sock_addr.sin_addr.s_addr = INADDR_ANY;
+            sock_addr.sin_port = htons(MDNS_PORT);
+            auto    sock{mDNS::socket_open_ipv4(sock_addr)};
+
+            if (sock >= 0)
+            {
+                _sockets[_numSockets++] = sock;
+            }
+        }
+        if (gHasIpv6)
+        {
+            struct sockaddr_in6    sock_addr;
+
+            memset(&sock_addr, 0, sizeof(sock_addr));
+            sock_addr.sin6_family = AF_INET6;
+            sock_addr.sin6_addr = in6addr_any;
+            sock_addr.sin6_port = htons(MDNS_PORT);
+            auto    sock{mDNS::socket_open_ipv6(sock_addr)};
+
+            if (sock >= 0)
+            {
+                _sockets[_numSockets++] = sock;
+            }
         }
     }
-    if (gHasIpv6)
+    catch (CRef(std::exception) except)
     {
-        struct sockaddr_in6    sock_addr;
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
 
-        memset(&sock_addr, 0, sizeof(sock_addr));
-        sock_addr.sin6_family = AF_INET6;
-        sock_addr.sin6_addr = in6addr_any;
-        sock_addr.sin6_port = htons(MDNS_PORT);
-        auto    sock{mDNS::socket_open_ipv6(sock_addr)};
+    }
+    catch (...)
+    {
+        ODL_LOG("!!! Exception !!!"); //####
+        throw;
 
-        if (sock >= 0)
-        {
-            _sockets[_numSockets++] = sock;
-        }
     }
     ODL_I1(_numSockets);
     ODL_OBJEXIT(); //####
@@ -1282,38 +1461,74 @@ nImO::SearchContext::sendGetAddressRequest
     (void)
 {
     ODL_OBJENTER(); //####
-    _registrySendPort->sendValue(std::make_shared<String>(kRegistryRequest));
+    try
+    {
+        _registrySendPort->sendValue(std::make_shared<String>(kRegistryRequest));
+    }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
+    catch (...)
+    {
+        ODL_LOG("!!! Exception !!!"); //####
+        throw;
+
+    }
     ODL_OBJEXIT(); //####
 } // nImO::SearchContext::sendGetAddressRequest
+
+void
+nImO::SearchContext::setRegistryPreferredAddress
+    (std::string    newAddress)
+{
+    ODL_OBJENTER(); //####
+    ODL_S1s(newAddress);
+    _registryPreferredAddress = newAddress;
+    ODL_OBJEXIT(); //####
+} // nImO::SearchContext::setRegistryPreferredAddress
 
 bool
 nImO::SearchContext::setUpMulticastPorts
     (void)
 {
     ODL_OBJENTER(); //####
-    bool    okSoFar;
+    bool    okSoFar{false};
 
-    _registryReceivePort = std::make_shared<nImO::ReceiveFromMulticast>(getService(), getRegistrySearchInfo(), _receiveQueue);
-    ODL_P1(_registryReceivePort.get()); //####
-    if (_registryReceivePort)
+    try
     {
-        _registrySendPort = std::make_shared<nImO::SendToMulticast>(getService(), _registrySearchConnection);
-        ODL_P1(_registrySendPort.get()); //####
-        if (_registrySendPort)
+        _registryReceivePort = std::make_shared<nImO::ReceiveFromMulticast>(getService(), getRegistrySearchInfo(), _receiveQueue);
+        ODL_P1(_registryReceivePort.get()); //####
+        if (_registryReceivePort)
         {
-            okSoFar = true;
+            _registrySendPort = std::make_shared<nImO::SendToMulticast>(getService(), _registrySearchConnection);
+            ODL_P1(_registrySendPort.get()); //####
+            if (_registrySendPort)
+            {
+                okSoFar = true;
+            }
+            else
+            {
+                report("The Registry multicast send connection could not be established."s);
+                _registryReceivePort.reset();
+            }
         }
         else
         {
-            report("The Registry multicast send connection could not be established."s);
-            _registryReceivePort.reset();
-            okSoFar = false;
+            report("The Registry multicast receive connection could not be established."s);
         }
     }
-    else
+    catch (CRef(std::exception) except)
     {
-        report("The Registry multicast receive connection could not be established."s);
-        okSoFar = false;
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+    }
+    catch (...)
+    {
+        ODL_LOG("!!! Exception !!!"); //####
     }
     ODL_OBJEXIT_B(okSoFar); //####
     return okSoFar;
@@ -1325,25 +1540,41 @@ nImO::SearchContext::sleepForSeconds
 {
     ODL_OBJENTER(); //####
     ODL_I1(numSeconds); //####
-    std::atomic_bool    localTimeOut{false};
-    BAS_t               timeOutTimer{*getService()};
+    try
+    {
+        std::atomic_bool    localTimeOut{false};
+        BAS_t               timeOutTimer{*getService()};
 
-    timeOutTimer.expires_after(std::chrono::seconds(numSeconds * 3 / 2));
-    timeOutTimer.async_wait([&localTimeOut]
-                            (CRef(BSErr)    error)
-                            {
-                                NIMO_UNUSED_VAR_(error);
-                               localTimeOut = true;
-                                ODL_B1(localTimeOut); //####
-                            });
-    report("Sleeping..."s);
-    for ( ; (! localTimeOut) && gKeepRunning; )
-    {
-        boost::this_thread::yield();
+        timeOutTimer.expires_after(std::chrono::seconds(numSeconds * 3 / 2));
+        timeOutTimer.async_wait([&localTimeOut]
+                                (CRef(BSErr)    error)
+                                {
+                                    NIMO_UNUSED_VAR_(error);
+                                    localTimeOut = true;
+                                    ODL_B1(localTimeOut); //####
+                                });
+        report("Sleeping..."s);
+        for ( ; (! localTimeOut) && gKeepRunning; )
+        {
+            boost::this_thread::yield();
+        }
+        if (! localTimeOut)
+        {
+            timeOutTimer.cancel();
+        }
     }
-    if (! localTimeOut)
+    catch (CRef(std::exception) except)
     {
-        timeOutTimer.cancel();
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
+    catch (...)
+    {
+        ODL_LOG("!!! Exception !!!"); //####
+        throw;
+
     }
     ODL_OBJEXIT(); //####
 } // nImO::SearchContext::sleepForSeconds
@@ -1353,24 +1584,40 @@ nImO::SearchContext::stopGatheringAnnouncements
     (void)
 {
     ODL_OBJENTER(); //####
-    if (_startBrowser && (nullptr != _registryBrowserThread))
+    try
     {
-        lBrowserThreadStop = true;
-        ODL_B1(lBrowserThreadStop); //####
-        if (lWaitForRegistry && lBrowserThreadStarted && (! lBrowserThreadStopped))
+        if (_startBrowser && (nullptr != _registryBrowserThread))
         {
-            for ( ; ! lBrowserThreadStopped; )
+            lBrowserThreadStop = true;
+            ODL_B1(lBrowserThreadStop); //####
+            if (lWaitForRegistry && lBrowserThreadStarted && (! lBrowserThreadStopped))
             {
-                boost::this_thread::yield();
+                for ( ; ! lBrowserThreadStopped; )
+                {
+                    boost::this_thread::yield();
+                }
             }
+            _registryBrowserThread->join();
+            _registryBrowserThread = nullptr;
         }
-        _registryBrowserThread->join();
-        _registryBrowserThread = nullptr;
+        if (RegistryMode::kMulticast == (RegistryMode::kMulticast & _registrySearchMode))
+        {
+            _registryReceivePort.reset();
+            _registrySendPort.reset();
+        }
     }
-    if (RegistryMode::kMulticast == (RegistryMode::kMulticast & _registrySearchMode))
+    catch (CRef(std::exception) except)
     {
-        _registryReceivePort.reset();
-        _registrySendPort.reset();
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
+    catch (...)
+    {
+        ODL_LOG("!!! Exception !!!"); //####
+        throw;
+
     }
     ODL_OBJEXIT(); //####
 } // nImO::SearchContext::stopGatheringAnnouncements
@@ -1382,44 +1629,60 @@ nImO::SearchContext::waitForRegistry
     ODL_OBJENTER(); //####
     bool    wasFound{false};
 
-    if (lWaitForRegistry)
+    try
     {
-        for ( ; (! lStopRegistryLoop) && (! wasFound); )
+        if (lWaitForRegistry)
         {
-            gatherAnnouncements();
-            boost::this_thread::yield();
-            wasFound = (_havePort && _haveAddress);
-            if (! wasFound)
+            for ( ; (! lStopRegistryLoop) && (! wasFound); )
             {
-                --_registrySearchBailAfter;
-                ODL_I1(_registrySearchBailAfter); //####
-                if (0 == _registrySearchBailAfter)
+                gatherAnnouncements();
+                boost::this_thread::yield();
+                wasFound = (_havePort && _haveAddress);
+                if (! wasFound)
                 {
-                    report("Registry was not found and the number of retries has been exhausted.");
-                    break;
+                    --_registrySearchBailAfter;
+                    ODL_I1(_registrySearchBailAfter); //####
+                    if (0 == _registrySearchBailAfter)
+                    {
+                        report("Registry was not found and the number of retries has been exhausted.");
+                        break;
 
+                    }
+                    if (_registryDoOnce)
+                    {
+                        report("Registry was not found and only one attempt was requested.");
+                        break;
+
+                    }
+                    report("Registry was not found - checking again."s);
                 }
-                if (_registryDoOnce)
+            }
+        }
+        else
+        {
+            if (lPerformSingleRegistryCheck)
+            {
+                gatherAnnouncements();
+                wasFound = (_havePort && _haveAddress);
+                if (! wasFound)
                 {
-                    report("Registry was not found and only one attempt was requested.");
-                    break;
-                    
+                    report("Registry was not found - single check requested."s);
                 }
-                report("Registry was not found - checking again."s);
             }
         }
     }
-    else
+    catch (CRef(std::exception) except)
     {
-        if (lPerformSingleRegistryCheck)
-        {
-            gatherAnnouncements();
-            wasFound = (_havePort && _haveAddress);
-            if (! wasFound)
-            {
-                report("Registry was not found - single check requested."s);
-            }
-        }
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
+    catch (...)
+    {
+        ODL_LOG("!!! Exception !!!"); //####
+        throw;
+
     }
     ODL_OBJEXIT_B(wasFound); //####
     return wasFound;
@@ -1469,11 +1732,14 @@ nImO::IpAddressToMdnsString
      CRef(struct sockaddr)  addr,
      const size_t           addrLen)
 {
+    ODL_ENTER(); //####
     if (AF_INET6 == addr.sa_family)
     {
+        ODL_EXIT(); //####
         return Ipv6AddressToMdnsString(buffer, capacity, ReinterpretCast(const struct sockaddr_in6 &, addr), addrLen);
 
     }
+    ODL_EXIT(); //####
     return Ipv4AddressToMdnsString(buffer, capacity, ReinterpretCast(CRef(struct sockaddr_in), addr), addrLen);
 } // nImO::IpAddressToMdnsString
 
@@ -1484,10 +1750,11 @@ nImO::Ipv4AddressToMdnsString
      CRef(struct sockaddr_in)   addr,
      const size_t               addrLen)
 {
+    ODL_ENTER(); //####
     char    host[NI_MAXHOST]{ 0 };
     char    service[NI_MAXSERV]{ 0 };
     auto    ret{getnameinfo(ReinterpretCast(CPtr(struct sockaddr), &addr), StaticCast(socklen_t, addrLen), host,
-                            NI_MAXHOST, service, NI_MAXSERV, NI_NUMERICSERV | NI_NUMERICHOST)};
+                            sizeof(host), service, sizeof(service), NI_NUMERICSERV | NI_NUMERICHOST)};
     int     len{0};
 
     if (0 == ret)
@@ -1505,6 +1772,8 @@ nImO::Ipv4AddressToMdnsString
     {
         len = StaticCast(int, capacity) - 1;
     }
+    buffer[len] = kEndOfString;
+    ODL_EXIT(); //####
     return make_mdns_string(buffer, len);
 } // nImO::Ipv4AddressToMdnsString
 
@@ -1513,11 +1782,13 @@ nImO::Ipv4AddressToStdString
     (CRef(struct sockaddr_in)   addr,
      const size_t               addrLen)
 {
+    ODL_ENTER(); //####
     char            addrBuffer[64];
     mDNS::string_t  mdnsString{nImO::Ipv4AddressToMdnsString(addrBuffer, sizeof(addrBuffer), addr, addrLen)};
     auto            result{mdns_string_to_std_string(mdnsString)};
 
     release_mdns_string(mdnsString);
+    ODL_EXIT_s(result); //####
     return result;
 } // nImO::Ipv4AddressToStdString
 
@@ -1528,10 +1799,11 @@ nImO::Ipv6AddressToMdnsString
      CRef(struct sockaddr_in6)  addr,
      const size_t               addrLen)
 {
+    ODL_ENTER(); //####
     char    host[NI_MAXHOST]{ 0 };
     char    service[NI_MAXSERV]{ 0 };
     auto    ret{getnameinfo(ReinterpretCast(CPtr(struct sockaddr), &addr), StaticCast(socklen_t, addrLen), host,
-                            NI_MAXHOST, service, NI_MAXSERV, NI_NUMERICSERV | NI_NUMERICHOST)};
+                            sizeof(host), service, sizeof(service), NI_NUMERICSERV | NI_NUMERICHOST)};
     int     len{0};
 
     if (0 == ret)
@@ -1549,5 +1821,7 @@ nImO::Ipv6AddressToMdnsString
     {
         len = StaticCast(int, capacity) - 1;
     }
+    buffer[len] = kEndOfString;
+    ODL_EXIT(); //####
     return make_mdns_string(buffer, len);
 } // nImO::Ipv6AddressToMdnsString

@@ -203,7 +203,14 @@ std::cerr << "** Unimplemented **\n";
         }
         catch (CRef(std::string) fault)
         {
+            ODL_S1s(fault); //####
             std::cerr << "Exception: " << fault << "\n";
+            exitCode = -1;
+        }
+        catch (CRef(std::exception) except)
+        {
+            ODL_S1(except.what()); //####
+            std::cerr << "Exception: " << except.what() << '\n';
             exitCode = -1;
         }
         catch (...)

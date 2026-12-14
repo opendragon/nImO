@@ -46,7 +46,7 @@
 #include <regex>
 #include <string>
 
-//#include <odlEnable.h>
+#include <odlEnable.h>
 #include <odlInclude.h>
 
 #if defined(__APPLE__)
@@ -264,6 +264,13 @@ nImO::NetworkingContext::NetworkingContext
             throw "The status connection and the logging connection are the same."s;
 
         }
+    }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
     }
     catch (...)
     {

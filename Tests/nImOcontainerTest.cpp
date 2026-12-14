@@ -4680,7 +4680,6 @@ doTestMapWithVectorValue
     return result;
 } // doTestMapWithArrayValue
 
-
 #if defined(__APPLE__)
 # pragma mark *** Test Case 200 ***
 #endif // defined(__APPLE__)
@@ -19255,11 +19254,6 @@ main
         {
             ODL_LOG("! (0 < --argc)"); //####
         }
-    }
-    catch (CRef(std::string) fault)
-    {
-        std::cerr << "Exception: " << fault << "\n";
-        result = -1;
     }
     catch (...)
     {

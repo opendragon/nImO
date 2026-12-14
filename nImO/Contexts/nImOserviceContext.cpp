@@ -47,7 +47,7 @@
 #include <nImOmainSupport.h>
 #include <nImOsendToMulticast.h>
 
-//#include <odlEnable.h>
+#include <odlEnable.h>
 #include <odlInclude.h>
 
 #if defined(__APPLE__)
@@ -106,6 +106,13 @@ nImO::ServiceContext::ServiceContext
     {
         createCommandPort();
     }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
     catch (...)
     {
         ODL_LOG("Exception caught"); //####
@@ -138,12 +145,29 @@ nImO::ServiceContext::addHandler
     ODL_P1(theHandler.get()); //####
     bool    okSoFar{false};
 
-    if (theHandler && (0 < commandName.size()))
+    try
     {
-        const auto result{_commandHandlers.insert({commandName, theHandler})};
+        if (theHandler && (0 < commandName.size()))
+        {
+            const auto result{_commandHandlers.insert({commandName, theHandler})};
 
-        okSoFar = result.second;
-        ODL_B1(okSoFar); //####
+            okSoFar = result.second;
+            ODL_B1(okSoFar); //####
+        }
+    }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
+    catch (...)
+    {
+        ODL_LOG("!!! Exception !!!");
+        report("!!! Exception !!!"s);
+        throw;
+
     }
     ODL_OBJEXIT_B(okSoFar); //####
     return okSoFar;
@@ -158,27 +182,37 @@ nImO::ServiceContext::addStandardHandlers
     ODL_ENTER(); //####
     ODL_P2(context.get(), stopCallback); //####
     ODL_B1(dontWait); //####
-    if (context)
+    try
     {
-        auto    newHandler{std::make_shared<StopCommandHandler>(context, stopCallback)};
-
-        ODL_P1(newHandler.get()); //####
-        if (context->addHandler(kStopRequest, newHandler))
+        if (context)
         {
-            auto    newSession{std::make_shared<CommandSession>(context)};
+            auto    newHandler{std::make_shared<StopCommandHandler>(context, stopCallback)};
 
-            ODL_P1(newSession.get()); //####
-            context->_acceptor.async_accept(*newSession->getSocket(),
-                                               [context, newSession]
-                                               (const BSErr ec)
-                                               {
-                                                    context->handleAccept(newSession, ec);
-                                               });
-            if (! dontWait)
+            ODL_P1(newHandler.get()); //####
+            if (context->addHandler(kStopRequest, newHandler))
             {
-                context->waitForRegistry();
+                auto    newSession{std::make_shared<CommandSession>(context)};
+
+                ODL_P1(newSession.get()); //####
+                context->_acceptor.async_accept(*newSession->getSocket(),
+                                                   [context, newSession]
+                                                   (const BSErr ec)
+                                                   {
+                                                        context->handleAccept(newSession, ec);
+                                                   });
+                if (! dontWait)
+                {
+                    context->waitForRegistry();
+                }
             }
         }
+    }
+    catch (...)
+    {
+        ODL_LOG("!!! Exception !!!");
+        context->report("!!! Exception !!!"s);
+        throw;
+
     }
     ODL_EXIT(); //####
 } // nImO::ServiceContext::addStandardHandlers

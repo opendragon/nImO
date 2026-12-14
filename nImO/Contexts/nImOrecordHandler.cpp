@@ -40,7 +40,7 @@
 
 #include <Contexts/nImOsearchContext.h>
 
-//#include <odlEnable.h>
+#include <odlEnable.h>
 #include <odlInclude.h>
 
 #if defined(__APPLE__)
@@ -220,7 +220,7 @@ nImO::RecordHandler::processTxtData
         if (kRegistryAddressKey == keyString)
         {
             _owner.report("TXT Data"s);
-            _owner._registryPreferredAddress = mdns_string_to_std_string(valueData);
+            _owner.setRegistryPreferredAddress(mdns_string_to_std_string(valueData));
             _owner._haveAddress = true;
             ODL_B1(_owner._haveAddress); //####
         }

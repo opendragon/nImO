@@ -195,6 +195,12 @@ namespace nImO
             modeToName
                 (const RegistryMode aValue);
 
+            /*! @brief Set up the multicast send and receive ports.
+             @return @c true if the ports were set up. */
+            bool
+            setUpMulticastPorts
+                (void);
+
             /*! @brief A simple delay.
              @param[in] numSeconds The number of seconds to delay. */
             void
@@ -203,12 +209,6 @@ namespace nImO
 
         protected :
             // Protected methods.
-
-            /*! @brief Set up the multicast send and receive ports.
-             @return @c true if the ports were set up. */
-            bool
-            setUpMulticastPorts
-                (void);
 
             /*! @brief Wait until the Registry is located.
              @return @c true if the Registry was located. */
@@ -257,6 +257,12 @@ namespace nImO
             void
             sendGetAddressRequest
                 (void);
+
+            /*! @brief Update the Registry address information.
+             @param[in] newAddress The new IP address for the Registry. */
+            void
+            setRegistryPreferredAddress
+                (std::string    newAddress);
 
             /*! @brief Stop collecting announcements via mDNS. */
             void

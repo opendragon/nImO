@@ -1647,7 +1647,6 @@ main
                         result = doTestAddressArgumentDescriptors(*argv, subSelector, expected, argc - 3, argv + 4);
                         break;
 
-
                     case 2 :
                         // Bool argument descriptor
                         result = doTestBooleanArgumentDescriptors(*argv, subSelector, expected, argc - 3, argv + 4);
@@ -1717,11 +1716,6 @@ main
         {
             ODL_LOG("! (2 < --argc)"); //####
         }
-    }
-    catch (CRef(std::string) fault)
-    {
-        std::cerr << "Exception: " << fault << "\n";
-        result = -1;
     }
     catch (...)
     {

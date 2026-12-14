@@ -200,7 +200,7 @@ nImO::GetRunOptionsForAppCommandHandler::doIt
                             }
                             else
                             {
-                                ODL_LOG("! (lineLength > 0)");
+                                ODL_LOG("! (lineLength > 0)"); //####
                                 reason = "Could not retrieve command-line arguments from application"s;
                             }
                             cc.wait();

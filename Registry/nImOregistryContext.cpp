@@ -117,6 +117,11 @@ announcementServiceCallback
      const size_t           recordLength,
      Ptr(void)              userData)
 {
+    ODL_ENTER(); //####
+    ODL_I4(sock, addrLen, entry, queryId); //####
+    ODL_I4(rType, rClass, ttl, size); //####
+    ODL_I4(nameOffset, nameLength, recordOffset, recordLength); //####
+    ODL_P2(data, userData); //####
     bool    result;
 
     NIMO_UNUSED_VAR_(ttl);
@@ -152,9 +157,9 @@ announcementServiceCallback
                     // Send the answer, unicast or multicast depending on flag in query
                     auto            unicast{0 != (rClass & MDNS_UNICAST_RESPONSE)};
 
-                    answer.name = name;
+                    answer.name.copy(name);
                     answer.type = mDNS::kRecordTypePTR;
-                    answer.data.ptr.name = serviceData._serviceName;
+                    answer.data.ptr.name.copy(serviceData._serviceName);
                     if (unicast)
                     {
                         mDNS::query_answer_unicast(sock, &from, addrLen, lSendBuffer, sizeof(lSendBuffer), queryId,
@@ -184,28 +189,29 @@ announcementServiceCallback
 
                         // Answer PTR record reverse mapping "<_service-name>._tcp.local." to
                         // "<hostname>.<_service-name>._tcp.local."
-                        mDNS::record_t  answer{serviceData._recordPTR};
+                        mDNS::record_t  answer;
                         mDNS::record_t  additional[nImO::kNumTxtRecords + 3];
                         size_t          additionalCount{0};
 
                         // SRV record mapping "<hostname>.<_service-name>._tcp.local." to
                         // "<hostname>.local." with port. Set weight & priority to 0.
+                        answer.copy(serviceData._recordPTR);
                         memset(&additional, 0, sizeof(additional));
-                        additional[additionalCount++] = serviceData._recordSRV;
+                        additional[additionalCount++].copy(serviceData._recordSRV);
                         // A/AAAA records mapping "<hostname>.local." to IPv4/IPv6 addresses
                         if (AF_INET == serviceData._addressIpv4.sin_family)
                         {
-                            additional[additionalCount++] = serviceData._recordA;
+                            additional[additionalCount++].copy(serviceData._recordA);
                         }
                         if (AF_INET6 == serviceData._addressIpv6.sin6_family)
                         {
-                            additional[additionalCount++] = serviceData._recordAAAA;
+                            additional[additionalCount++].copy(serviceData._recordAAAA);
                         }
                         // Add TXT records for our service instance name, will be coalesced into
                         // one record with both key-value pair strings by the library
-                        for (size_t ii{0}; ii < nImO::kNumTxtRecords; ++ii)
+                        for (size_t ii{0}; ii < nImO::kNumTxtRecords; ++ii, ++additionalCount)
                         {
-                            additional[additionalCount++] = serviceData._recordTXT[ii];
+                            additional[additionalCount].copy(serviceData._recordTXT[ii]);
                         }
                         // Send the answer, unicast or multicast depending on flag in query
                         auto    unicast{0 != (rClass & MDNS_UNICAST_RESPONSE)};
@@ -239,25 +245,26 @@ announcementServiceCallback
 
                             // Answer PTR record reverse mapping "<_service-name>._tcp.local." to
                             // "<hostname>.<_service-name>._tcp.local."
-                            mDNS::record_t  answer{serviceData._recordSRV};
+                            mDNS::record_t  answer;
                             mDNS::record_t  additional[nImO::kNumTxtRecords + 3];
                             size_t          additionalCount{0};
 
                             // A/AAAA records mapping "<hostname>.local." to IPv4/IPv6 addresses
+                            answer.copy(serviceData._recordSRV);
                             memset(&additional, 0, sizeof(additional));
                             if (AF_INET == serviceData._addressIpv4.sin_family)
                             {
-                                additional[additionalCount++] = serviceData._recordA;
+                                additional[additionalCount++].copy(serviceData._recordA);
                             }
                             if (AF_INET6 == serviceData._addressIpv6.sin6_family)
                             {
-                                additional[additionalCount++] = serviceData._recordAAAA;
+                                additional[additionalCount++].copy(serviceData._recordAAAA);
                             }
                             // Add TXT records for our service instance name, will be coalesced into
                             // one record with both key-value pair strings by the library
-                            for (size_t ii{0}; ii < nImO::kNumTxtRecords; ++ii)
+                            for (size_t ii{0}; ii < nImO::kNumTxtRecords; ++ii, ++additionalCount)
                             {
-                                additional[additionalCount++] = serviceData._recordTXT[ii];
+                                additional[additionalCount].copy(serviceData._recordTXT[ii]);
                             }
                             // Send the answer, unicast or multicast depending on flag in query
                             auto    unicast{0 != (rClass & MDNS_UNICAST_RESPONSE)};
@@ -288,21 +295,22 @@ announcementServiceCallback
                                 // address, as well as any IPv6 address for the hostname, and two test TXT records
 
                                 // Answer A records mapping "<hostname>.local." to IPv4 address
-                                mDNS::record_t  answer{serviceData._recordA};
+                                mDNS::record_t  answer;
                                 mDNS::record_t  additional[nImO::kNumTxtRecords + 3];
                                 size_t          additionalCount{0};
 
                                 // AAAA record mapping "<hostname>.local." to IPv6 addresses
+                                answer.copy(serviceData._recordA);
                                 memset(&additional, 0, sizeof(additional));
                                 if (AF_INET6 == serviceData._addressIpv6.sin6_family)
                                 {
-                                    additional[additionalCount++] = serviceData._recordAAAA;
+                                    additional[additionalCount++].copy(serviceData._recordAAAA);
                                 }
                                 // Add TXT records for our service instance name, will be coalesced into
                                 // one record with both key-value pair strings by the library
-                                for (size_t ii{0}; ii < nImO::kNumTxtRecords; ++ii)
+                                for (size_t ii{0}; ii < nImO::kNumTxtRecords; ++ii, ++additionalCount)
                                 {
-                                    additional[additionalCount++] = serviceData._recordTXT[ii];
+                                    additional[additionalCount].copy(serviceData._recordTXT[ii]);
                                 }
                                 // Send the answer, unicast or multicast depending on flag in query
                                 auto    unicast{0 != (rClass & MDNS_UNICAST_RESPONSE)};
@@ -329,21 +337,22 @@ announcementServiceCallback
                                     // address, as well as any IPv4 address for the hostname, and two test TXT records
 
                                     // Answer AAAA records mapping "<hostname>.local." to IPv6 address
-                                    mDNS::record_t  answer{serviceData._recordAAAA};
+                                    mDNS::record_t  answer;
                                     mDNS::record_t  additional[nImO::kNumTxtRecords + 3];
                                     size_t          additionalCount{0};
 
                                     // A record mapping "<hostname>.local." to IPv4 addresses
+                                    answer.copy(serviceData._recordAAAA);
                                     memset(&additional, 0, sizeof(additional));
                                     if (AF_INET == serviceData._addressIpv4.sin_family)
                                     {
-                                        additional[additionalCount++] = serviceData._recordA;
+                                        additional[additionalCount++].copy(serviceData._recordA);
                                     }
                                     // Add TXT records for our service instance name, will be coalesced into
                                     // one record with both key-value pair strings by the library
-                                    for (size_t ii{0}; ii < nImO::kNumTxtRecords; ++ii)
+                                    for (size_t ii{0}; ii < nImO::kNumTxtRecords; ++ii, ++additionalCount)
                                     {
-                                        additional[additionalCount++] = serviceData._recordTXT[ii];
+                                        additional[additionalCount].copy(serviceData._recordTXT[ii]);
                                     }
                                     // Send the answer, unicast or multicast depending on flag in query
                                     bool    unicast{0 != (rClass & MDNS_UNICAST_RESPONSE)};
@@ -372,6 +381,7 @@ announcementServiceCallback
     {
         result = false;
     }
+    ODL_EXIT_B(result); //####
     return result;
 } // announcementServiceCallback
 
@@ -393,39 +403,45 @@ nImO::RegistryContext::RegistryContext
 {
     ODL_ENTER(); //####
     ODL_S1s(tagForLogging); //####
-    ODL_B1(logging); //####
-    auto    retValue{GetConfiguredValue(kRegistryActiveKey)};
-
-    if (retValue)
+    ODL_B2(logging, startAnnouncer); //####
+    try
     {
-        SpValue actualValue{*retValue};
+        auto    retValue{GetConfiguredValue(kRegistryActiveKey)};
 
-        if (auto asInteger{actualValue->asInteger()}; nullptr == asInteger)
+        if (retValue)
         {
-            std::cerr << "Invalid registry active period (" << kRegistryActiveKey << ") in configuration file; using default.\n";
-            _registryActiveMessagePeriod = kDefaultRegistryActivePeriod;
-        }
-        else
-        {
-            auto    tempValue{StaticCast(int, asInteger->getIntegerValue())};
+            SpValue actualValue{*retValue};
 
-            if (0 < tempValue)
-            {
-                _registryActiveMessagePeriod = tempValue;
-            }
-            else
+            if (auto asInteger{actualValue->asInteger()}; nullptr == asInteger)
             {
                 std::cerr << "Invalid registry active period (" << kRegistryActiveKey << ") in configuration file; using default.\n";
                 _registryActiveMessagePeriod = kDefaultRegistryActivePeriod;
             }
+            else
+            {
+                auto    tempValue{StaticCast(int, asInteger->getIntegerValue())};
+
+                if (0 <= tempValue)
+                {
+                    _registryActiveMessagePeriod = tempValue;
+                }
+                else
+                {
+                    std::cerr << "Invalid registry active period (" << kRegistryActiveKey << ") in configuration file; using default.\n";
+                    _registryActiveMessagePeriod = kDefaultRegistryActivePeriod;
+                }
+            }
+        }
+        else
+        {
+            _registryActiveMessagePeriod = kDefaultRegistryActivePeriod;
         }
     }
-    else
+    catch (CRef(std::exception) except)
     {
-        _registryActiveMessagePeriod = kDefaultRegistryActivePeriod;
-    }
-    try
-    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
 
     }
     catch (...)
@@ -593,18 +609,18 @@ nImO::RegistryContext::makePortAnnouncement
             size_t            additionalCount{0};
 
             memset(additional, 0, sizeof(additional));
-            additional[additionalCount++] = _announceData->_recordSRV;
+            additional[additionalCount++].copy(_announceData->_recordSRV);
             if (AF_INET == _announceData->_addressIpv4.sin_family)
             {
-                additional[additionalCount++] = _announceData->_recordA;
+                additional[additionalCount++].copy(_announceData->_recordA);
             }
             if (AF_INET6 == _announceData->_addressIpv6.sin6_family)
             {
-                additional[additionalCount++] = _announceData->_recordAAAA;
+                additional[additionalCount++].copy(_announceData->_recordAAAA);
             }
-            for (size_t ii{0}; ii < kNumTxtRecords; ++ii)
+            for (size_t ii{0}; ii < kNumTxtRecords; ++ii, ++additionalCount)
             {
-                additional[additionalCount++] = _announceData->_recordTXT[ii];
+                additional[additionalCount].copy(_announceData->_recordTXT[ii]);
             }
             for (int isock{0}; isock < _numSockets; ++isock)
             {
@@ -634,53 +650,50 @@ nImO::RegistryContext::processMulticastMessages
         {
             auto    nextData{_receiveQueue.getNextMessage()};
 
-            if (nImO::gKeepRunning)
+            if (nImO::gKeepRunning && nextData)
             {
-                if (nextData)
+                auto    contents{nextData->_receivedMessage};
+
+                if (contents)
                 {
-                    auto    contents{nextData->_receivedMessage};
-
-                    if (contents)
+                    if (auto asString{contents->asString()}; nullptr != asString)
                     {
-                        if (auto asString{contents->asString()}; nullptr != asString)
+                        auto            received{asString->getValue()};
+                        StdStringVector pieces;
+
+                        boost::algorithm::split(pieces, received, boost::is_any_of(kStatusSeparator));
+                        if ((1 == pieces.size()) && (kRegistryRequest == pieces[0]))
                         {
-                            auto            received{asString->getValue()};
-                            StdStringVector pieces;
+                            char        addressBuffer[64];
+                            std::string hostAddress;
 
-                            boost::algorithm::split(pieces, received, boost::is_any_of(kStatusSeparator));
-                            if ((pieces.size() == 1) && (kRegistryRequest == pieces[0]))
+                            if (gHasIpv4)
                             {
-                                char        addressBuffer[64];
-                                std::string hostAddress;
+                                mDNS::string_t  addressString{Ipv4AddressToMdnsString(addressBuffer, sizeof(addressBuffer),
+                                                                                      gServiceAddressIpv4,
+                                                                                      sizeof(gServiceAddressIpv4))};
 
-                                if (gHasIpv4)
+                                hostAddress = addressString.str;
+                                release_mdns_string(addressString);
+                            }
+                            else
+                            {
+                                if (gHasIpv6)
                                 {
-                                    mDNS::string_t  addressString{Ipv4AddressToMdnsString(addressBuffer, sizeof(addressBuffer),
-                                                                                          gServiceAddressIpv4,
-                                                                                          sizeof(gServiceAddressIpv4))};
+                                    mDNS::string_t  addressString{Ipv6AddressToMdnsString(addressBuffer, sizeof(addressBuffer),
+                                                                                          gServiceAddressIpv6,
+                                                                                          sizeof(gServiceAddressIpv6))};
 
                                     hostAddress = addressString.str;
                                     release_mdns_string(addressString);
                                 }
                                 else
                                 {
-                                    if (gHasIpv6)
-                                    {
-                                        mDNS::string_t  addressString{Ipv6AddressToMdnsString(addressBuffer, sizeof(addressBuffer),
-                                                                                              gServiceAddressIpv6,
-                                                                                              sizeof(gServiceAddressIpv6))};
-
-                                        hostAddress = addressString.str;
-                                        release_mdns_string(addressString);
-                                    }
-                                    else
-                                    {
-                                        hostAddress = kSelfAddressIpAddress;
-                                    }
+                                    hostAddress = kSelfAddressIpAddress;
                                 }
-                                _registrySendPort->sendValue(std::make_shared<String>(kRegistryResponse + kStatusSeparator + hostAddress +
-                                                                                      kStatusSeparator + std::to_string(getCommandPort())));
                             }
+                            _registrySendPort->sendValue(std::make_shared<String>(kRegistryResponse + kStatusSeparator + hostAddress +
+                                                                                  kStatusSeparator + std::to_string(getCommandPort())));
                         }
                     }
                 }
@@ -704,18 +717,18 @@ nImO::RegistryContext::removeAnnouncement
             size_t            additionalCount{0};
 
             memset(additional, 0, sizeof(additional));
-            additional[additionalCount++] = _announceData->_recordSRV;
+            additional[additionalCount++].copy(_announceData->_recordSRV);
             if (AF_INET == _announceData->_addressIpv4.sin_family)
             {
-                additional[additionalCount++] = _announceData->_recordA;
+                additional[additionalCount++].copy(_announceData->_recordA);
             }
             if (AF_INET6 == _announceData->_addressIpv6.sin6_family)
             {
-                additional[additionalCount++] = _announceData->_recordAAAA;
+                additional[additionalCount++].copy(_announceData->_recordAAAA);
             }
-            for (size_t ii{0}; ii < kNumTxtRecords; ++ii)
+            for (size_t ii{0}; ii < kNumTxtRecords; ++ii, ++additionalCount)
             {
-                additional[additionalCount++] = _announceData->_recordTXT[ii];
+                additional[additionalCount].copy(_announceData->_recordTXT[ii]);
             }
             report("mDNS 'goodbyes' sent."s);
             for (int isock{0}; isock < _numSockets; ++isock)
@@ -734,6 +747,15 @@ nImO::RegistryContext::removeAnnouncement
     }
     ODL_OBJEXIT(); //####
 } // nImO::RegistryContext::removeAnnouncement
+
+void
+nImO::RegistryContext::restartQueue
+    (void)
+{
+    ODL_OBJENTER(); //####
+    _receiveQueue.restart();
+    ODL_OBJEXIT(); //####
+} // nImO::RegistryContext::restartQueue
 
 void
 nImO::RegistryContext::sendPeriodicActiveMessages

@@ -509,6 +509,13 @@ performSQLstatementWithMultipleColumnResults
             }
         }
     }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
     catch (...)
     {
         ODL_LOG("Exception caught"); //####
@@ -590,6 +597,13 @@ performSQLstatementWithNoResults
             }
         }
     }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
     catch (...)
     {
         ODL_LOG("Exception caught"); //####
@@ -654,6 +668,13 @@ performSQLstatementWithNoResultsNoArgs
                 status = nImO::SuccessOrFailure{false, sqlite3_errstr(sqlRes)};
             }
         }
+    }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
     }
     catch (...)
     {
@@ -759,6 +780,13 @@ performSQLstatementWithSingleColumnResults
             }
         }
     }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
     catch (...)
     {
         ODL_LOG("Exception caught"); //####
@@ -795,6 +823,13 @@ doBeginTransaction
 
             status = performSQLstatementWithNoResultsNoArgs(owner, dbHandle, beginTransaction);
         }
+    }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
     }
     catch (...)
     {
@@ -835,6 +870,13 @@ doEndTransaction
 
             status = performSQLstatementWithNoResultsNoArgs(owner, dbHandle, wasOK ? commitTransaction : abortTransaction);
         }
+    }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
     }
     catch (...)
     {
@@ -976,6 +1018,13 @@ setupCountApplications
             ODL_LOG("! (0 < nodeNameIndex)"); //####
         }
     }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
     catch (...)
     {
         ODL_LOG("Exception caught"); //####
@@ -1017,6 +1066,13 @@ setupCountChannels
         {
             ODL_LOG("! (0 < nodeNameIndex)"); //####
         }
+    }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
     }
     catch (...)
     {
@@ -1078,6 +1134,13 @@ setupInsertIntoApplications
         {
             ODL_LOG("! ((0 < launcherNameIndex) && (0 < appNameIndex) && (0 < appCategIndex) && (0 < appDescrIndex))"); //####
         }
+    }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
     }
     catch (...)
     {
@@ -1145,6 +1208,13 @@ setupInsertIntoChannels
         {
             ODL_LOG("! ((0 < nodeNameIndex) && (0 < pathIndex) && (0 < isOutputIndex) && (0 < dataTypeIndex) && (0 < modesIndex))"); //####
         }
+    }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
     }
     catch (...)
     {
@@ -1220,6 +1290,13 @@ setupInsertIntoConnections
                     "(0 < dataTypeIndex) && (0 < modeIndex))"); //####
         }
     }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
     catch (...)
     {
         ODL_LOG("Exception caught"); //####
@@ -1268,6 +1345,13 @@ setupInsertIntoMachines
         {
             ODL_LOG("! ((0 < machineNameIndex) && (0 < machineAddressIndex))"); //####
         }
+    }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
     }
     catch (...)
     {
@@ -1349,6 +1433,13 @@ setupInsertIntoNodes
                     "(0 < nodeExecPathIndex) && (0 < nodeLaunchDirectoryIndex) && (0 < nodeCommandLineIndex))"); //####
         }
     }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
     catch (...)
     {
         ODL_LOG("Exception caught"); //####
@@ -1390,6 +1481,13 @@ setupSearchApplicationsNodeOnly
         {
             ODL_LOG("! (0 < nodeNameIndex)"); //####
         }
+    }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
     }
     catch (...)
     {
@@ -1440,6 +1538,13 @@ setupSearchChannels
             ODL_LOG("! ((0 < channelNodeIndex) && (0 < channelPathIndex))"); //####
         }
     }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
     catch (...)
     {
         ODL_LOG("Exception caught"); //####
@@ -1482,6 +1587,13 @@ setupSearchChannelsMachineOnly
             ODL_LOG("! (0 < machineNameIndex)"); //####
         }
     }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
     catch (...)
     {
         ODL_LOG("Exception caught"); //####
@@ -1523,6 +1635,13 @@ setupSearchChannelsNodeOnly
         {
             ODL_LOG("! (0 < channelNodeIndex)"); //####
         }
+    }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
     }
     catch (...)
     {
@@ -1573,6 +1692,13 @@ setupSearchConnectionsViaFrom
             ODL_LOG("! ((0 < fromNodeIndex) && (0 < fromPathIndex))"); //####
         }
     }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
     catch (...)
     {
         ODL_LOG("Exception caught"); //####
@@ -1622,6 +1748,13 @@ setupSearchConnectionsViaTo
             ODL_LOG("! ((0 < toNodeIndex) && (0 < fromPathIndex))"); //####
         }
     }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
     catch (...)
     {
         ODL_LOG("Exception caught"); //####
@@ -1663,6 +1796,13 @@ setupSearchMachines
         {
             ODL_LOG("! (0 < nodeNameIndex)"); //####
         }
+    }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
     }
     catch (...)
     {
@@ -1711,6 +1851,13 @@ setupSearchNodeConnections
             ODL_LOG("! ((0 < fromNodeIndex) && (0 < toNodeIndex))"); //####
         }
     }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
     catch (...)
     {
         ODL_LOG("Exception caught"); //####
@@ -1753,6 +1900,13 @@ setupSearchNodes
             ODL_LOG("! (0 < nodeNameIndex)"); //####
         }
     }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
     catch (...)
     {
         ODL_LOG("Exception caught"); //####
@@ -1794,6 +1948,13 @@ setupSearchNodesForApplication
         {
             ODL_LOG("! (0 < nodeNameIndex)"); //####
         }
+    }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
     }
     catch (...)
     {

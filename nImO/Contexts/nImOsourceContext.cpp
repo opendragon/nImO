@@ -90,6 +90,13 @@ nImO::SourceContext::SourceContext
     try
     {
     }
+    catch (CRef(std::exception) except)
+    {
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        throw;
+
+    }
     catch (...)
     {
         ODL_LOG("Exception caught"); //####

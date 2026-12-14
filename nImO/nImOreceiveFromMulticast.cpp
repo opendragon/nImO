@@ -38,7 +38,7 @@
 
 #include <nImOreceiveFromMulticast.h>
 
-//#include <odlEnable.h>
+#include <odlEnable.h>
 #include <odlInclude.h>
 
 #if defined(__APPLE__)
@@ -84,7 +84,8 @@ nImO::ReceiveFromMulticast::ReceiveFromMulticast
         _queue{theQueue}, _socket{*service}, _tag{theTag}
 {
     ODL_ENTER(); //####
-    ODL_P2(service.get(), &theQueue); //####
+    ODL_P3(service.get(), &theQueue, &theQueue); //####
+    ODL_I1(theTag); //####
     BAIP::address_v4    listenAddress{0};
     BAIP::address_v4    multicastAddress{theConnection._address};
     BUDP::endpoint      listenEndpoint{listenAddress, theConnection._port};
@@ -140,8 +141,10 @@ void
 nImO::ReceiveFromMulticast::stop
     (void)
 {
+    ODL_OBJENTER(); //####
     _queue.stop();
     _socket.close();
+    ODL_OBJEXIT(); //####
 } // nImO::ReceiveFromMulticast::stop
 
 #if defined(__APPLE__)

@@ -159,9 +159,6 @@ static const std::string    kRegistrySearchRetriesKey{"registry search retries"s
 /*! @brief The key for the maximum number of seconds to watch for a running Registry. */
 static const std::string    kRegistryTimeoutKey{"registry search timeout"s};
 
-/*! @brief The buffer used to hold an IP address. */
-static char lAddrBuffer[64];
-
 /*! @brief Set to @c true when the browser thread has started. */
 static std::atomic_bool lBrowserThreadStarted{false};
 
@@ -376,12 +373,13 @@ queryCallback
      Ptr(void)                  userData)
 {
     NIMO_UNUSED_VAR_(sock);
+    NIMO_UNUSED_VAR_(from);
+    NIMO_UNUSED_VAR_(addrLen);
     NIMO_UNUSED_VAR_(entry);
     NIMO_UNUSED_VAR_(queryId);
     NIMO_UNUSED_VAR_(rClass);
     NIMO_UNUSED_VAR_(nameLength);
     auto                        workOffset{nameOffset};
-    mDNS::string_t              fromAddrStr{nImO::IpAddressToMdnsString(lAddrBuffer, sizeof(lAddrBuffer), from, addrLen)};
     mDNS::string_t              entryStr{mDNSP::string_extract(data, size, workOffset, lEntryBuffer, sizeof(lEntryBuffer))};
     auto                        handlerPtr{ReinterpretCast(Ptr(nImO::RecordHandler), userData)};
     Ref(nImO::RecordHandler)    handler{*handlerPtr};
@@ -395,7 +393,7 @@ queryCallback
 
             if (0 < ttl)
             {
-                handler.processPtrData(entryStr, entry, nameStr);
+                handler.processPtrData(mdns_string_to_std_string(entryStr), entry, mdns_string_to_std_string(nameStr));
             }
             else
             {
@@ -423,14 +421,12 @@ queryCallback
             struct sockaddr_in    addr;
 
             mDNS::record_parse_a(data, size, recordOffset, recordLength, addr);
-            mDNS::string_t    addrStr{nImO::Ipv4AddressToMdnsString(nImO::SearchContext::gNameBuffer, sizeof(nImO::SearchContext::gNameBuffer),
-                                                                    addr, sizeof(addr))};
+            auto    addrStr{nImO::Ipv4AddressToStdString(addr, sizeof(addr))};
 
             if (0 < ttl)
             {
-                handler.processAData(entryStr, addrStr);
+                handler.processAData(mdns_string_to_std_string(entryStr), addrStr);
             }
-            release_mdns_string(addrStr);
         }
             break;
 
@@ -439,14 +435,12 @@ queryCallback
             struct sockaddr_in6    addr;
 
             mDNS::record_parse_aaaa(data, size, recordOffset, recordLength, addr);
-            mDNS::string_t    addrStr{nImO::Ipv6AddressToMdnsString(nImO::SearchContext::gNameBuffer, sizeof(nImO::SearchContext::gNameBuffer),
-                                                                    addr, sizeof(addr))};
+            auto    addrStr{nImO::Ipv6AddressToStdString(addr, sizeof(addr))};
 
             if (0 < ttl)
             {
-                handler.processAaaaData(entryStr, addrStr);
+                handler.processAaaaData(mdns_string_to_std_string(entryStr), addrStr);
             }
-            release_mdns_string(addrStr);
         }
             break;
 
@@ -458,7 +452,8 @@ queryCallback
             {
                 if (0 < ttl)
                 {
-                    handler.processTxtData(lTxtBuffer[itxt]._key, lTxtBuffer[itxt]._value);
+                    handler.processTxtData(mdns_string_to_std_string(lTxtBuffer[itxt]._key),
+                                           mdns_string_to_std_string(lTxtBuffer[itxt]._value));
                 }
                 release_mdns_string(lTxtBuffer[itxt]._key);
                 release_mdns_string(lTxtBuffer[itxt]._value);
@@ -470,7 +465,7 @@ queryCallback
             break;
 
     }
-    release_mdns_string(fromAddrStr);
+//    release_mdns_string(fromAddrStr);
     release_mdns_string(entryStr);
     return true;
 } // queryCallback
@@ -1725,32 +1720,34 @@ nImO::InterruptRegistryWait
     ODL_EXIT(); //####
 } // nImO::InterruptRegistryWait
 
-mDNS::string_t
-nImO::IpAddressToMdnsString
-    (Ptr(char)              buffer,
-     const size_t           capacity,
-     CRef(struct sockaddr)  addr,
+std::string
+nImO::IpAddressToStdString
+    (CRef(struct sockaddr)  addr,
      const size_t           addrLen)
 {
     ODL_ENTER(); //####
+    ODL_P1(&addr); //####
+    ODL_I1(addrLen); //####
     if (AF_INET6 == addr.sa_family)
     {
         ODL_EXIT(); //####
-        return Ipv6AddressToMdnsString(buffer, capacity, ReinterpretCast(const struct sockaddr_in6 &, addr), addrLen);
+        return Ipv6AddressToStdString(ReinterpretCast(const struct sockaddr_in6 &, addr), addrLen);
 
     }
     ODL_EXIT(); //####
-    return Ipv4AddressToMdnsString(buffer, capacity, ReinterpretCast(CRef(struct sockaddr_in), addr), addrLen);
-} // nImO::IpAddressToMdnsString
+    return Ipv4AddressToStdString(ReinterpretCast(CRef(struct sockaddr_in), addr), addrLen);
+} // nImO::IpAddressToStdString
 
-mDNS::string_t
-nImO::Ipv4AddressToMdnsString
-    (Ptr(char)                  buffer,
-     const size_t               capacity,
-     CRef(struct sockaddr_in)   addr,
+std::string
+nImO::Ipv4AddressToStdString
+    (CRef(struct sockaddr_in)   addr,
      const size_t               addrLen)
 {
     ODL_ENTER(); //####
+    ODL_P1(&addr); //####
+    ODL_I1(addrLen); //####
+    char    addrBuffer[2 * INET_ADDRSTRLEN];
+    int     capacity(sizeof(addrBuffer));
     char    host[NI_MAXHOST]{ 0 };
     char    service[NI_MAXSERV]{ 0 };
     auto    ret{getnameinfo(ReinterpretCast(CPtr(struct sockaddr), &addr), StaticCast(socklen_t, addrLen), host,
@@ -1761,45 +1758,34 @@ nImO::Ipv4AddressToMdnsString
     {
         if (0 == addr.sin_port)
         {
-            len = snprintf(buffer, capacity, "%s", host);
+            len = snprintf(addrBuffer, capacity, "%s", host);
         }
         else
         {
-            len = snprintf(buffer, capacity, "%s:%s", host, service);
+            len = snprintf(addrBuffer, capacity, "%s:%s", host, service);
         }
     }
     if (len >= StaticCast(int, capacity))
     {
         len = StaticCast(int, capacity) - 1;
     }
-    buffer[len] = kEndOfString;
-    ODL_EXIT(); //####
-    return make_mdns_string(buffer, len);
-} // nImO::Ipv4AddressToMdnsString
+    addrBuffer[len] = kEndOfString;
+    std::string result(addrBuffer);
 
-std::string
-nImO::Ipv4AddressToStdString
-    (CRef(struct sockaddr_in)   addr,
-     const size_t               addrLen)
-{
-    ODL_ENTER(); //####
-    char            addrBuffer[64];
-    mDNS::string_t  mdnsString{nImO::Ipv4AddressToMdnsString(addrBuffer, sizeof(addrBuffer), addr, addrLen)};
-    auto            result{mdns_string_to_std_string(mdnsString)};
-
-    release_mdns_string(mdnsString);
     ODL_EXIT_s(result); //####
     return result;
 } // nImO::Ipv4AddressToStdString
 
-mDNS::string_t
-nImO::Ipv6AddressToMdnsString
-    (Ptr(char)                  buffer,
-     const size_t               capacity,
-     CRef(struct sockaddr_in6)  addr,
+std::string
+nImO::Ipv6AddressToStdString
+    (CRef(struct sockaddr_in6)  addr,
      const size_t               addrLen)
 {
     ODL_ENTER(); //####
+    ODL_P1(&addr); //####
+    ODL_I1(addrLen); //####
+    char    addrBuffer[2 * INET6_ADDRSTRLEN];
+    auto    capacity(sizeof(addrBuffer));
     char    host[NI_MAXHOST]{ 0 };
     char    service[NI_MAXSERV]{ 0 };
     auto    ret{getnameinfo(ReinterpretCast(CPtr(struct sockaddr), &addr), StaticCast(socklen_t, addrLen), host,
@@ -1810,18 +1796,20 @@ nImO::Ipv6AddressToMdnsString
     {
         if (0 == addr.sin6_port)
         {
-            len = snprintf(buffer, capacity, "%s", host);
+            len = snprintf(addrBuffer, capacity, "%s", host);
         }
         else
         {
-            len = snprintf(buffer, capacity, "[%s]:%s", host, service);
+            len = snprintf(addrBuffer, capacity, "[%s]:%s", host, service);
         }
     }
     if (len >= StaticCast(int, capacity))
     {
         len = StaticCast(int, capacity) - 1;
     }
-    buffer[len] = kEndOfString;
-    ODL_EXIT(); //####
-    return make_mdns_string(buffer, len);
-} // nImO::Ipv6AddressToMdnsString
+    addrBuffer[len] = kEndOfString;
+    std::string result(addrBuffer);
+    
+    ODL_EXIT_s(result); //####
+    return result;
+} // nImO::Ipv6AddressToStdString

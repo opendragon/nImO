@@ -156,19 +156,19 @@ nImO::AnnounceServiceData::setServiceData
             }
             _serviceNameBuffer[serviceNameLength] = kEndOfString;
             std::string     scratchName{_serviceNameBuffer};
-            mDNS::string_t  serviceString{make_mdns_string(scratchName.c_str(), scratchName.length())};
-            mDNS::string_t  hostNameString{make_mdns_string(hostName.c_str(), hostNameLength)};
+            mDNS::string_t  serviceString{make_mdns_string(scratchName)};
+            mDNS::string_t  hostNameString{make_mdns_string(hostName)};
             // Build the service instance "<hostname>.<_service-name>._tcp.local." string
             std::string     serviceInstanceBuffer{hostNameString._str};
 
             serviceInstanceBuffer += "-"s + std::to_string(_port) + "."s;
             serviceInstanceBuffer += serviceString._str;
-            mDNS::string_t  serviceInstanceString{make_mdns_string(serviceInstanceBuffer.c_str())};
+            mDNS::string_t  serviceInstanceString{make_mdns_string(serviceInstanceBuffer)};
             // Build the "<hostname>.local." string
             std::string     qualifiedHostnameBuffer{hostNameString._str};
 
             qualifiedHostnameBuffer += ".local."s;
-            mDNS::string_t  hostnameQualifiedQtring{make_mdns_string(qualifiedHostnameBuffer.c_str())};
+            mDNS::string_t  hostnameQualifiedQtring{make_mdns_string(qualifiedHostnameBuffer)};
 
             _serviceName.copy(make_mdns_string(serviceString));
             _hostName.copy(make_mdns_string(hostNameString));
@@ -204,8 +204,8 @@ nImO::AnnounceServiceData::setServiceData
             // one record with both key-value pair strings by the library
             _recordTXT[0]._name.copy(make_mdns_string(_serviceInstance));
             _recordTXT[0]._type = mDNS::kRecordTypeTXT;
-            _recordTXT[0]._data._txt._key.copy(make_mdns_string(dataKey.c_str(), dataKey.length()));
-            _recordTXT[0]._data._txt._value.copy(make_mdns_string(hostAddress.c_str(), hostAddress.length()));
+            _recordTXT[0]._data._txt._key.copy(make_mdns_string(dataKey));
+            _recordTXT[0]._data._txt._value.copy(make_mdns_string(hostAddress));
             okSoFar = true;
             ODL_B1(okSoFar); //####
         }

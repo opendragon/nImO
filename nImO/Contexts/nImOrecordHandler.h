@@ -100,22 +100,22 @@ namespace nImO
             markDone
                 (void);
 
-            /* @brief Handle an A record.
-             @param[in] entryData The name of the server.
-             @param[in] aData The IPv4 address of the server. */
-            void
-            processAData
-                (CRef(mDNS::string_t)   entryData,
-                 CRef(mDNS::string_t)   aData)
-                const;
-
             /* @brief Handle an AAAA record.
              @param[in] entryData The name of the server.
              @param[in] aaaaData The IPv6 address of the server. */
             void
             processAaaaData
-                (CRef(mDNS::string_t)   entryData,
-                 CRef(mDNS::string_t)   aaaaData)
+                (CRef(std::string)  entryData,
+                 CRef(std::string)  aaaaData)
+                const;
+
+            /* @brief Handle an A record.
+             @param[in] entryData The name of the server.
+             @param[in] aData The IPv4 address of the server. */
+            void
+            processAData
+                (CRef(std::string)  entryData,
+                 CRef(std::string)  aData)
                 const;
 
             /* @brief Handle a PTR record.
@@ -124,9 +124,9 @@ namespace nImO
              @param[in] ptrData The associated data for the PTR record. */
             void
             processPtrData
-                (CRef(mDNS::string_t)       entryData,
+                (CRef(std::string)          entryData,
                  const mDNS::entry_type_t   entry,
-                 CRef(mDNS::string_t)       ptrData);
+                 CRef(std::string)          ptrData);
 
             /* @brief Handle an SRV record.
              @param[in] port The IP port for the Registry. */
@@ -139,8 +139,8 @@ namespace nImO
              @param[in] valueData The value associated with the key. */
             void
             processTxtData
-                (CRef(mDNS::string_t)   keyData,
-                 CRef(mDNS::string_t)   valueData);
+                (CRef(std::string)  keyData,
+                 CRef(std::string)  valueData);
 
         protected :
             // Protected methods.

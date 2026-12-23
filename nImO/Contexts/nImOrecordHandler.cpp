@@ -96,7 +96,7 @@ nImO::RecordHandler::firstPartOfPath
     (CRef(std::string)  inString)
 {
     ODL_ENTER(); //####
-    ODL_P1(&inString); //####
+    ODL_S1s(inString); //####
     std::string             outString;
     std::string::size_type  period{inString.find('.')};
 
@@ -126,31 +126,15 @@ nImO::RecordHandler::markDone
 } // nImO::RecordHandler::markDone
 
 void
-nImO::RecordHandler::processAData
-    (CRef(mDNS::string_t)   entryData,
-     CRef(mDNS::string_t)   aData)
-    const
-{
-    NIMO_UNUSED_VAR_(entryData);
-    NIMO_UNUSED_VAR_(aData);
-    ODL_OBJENTER(); //####
-    if (_processing)
-    {
-        // Note that the A records are ignored.
-        _owner.report("A Data"s);
-    }
-    ODL_OBJEXIT(); //####
-} // nImO::RecordHandler::processAData
-
-void
 nImO::RecordHandler::processAaaaData
-    (CRef(mDNS::string_t)   entryData,
-     CRef(mDNS::string_t)   aaaaData)
+    (CRef(std::string)  entryData,
+     CRef(std::string)  aaaaData)
     const
 {
     NIMO_UNUSED_VAR_(entryData);
     NIMO_UNUSED_VAR_(aaaaData);
     ODL_OBJENTER(); //####
+    ODL_S2s(entryData, aaaaData); //####
     if (_processing)
     {
         // Note that the AAAA records are ignored.
@@ -160,20 +144,37 @@ nImO::RecordHandler::processAaaaData
 } // nImO::RecordHandler::processAaaaData
 
 void
+nImO::RecordHandler::processAData
+    (CRef(std::string)  entryData,
+     CRef(std::string)  aData)
+    const
+{
+    NIMO_UNUSED_VAR_(entryData);
+    NIMO_UNUSED_VAR_(aData);
+    ODL_OBJENTER(); //####
+    ODL_S2s(entryData, aData); //####
+    if (_processing)
+    {
+        // Note that the A records are ignored.
+        _owner.report("A Data"s);
+    }
+    ODL_OBJEXIT(); //####
+} // nImO::RecordHandler::processAData
+
+void
 nImO::RecordHandler::processPtrData
-    (CRef(mDNS::string_t)       entryData,
+    (CRef(std::string)          entryData,
      const mDNS::entry_type_t   entry,
-     CRef(mDNS::string_t)       ptrData)
+     CRef(std::string)          ptrData)
 {
     ODL_OBJENTER(); //####
+    ODL_S2s(entryData, ptrData); //####
     if (mDNS::kEntryTypeAnswer == entry)
     {
-        auto    _entryData{mdns_string_to_std_string(entryData)};
-
-        if (_owner.getRegistryServiceName() == _entryData)
+        if (_owner.getRegistryServiceName() == entryData)
         {
             _owner.report("PTR Data"s);
-            _owner._registryTag = firstPartOfPath(mdns_string_to_std_string(ptrData));
+            _owner._registryTag = firstPartOfPath(ptrData);
             _owner._havePort = _owner._haveAddress = false;
             _processing = true;
             ODL_B3(_owner._havePort, _owner._haveAddress, _processing); //####
@@ -197,6 +198,7 @@ nImO::RecordHandler::processSrvData
     (const int  port)
 {
     ODL_OBJENTER(); //####
+    ODL_I1(port); //####
     if (_processing)
     {
         _owner.report("SRV Data"s);
@@ -209,18 +211,17 @@ nImO::RecordHandler::processSrvData
 
 void
 nImO::RecordHandler::processTxtData
-    (CRef(mDNS::string_t)   keyData,
-     CRef(mDNS::string_t)   valueData)
+    (CRef(std::string)  keyData,
+     CRef(std::string)  valueData)
 {
     ODL_OBJENTER(); //####
+    ODL_S2s(keyData, valueData); //####
     if (_processing)
     {
-        auto    keyString{mdns_string_to_std_string(keyData)};
-
-        if (kRegistryAddressKey == keyString)
+        if (kRegistryAddressKey == keyData)
         {
             _owner.report("TXT Data"s);
-            _owner.setRegistryPreferredAddress(mdns_string_to_std_string(valueData));
+            _owner.setRegistryPreferredAddress(valueData);
             _owner._haveAddress = true;
             ODL_B1(_owner._haveAddress); //####
         }

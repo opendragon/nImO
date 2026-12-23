@@ -380,48 +380,33 @@ namespace nImO
     InterruptRegistryWait
         (void);
 
-    /*! @brief Convert an IP address to an MDNS string.
+    /*! @brief Convert an IP address to a standard string.
      @param[in,out] buffer Temporary buffer to use for conversion.
      @param[in] capacity The size of the temporary buffer.
      @param[in] addr The address to convert.
-     @param[in] addrLen The size of the address. */
-    mDNS::string_t
-    IpAddressToMdnsString
-        (Ptr(char)              buffer,
-         const size_t           capacity,
-         CRef(struct sockaddr)  addr,
+     @param[in] addrLen The size of the address.
+     @return A standard string with the IP address. */
+    std::string
+    IpAddressToStdString
+        (CRef(struct sockaddr)  addr,
          const size_t           addrLen);
-
-    /*! @brief Convert an IPv4 address to an MDNS string.
-     @param[in,out] buffer Temporary buffer to use for conversion.
-     @param[in] capacity The size of the temporary buffer.
-     @param[in] addr The address to convert.
-     @param[in] addrLen The size of the address. */
-    mDNS::string_t
-    Ipv4AddressToMdnsString
-        (Ptr(char)                  buffer,
-         const size_t               capacity,
-         CRef(struct sockaddr_in)   addr,
-         const size_t               addrLen);
 
     /*! @brief Convert an IPv4 address to a standard string.
      @param[in] addr The address to convert.
-     @param[in] addrLen The size of the address. */
+     @param[in] addrLen The size of the address.
+     @return A standard string with the IP address. */
     std::string
     Ipv4AddressToStdString
         (CRef(struct sockaddr_in)   addr,
          const size_t               addrLen);
 
-    /*! @brief Convert an IPv6 address to an MDNS string.
-     @param[in,out] buffer Temporary buffer to use for conversion.
-     @param[in] capacity The size of the temporary buffer.
+    /*! @brief Convert an IPv6 address to a standard string.
      @param[in] addr The address to convert.
-     @param[in] addrLen The size of the address. */
-    mDNS::string_t
-    Ipv6AddressToMdnsString
-        (Ptr(char)                  buffer,
-         const size_t               capacity,
-         CRef(struct sockaddr_in6)  addr,
+     @param[in] addrLen The size of the address.
+     @return A standard string with the IP address. */
+    std::string
+    Ipv6AddressToStdString
+        (CRef(struct sockaddr_in6)  addr,
          const size_t               addrLen);
 
 } // nImO

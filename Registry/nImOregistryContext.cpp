@@ -559,7 +559,7 @@ nImO::RegistryContext::makePortAnnouncement
     _announceData.reset();
     if (_startAnnouncer)
     {
-        char        addressBuffer[64];
+//        char        addressBuffer[64];
         std::string hostAddress;
 
         lAnnouncerThreadStop = false;
@@ -577,23 +577,13 @@ nImO::RegistryContext::makePortAnnouncement
         addCustomThread(_announcerThread);
         if (nImO::NetworkingContext::gHasIpv4)
         {
-            mDNS::string_t  addressString{Ipv4AddressToMdnsString(addressBuffer, sizeof(addressBuffer),
-                                                                  nImO::NetworkingContext::gServiceAddressIpv4,
-                                                                  sizeof(nImO::NetworkingContext::gServiceAddressIpv4))};
-
-            hostAddress = addressString._str;
-            release_mdns_string(addressString);
+            hostAddress = Ipv4AddressToStdString(nImO::NetworkingContext::gServiceAddressIpv4, sizeof(nImO::NetworkingContext::gServiceAddressIpv4));
         }
         else
         {
             if (nImO::NetworkingContext::gHasIpv6)
             {
-                mDNS::string_t  addressString{Ipv6AddressToMdnsString(addressBuffer, sizeof(addressBuffer),
-                                                                      nImO::NetworkingContext::gServiceAddressIpv6,
-                                                                      sizeof(nImO::NetworkingContext::gServiceAddressIpv6))};
-
-                hostAddress = addressString._str;
-                release_mdns_string(addressString);
+                hostAddress = Ipv6AddressToStdString(nImO::NetworkingContext::gServiceAddressIpv6, sizeof(nImO::NetworkingContext::gServiceAddressIpv6));
             }
             else
             {
@@ -664,28 +654,17 @@ nImO::RegistryContext::processMulticastMessages
                         boost::algorithm::split(pieces, received, boost::is_any_of(kStatusSeparator));
                         if ((1 == pieces.size()) && (kRegistryRequest == pieces[0]))
                         {
-                            char        addressBuffer[64];
                             std::string hostAddress;
 
                             if (gHasIpv4)
                             {
-                                mDNS::string_t  addressString{Ipv4AddressToMdnsString(addressBuffer, sizeof(addressBuffer),
-                                                                                      gServiceAddressIpv4,
-                                                                                      sizeof(gServiceAddressIpv4))};
-
-                                hostAddress = addressString._str;
-                                release_mdns_string(addressString);
+                                hostAddress = Ipv4AddressToStdString(gServiceAddressIpv4, sizeof(gServiceAddressIpv4));
                             }
                             else
                             {
                                 if (gHasIpv6)
                                 {
-                                    mDNS::string_t  addressString{Ipv6AddressToMdnsString(addressBuffer, sizeof(addressBuffer),
-                                                                                          gServiceAddressIpv6,
-                                                                                          sizeof(gServiceAddressIpv6))};
-
-                                    hostAddress = addressString._str;
-                                    release_mdns_string(addressString);
+                                    hostAddress = Ipv6AddressToStdString(gServiceAddressIpv6, sizeof(gServiceAddressIpv6));
                                 }
                                 else
                                 {

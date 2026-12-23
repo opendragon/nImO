@@ -144,7 +144,7 @@ announcementServiceCallback
             mDNS::string_t                  name{mDNSP::string_extract(data, size, offset, nImO::SearchContext::gNameBuffer,
                                                                        sizeof(nImO::SearchContext::gNameBuffer))};
 
-            if (((sizeof(kDnsSd) - 1) == name.length) && (0 == strncmp(name.str, kDnsSd, sizeof(kDnsSd) - 1)))
+            if (((sizeof(kDnsSd) - 1) == name._length) && (0 == strncmp(name._str, kDnsSd, sizeof(kDnsSd) - 1)))
             {
                 if ((mDNS::kRecordTypePTR == rType) || (mDNS::kRecordTypeANY == rType))
                 {
@@ -157,13 +157,13 @@ announcementServiceCallback
                     // Send the answer, unicast or multicast depending on flag in query
                     auto            unicast{0 != (rClass & MDNS_UNICAST_RESPONSE)};
 
-                    answer.name.copy(name);
-                    answer.type = mDNS::kRecordTypePTR;
-                    answer.data.ptr.name.copy(serviceData._serviceName);
+                    answer._name.copy(name);
+                    answer._type = mDNS::kRecordTypePTR;
+                    answer._data._ptr._name.copy(serviceData._serviceName);
                     if (unicast)
                     {
                         mDNS::query_answer_unicast(sock, &from, addrLen, lSendBuffer, sizeof(lSendBuffer), queryId,
-                                                   StaticCast(mDNS::record_type_t, rType), name.str, name.length,
+                                                   StaticCast(mDNS::record_type_t, rType), name._str, name._length,
                                                    answer, nullptr, 0, nullptr, 0);
                     }
                     else
@@ -175,8 +175,8 @@ announcementServiceCallback
             }
             else
             {
-                if ((name.length == serviceData._serviceName.length) &&
-                    (0 == strncmp(name.str, serviceData._serviceName.str, name.length)))
+                if ((name._length == serviceData._serviceName._length) &&
+                    (0 == strncmp(name._str, serviceData._serviceName._str, name._length)))
                 {
                     if ((mDNS::kRecordTypePTR == rType) || (mDNS::kRecordTypeANY == rType))
                     {
@@ -220,7 +220,7 @@ announcementServiceCallback
                         if (unicast)
                         {
                             mDNS::query_answer_unicast(sock, &from, addrLen, lSendBuffer, sizeof(lSendBuffer), queryId,
-                                                       StaticCast(mDNS::record_type_t, rType), name.str, name.length,
+                                                       StaticCast(mDNS::record_type_t, rType), name._str, name._length,
                                                        answer, nullptr, 0, additional, additionalCount);
                         }
                         else
@@ -232,8 +232,8 @@ announcementServiceCallback
                 }
                 else
                 {
-                    if ((name.length == serviceData._serviceInstance.length) &&
-                        (0 == strncmp(name.str, serviceData._serviceInstance.str, name.length)))
+                    if ((name._length == serviceData._serviceInstance._length) &&
+                        (0 == strncmp(name._str, serviceData._serviceInstance._str, name._length)))
                     {
                         if ((mDNS::kRecordTypeSRV == rType) || (mDNS::kRecordTypeANY == rType))
                         {
@@ -272,7 +272,7 @@ announcementServiceCallback
                             if (unicast)
                             {
                                 mDNS::query_answer_unicast(sock, &from, addrLen, lSendBuffer, sizeof(lSendBuffer), queryId,
-                                                           StaticCast(mDNS::record_type_t, rType), name.str, name.length,
+                                                           StaticCast(mDNS::record_type_t, rType), name._str, name._length,
                                                            answer, nullptr, 0, additional, additionalCount);
                             }
                             else
@@ -284,8 +284,8 @@ announcementServiceCallback
                     }
                     else
                     {
-                        if ((name.length == serviceData._hostNameQualified.length) &&
-                            (0 == strncmp(name.str, serviceData._hostNameQualified.str, name.length)))
+                        if ((name._length == serviceData._hostNameQualified._length) &&
+                            (0 == strncmp(name._str, serviceData._hostNameQualified._str, name._length)))
                         {
                             if (((mDNS::kRecordTypeA == rType) || (mDNS::kRecordTypeANY == rType)) &&
                                 (AF_INET == serviceData._addressIpv4.sin_family))
@@ -318,7 +318,7 @@ announcementServiceCallback
                                 if (unicast)
                                 {
                                     mDNS::query_answer_unicast(sock, &from, addrLen, lSendBuffer, sizeof(lSendBuffer), queryId,
-                                                               StaticCast(mDNS::record_type_t, rType), name.str, name.length,
+                                                               StaticCast(mDNS::record_type_t, rType), name._str, name._length,
                                                                answer, nullptr, 0, additional, additionalCount);
                                 }
                                 else
@@ -360,7 +360,7 @@ announcementServiceCallback
                                     if (unicast)
                                     {
                                         mDNS::query_answer_unicast(sock, &from, addrLen, lSendBuffer, sizeof(lSendBuffer), queryId,
-                                                                   StaticCast(mDNS::record_type_t, rType), name.str, name.length,
+                                                                   StaticCast(mDNS::record_type_t, rType), name._str, name._length,
                                                                    answer, nullptr, 0, additional, additionalCount);
                                     }
                                     else
@@ -581,7 +581,7 @@ nImO::RegistryContext::makePortAnnouncement
                                                                   nImO::NetworkingContext::gServiceAddressIpv4,
                                                                   sizeof(nImO::NetworkingContext::gServiceAddressIpv4))};
 
-            hostAddress = addressString.str;
+            hostAddress = addressString._str;
             release_mdns_string(addressString);
         }
         else
@@ -592,7 +592,7 @@ nImO::RegistryContext::makePortAnnouncement
                                                                       nImO::NetworkingContext::gServiceAddressIpv6,
                                                                       sizeof(nImO::NetworkingContext::gServiceAddressIpv6))};
 
-                hostAddress = addressString.str;
+                hostAddress = addressString._str;
                 release_mdns_string(addressString);
             }
             else
@@ -673,7 +673,7 @@ nImO::RegistryContext::processMulticastMessages
                                                                                       gServiceAddressIpv4,
                                                                                       sizeof(gServiceAddressIpv4))};
 
-                                hostAddress = addressString.str;
+                                hostAddress = addressString._str;
                                 release_mdns_string(addressString);
                             }
                             else
@@ -684,7 +684,7 @@ nImO::RegistryContext::processMulticastMessages
                                                                                           gServiceAddressIpv6,
                                                                                           sizeof(gServiceAddressIpv6))};
 
-                                    hostAddress = addressString.str;
+                                    hostAddress = addressString._str;
                                     release_mdns_string(addressString);
                                 }
                                 else

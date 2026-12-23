@@ -107,19 +107,19 @@ nImO::AnnounceServiceData::~AnnounceServiceData
     delete[] _serviceNameBuffer;
     release_mdns_string(_hostName);
     release_mdns_string(_hostNameQualified);
-    release_mdns_string(_recordA.name);
-    release_mdns_string(_recordAAAA.name);
-    release_mdns_string(_recordPTR.name);
-    release_mdns_string(_recordPTR.data.ptr.name);
-    release_mdns_string(_recordSRV.name);
-    release_mdns_string(_recordSRV.data.srv.name);
+    release_mdns_string(_recordA._name);
+    release_mdns_string(_recordAAAA._name);
+    release_mdns_string(_recordPTR._name);
+    release_mdns_string(_recordPTR._data._ptr._name);
+    release_mdns_string(_recordSRV._name);
+    release_mdns_string(_recordSRV._data._srv._name);
     release_mdns_string(_serviceInstance);
     release_mdns_string(_serviceName);
     for (size_t ii{0}; ii < kNumTxtRecords; ++ii)
     {
-        release_mdns_string(_recordTXT[ii].name);
-        release_mdns_string(_recordTXT[ii].data.txt.key);
-        release_mdns_string(_recordTXT[ii].data.txt.value);
+        release_mdns_string(_recordTXT[ii]._name);
+        release_mdns_string(_recordTXT[ii]._data._txt._key);
+        release_mdns_string(_recordTXT[ii]._data._txt._value);
     }
     ODL_OBJEXIT(); //####
 } // nImO::AnnounceServiceData::~AnnounceServiceData
@@ -159,13 +159,13 @@ nImO::AnnounceServiceData::setServiceData
             mDNS::string_t  serviceString{make_mdns_string(scratchName.c_str(), scratchName.length())};
             mDNS::string_t  hostNameString{make_mdns_string(hostName.c_str(), hostNameLength)};
             // Build the service instance "<hostname>.<_service-name>._tcp.local." string
-            std::string     serviceInstanceBuffer{hostNameString.str};
+            std::string     serviceInstanceBuffer{hostNameString._str};
 
             serviceInstanceBuffer += "-"s + std::to_string(_port) + "."s;
-            serviceInstanceBuffer += serviceString.str;
+            serviceInstanceBuffer += serviceString._str;
             mDNS::string_t  serviceInstanceString{make_mdns_string(serviceInstanceBuffer.c_str())};
             // Build the "<hostname>.local." string
-            std::string     qualifiedHostnameBuffer{hostNameString.str};
+            std::string     qualifiedHostnameBuffer{hostNameString._str};
 
             qualifiedHostnameBuffer += ".local."s;
             mDNS::string_t  hostnameQualifiedQtring{make_mdns_string(qualifiedHostnameBuffer.c_str())};
@@ -182,30 +182,30 @@ nImO::AnnounceServiceData::setServiceData
 
             // PTR record reverse mapping "<_service-name>._tcp.local." to
             // "<hostname>.<_service-name>._tcp.local."
-            _recordPTR.name.copy(make_mdns_string(_serviceName));
-            _recordPTR.type = mDNS::kRecordTypePTR;
-            _recordPTR.data.ptr.name.copy(make_mdns_string(_serviceInstance));
+            _recordPTR._name.copy(make_mdns_string(_serviceName));
+            _recordPTR._type = mDNS::kRecordTypePTR;
+            _recordPTR._data._ptr._name.copy(make_mdns_string(_serviceInstance));
             // SRV record mapping "<hostname>.<_service-name>._tcp.local." to
             // "<hostname>.local." with port. Set weight & priority to 0.
-            _recordSRV.name.copy(make_mdns_string(_serviceInstance));
-            _recordSRV.type = mDNS::kRecordTypeSRV;
-            _recordSRV.data.srv.name.copy(make_mdns_string(_hostNameQualified));
-            _recordSRV.data.srv.port = _port;
-            _recordSRV.data.srv.priority = 0;
-            _recordSRV.data.srv.weight = 0;
+            _recordSRV._name.copy(make_mdns_string(_serviceInstance));
+            _recordSRV._type = mDNS::kRecordTypeSRV;
+            _recordSRV._data._srv._name.copy(make_mdns_string(_hostNameQualified));
+            _recordSRV._data._srv._port = _port;
+            _recordSRV._data._srv._priority = 0;
+            _recordSRV._data._srv._weight = 0;
             // A/AAAA records mapping "<hostname>.local." to IPv4/IPv6 addresses
-            _recordA.name.copy(make_mdns_string(_hostNameQualified));
-            _recordA.type = mDNS::kRecordTypeA;
-            _recordA.data.a.addr = _addressIpv4;
-            _recordAAAA.name.copy(make_mdns_string(_hostNameQualified));
-            _recordAAAA.type = mDNS::kRecordTypeAAAA;
-            _recordAAAA.data.aaaa.addr = _addressIpv6;
+            _recordA._name.copy(make_mdns_string(_hostNameQualified));
+            _recordA._type = mDNS::kRecordTypeA;
+            _recordA._data._a._addr = _addressIpv4;
+            _recordAAAA._name.copy(make_mdns_string(_hostNameQualified));
+            _recordAAAA._type = mDNS::kRecordTypeAAAA;
+            _recordAAAA._data._aaaa._addr = _addressIpv6;
             // Add TXT records for our service instance name, will be coalesced into
             // one record with both key-value pair strings by the library
-            _recordTXT[0].name.copy(make_mdns_string(_serviceInstance));
-            _recordTXT[0].type = mDNS::kRecordTypeTXT;
-            _recordTXT[0].data.txt.key.copy(make_mdns_string(dataKey.c_str(), dataKey.length()));
-            _recordTXT[0].data.txt.value.copy(make_mdns_string(hostAddress.c_str(), hostAddress.length()));
+            _recordTXT[0]._name.copy(make_mdns_string(_serviceInstance));
+            _recordTXT[0]._type = mDNS::kRecordTypeTXT;
+            _recordTXT[0]._data._txt._key.copy(make_mdns_string(dataKey.c_str(), dataKey.length()));
+            _recordTXT[0]._data._txt._value.copy(make_mdns_string(hostAddress.c_str(), hostAddress.length()));
             okSoFar = true;
             ODL_B1(okSoFar); //####
         }

@@ -412,9 +412,9 @@ queryCallback
 
             if (0 < ttl)
             {
-                handler.processSrvData(srv.port);
+                handler.processSrvData(srv._port);
             }
-            release_mdns_string(srv.name);
+            release_mdns_string(srv._name);
         }
             break;
 
@@ -458,10 +458,10 @@ queryCallback
             {
                 if (0 < ttl)
                 {
-                    handler.processTxtData(lTxtBuffer[itxt].key, lTxtBuffer[itxt].value);
+                    handler.processTxtData(lTxtBuffer[itxt]._key, lTxtBuffer[itxt]._value);
                 }
-                release_mdns_string(lTxtBuffer[itxt].key);
-                release_mdns_string(lTxtBuffer[itxt].value);
+                release_mdns_string(lTxtBuffer[itxt]._key);
+                release_mdns_string(lTxtBuffer[itxt]._value);
             }
         }
             break;

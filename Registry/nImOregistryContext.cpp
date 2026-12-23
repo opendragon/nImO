@@ -130,8 +130,8 @@ announcementServiceCallback
     NIMO_UNUSED_VAR_(recordLength);
     if ((mDNS::kEntryTypeQuestion == entry) && (! lAnnouncerThreadStop))
     {
-        const char  kDnsSd[]{"_services._dns-sd._udp.local."};
-        auto        servicePtr{ReinterpretCast(CPtr(nImO::AnnounceServiceData), userData)};
+        mDNS::string_t  dnsSd{make_mdns_string("_services._dns-sd._udp.local."s)};
+        auto            servicePtr{ReinterpretCast(CPtr(nImO::AnnounceServiceData), userData)};
 
         if (nullptr == servicePtr)
         {
@@ -144,7 +144,7 @@ announcementServiceCallback
             mDNS::string_t                  name{mDNSP::string_extract(data, size, offset, nImO::SearchContext::gNameBuffer,
                                                                        sizeof(nImO::SearchContext::gNameBuffer))};
 
-            if (((sizeof(kDnsSd) - 1) == name._length) && (0 == strncmp(name._str, kDnsSd, sizeof(kDnsSd) - 1)))
+            if (name == dnsSd)
             {
                 if ((mDNS::kRecordTypePTR == rType) || (mDNS::kRecordTypeANY == rType))
                 {
@@ -175,8 +175,7 @@ announcementServiceCallback
             }
             else
             {
-                if ((name._length == serviceData._serviceName._length) &&
-                    (0 == strncmp(name._str, serviceData._serviceName._str, name._length)))
+                if (name == serviceData._serviceName)
                 {
                     if ((mDNS::kRecordTypePTR == rType) || (mDNS::kRecordTypeANY == rType))
                     {
@@ -232,8 +231,7 @@ announcementServiceCallback
                 }
                 else
                 {
-                    if ((name._length == serviceData._serviceInstance._length) &&
-                        (0 == strncmp(name._str, serviceData._serviceInstance._str, name._length)))
+                    if (name == serviceData._serviceInstance)
                     {
                         if ((mDNS::kRecordTypeSRV == rType) || (mDNS::kRecordTypeANY == rType))
                         {
@@ -284,8 +282,7 @@ announcementServiceCallback
                     }
                     else
                     {
-                        if ((name._length == serviceData._hostNameQualified._length) &&
-                            (0 == strncmp(name._str, serviceData._hostNameQualified._str, name._length)))
+                        if (name == serviceData._hostNameQualified)
                         {
                             if (((mDNS::kRecordTypeA == rType) || (mDNS::kRecordTypeANY == rType)) &&
                                 (AF_INET == serviceData._addressIpv4.sin_family))
@@ -376,6 +373,7 @@ announcementServiceCallback
             }
             result = true;
         }
+        release_mdns_string(dnsSd);
     }
     else
     {

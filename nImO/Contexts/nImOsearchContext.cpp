@@ -465,7 +465,6 @@ queryCallback
             break;
 
     }
-//    release_mdns_string(fromAddrStr);
     release_mdns_string(entryStr);
     return true;
 } // queryCallback

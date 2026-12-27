@@ -170,7 +170,7 @@ namespace nImO
             IPv4Port    _matchPort{0};
 
             /*! @brief A buffer for the raw message data. */
-            std::array<char, 2048>  _rawData;
+            std::array<char, kBufferCapacity>   _rawData;
 
             /*! @brief The acceptor TCP connections. */
             SpAcceptorTCP   _tcpAcceptor;

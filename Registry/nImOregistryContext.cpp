@@ -88,7 +88,7 @@ static const std::string    kRegistryActiveKey{"registry active period"};
 static std::atomic_bool lAnnouncerThreadStop;
 
 /*! @brief The buffer used to send replies for mDNS requests. */
-static char lSendBuffer[1024];
+static char lSendBuffer[nImO::kBufferCapacity];
 
 #if defined(__APPLE__)
 # pragma mark Global constants and variables
@@ -122,7 +122,8 @@ announcementServiceCallback
     ODL_I4(rType, rClass, ttl, size); //####
     ODL_I4(nameOffset, nameLength, recordOffset, recordLength); //####
     ODL_P2(data, userData); //####
-    bool    result;
+    bool    result{false};
+    auto    unicast{0 != (rClass & MDNS_UNICAST_RESPONSE)};
 
     NIMO_UNUSED_VAR_(ttl);
     NIMO_UNUSED_VAR_(nameLength);
@@ -141,7 +142,7 @@ announcementServiceCallback
         {
             CRef(nImO::AnnounceServiceData) serviceData{*servicePtr};
             size_t                          offset{nameOffset};
-            mDNS::string_t                  name{mDNSP::string_extract(data, size, offset, nImO::SearchContext::gNameBuffer,
+            auto                            name{mDNSP::string_extract(data, size, offset, nImO::SearchContext::gNameBuffer,
                                                                        sizeof(nImO::SearchContext::gNameBuffer))};
 
             if (name == dnsSd)
@@ -154,11 +155,9 @@ announcementServiceCallback
                     // Answer PTR record reverse mapping "<_service-name>._tcp.local." to
                     // "<hostname>.<_service-name>._tcp.local."
                     mDNS::record_t  answer;
-                    // Send the answer, unicast or multicast depending on flag in query
-                    auto            unicast{0 != (rClass & MDNS_UNICAST_RESPONSE)};
 
+                    // Send the answer, unicast or multicast depending on flag in query
                     answer._name.copy(name);
-                    answer._type = mDNS::kRecordTypePTR;
                     answer._data._ptr._name.copy(serviceData._serviceName);
                     if (unicast)
                     {
@@ -213,9 +212,6 @@ announcementServiceCallback
                             additional[additionalCount].copy(serviceData._recordTXT[ii]);
                         }
                         // Send the answer, unicast or multicast depending on flag in query
-                        auto    unicast{0 != (rClass & MDNS_UNICAST_RESPONSE)};
-
-                        // Send the answer, unicast or multicast depending on flag in query
                         if (unicast)
                         {
                             mDNS::query_answer_unicast(sock, &from, addrLen, lSendBuffer, sizeof(lSendBuffer), queryId,
@@ -265,8 +261,6 @@ announcementServiceCallback
                                 additional[additionalCount].copy(serviceData._recordTXT[ii]);
                             }
                             // Send the answer, unicast or multicast depending on flag in query
-                            auto    unicast{0 != (rClass & MDNS_UNICAST_RESPONSE)};
-
                             if (unicast)
                             {
                                 mDNS::query_answer_unicast(sock, &from, addrLen, lSendBuffer, sizeof(lSendBuffer), queryId,
@@ -310,8 +304,6 @@ announcementServiceCallback
                                     additional[additionalCount].copy(serviceData._recordTXT[ii]);
                                 }
                                 // Send the answer, unicast or multicast depending on flag in query
-                                auto    unicast{0 != (rClass & MDNS_UNICAST_RESPONSE)};
-
                                 if (unicast)
                                 {
                                     mDNS::query_answer_unicast(sock, &from, addrLen, lSendBuffer, sizeof(lSendBuffer), queryId,
@@ -352,8 +344,6 @@ announcementServiceCallback
                                         additional[additionalCount].copy(serviceData._recordTXT[ii]);
                                     }
                                     // Send the answer, unicast or multicast depending on flag in query
-                                    bool    unicast{0 != (rClass & MDNS_UNICAST_RESPONSE)};
-
                                     if (unicast)
                                     {
                                         mDNS::query_answer_unicast(sock, &from, addrLen, lSendBuffer, sizeof(lSendBuffer), queryId,
@@ -557,7 +547,6 @@ nImO::RegistryContext::makePortAnnouncement
     _announceData.reset();
     if (_startAnnouncer)
     {
-//        char        addressBuffer[64];
         std::string hostAddress;
 
         lAnnouncerThreadStop = false;
@@ -596,7 +585,7 @@ nImO::RegistryContext::makePortAnnouncement
             mDNS::record_t    additional[kNumTxtRecords + 3];
             size_t            additionalCount{0};
 
-            memset(additional, 0, sizeof(additional));
+            memset(&additional, 0, sizeof(additional));
             additional[additionalCount++].copy(_announceData->_recordSRV);
             if (AF_INET == _announceData->_addressIpv4.sin_family)
             {
@@ -693,7 +682,7 @@ nImO::RegistryContext::removeAnnouncement
             mDNS::record_t    additional[kNumTxtRecords + 3];
             size_t            additionalCount{0};
 
-            memset(additional, 0, sizeof(additional));
+            memset(&additional, 0, sizeof(additional));
             additional[additionalCount++].copy(_announceData->_recordSRV);
             if (AF_INET == _announceData->_addressIpv4.sin_family)
             {

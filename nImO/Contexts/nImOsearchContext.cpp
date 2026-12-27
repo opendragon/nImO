@@ -388,7 +388,7 @@ queryCallback
     {
         case mDNS::kRecordTypePTR:
         {
-            mDNS::string_t    nameStr{mDNS::record_parse_ptr(data, size, recordOffset, recordLength, nImO::SearchContext::gNameBuffer,
+            auto    nameStr{mDNS::record_parse_ptr(data, size, recordOffset, recordLength, nImO::SearchContext::gNameBuffer,
                                                              sizeof(nImO::SearchContext::gNameBuffer))};
 
             if (0 < ttl)
@@ -405,7 +405,7 @@ queryCallback
 
         case mDNS::kRecordTypeSRV:
         {
-            mDNS::record_srv_t    srv{mDNS::record_parse_srv(data, size, recordOffset, recordLength, nImO::SearchContext::gNameBuffer,
+            auto    srv{mDNS::record_parse_srv(data, size, recordOffset, recordLength, nImO::SearchContext::gNameBuffer,
                                                              sizeof(nImO::SearchContext::gNameBuffer))};
 
             if (0 < ttl)
@@ -446,7 +446,7 @@ queryCallback
 
         case mDNS::kRecordTypeTXT:
         {
-            size_t    parsed{mDNS::record_parse_txt(data, size, recordOffset, recordLength, lTxtBuffer, numElementsInArray(lTxtBuffer))};
+            auto    parsed{mDNS::record_parse_txt(data, size, recordOffset, recordLength, lTxtBuffer, numElementsInArray(lTxtBuffer))};
 
             for (size_t itxt{0}; itxt < parsed; ++itxt)
             {

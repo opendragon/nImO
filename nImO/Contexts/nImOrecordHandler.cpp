@@ -40,7 +40,7 @@
 
 #include <Contexts/nImOsearchContext.h>
 
-#include <odlEnable.h>
+//#include <odlEnable.h>
 #include <odlInclude.h>
 
 #if defined(__APPLE__)
@@ -106,7 +106,7 @@ nImO::RecordHandler::firstPartOfPath
     }
     else
     {
-        outString = inString.substr(0, period - 1);
+        outString = inString.substr(0, period);
     }
     ODL_EXIT_s(outString); //####
     return outString;

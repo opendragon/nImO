@@ -113,7 +113,7 @@ namespace nImO
             // Private fields.
 
             /*! @brief A buffer for the raw message data. */
-            std::array<char, 2048>  _data;
+            std::array<char, kBufferCapacity>   _data;
 
             /*! @brief Where to store received messages. */
             Ref(nImO::ReceiveQueue) _queue;

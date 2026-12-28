@@ -380,7 +380,7 @@ queryCallback
     NIMO_UNUSED_VAR_(rClass);
     NIMO_UNUSED_VAR_(nameLength);
     auto                        workOffset{nameOffset};
-    mDNS::string_t              entryStr{mDNSP::string_extract(data, size, workOffset, lEntryBuffer, sizeof(lEntryBuffer))};
+    mDNS::string_t              entryStr{mDNS::string_extract(data, size, workOffset, lEntryBuffer, sizeof(lEntryBuffer))};
     auto                        handlerPtr{ReinterpretCast(Ptr(nImO::RecordHandler), userData)};
     Ref(nImO::RecordHandler)    handler{*handlerPtr};
 
@@ -393,13 +393,13 @@ queryCallback
 
             if (0 < ttl)
             {
-                handler.processPtrData(mdns_string_to_std_string(entryStr), entry, mdns_string_to_std_string(nameStr));
+                handler.processPtrData(mDNS::string_to_std_string(entryStr), entry, mDNS::string_to_std_string(nameStr));
             }
             else
             {
                 handler.markDone();
             }
-            release_mdns_string(nameStr);
+            mDNS::release_string(nameStr);
         }
             break;
 
@@ -412,7 +412,7 @@ queryCallback
             {
                 handler.processSrvData(srv._port);
             }
-            release_mdns_string(srv._name);
+            mDNS::release_string(srv._name);
         }
             break;
 
@@ -425,7 +425,7 @@ queryCallback
 
             if (0 < ttl)
             {
-                handler.processAData(mdns_string_to_std_string(entryStr), addrStr);
+                handler.processAData(mDNS::string_to_std_string(entryStr), addrStr);
             }
         }
             break;
@@ -439,7 +439,7 @@ queryCallback
 
             if (0 < ttl)
             {
-                handler.processAaaaData(mdns_string_to_std_string(entryStr), addrStr);
+                handler.processAaaaData(mDNS::string_to_std_string(entryStr), addrStr);
             }
         }
             break;
@@ -452,11 +452,11 @@ queryCallback
             {
                 if (0 < ttl)
                 {
-                    handler.processTxtData(mdns_string_to_std_string(lTxtBuffer[itxt]._key),
-                                           mdns_string_to_std_string(lTxtBuffer[itxt]._value));
+                    handler.processTxtData(mDNS::string_to_std_string(lTxtBuffer[itxt]._key),
+                                           mDNS::string_to_std_string(lTxtBuffer[itxt]._value));
                 }
-                release_mdns_string(lTxtBuffer[itxt]._key);
-                release_mdns_string(lTxtBuffer[itxt]._value);
+                mDNS::release_string(lTxtBuffer[itxt]._key);
+                mDNS::release_string(lTxtBuffer[itxt]._value);
             }
         }
             break;
@@ -465,7 +465,7 @@ queryCallback
             break;
 
     }
-    release_mdns_string(entryStr);
+    mDNS::release_string(entryStr);
     return true;
 } // queryCallback
 

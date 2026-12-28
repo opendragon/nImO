@@ -131,7 +131,7 @@ announcementServiceCallback
     NIMO_UNUSED_VAR_(recordLength);
     if ((mDNS::kEntryTypeQuestion == entry) && (! lAnnouncerThreadStop))
     {
-        mDNS::string_t  dnsSd{make_mdns_string("_services._dns-sd._udp.local."s)};
+        mDNS::string_t  dnsSd{mDNS::make_string("_services._dns-sd._udp.local."s)};
         auto            servicePtr{ReinterpretCast(CPtr(nImO::AnnounceServiceData), userData)};
 
         if (nullptr == servicePtr)
@@ -142,8 +142,8 @@ announcementServiceCallback
         {
             CRef(nImO::AnnounceServiceData) serviceData{*servicePtr};
             size_t                          offset{nameOffset};
-            auto                            name{mDNSP::string_extract(data, size, offset, nImO::SearchContext::gNameBuffer,
-                                                                       sizeof(nImO::SearchContext::gNameBuffer))};
+            auto                            name{mDNS::string_extract(data, size, offset, nImO::SearchContext::gNameBuffer,
+                                                                      sizeof(nImO::SearchContext::gNameBuffer))};
 
             if (name == dnsSd)
             {
@@ -363,7 +363,7 @@ announcementServiceCallback
             }
             result = true;
         }
-        release_mdns_string(dnsSd);
+        mDNS::release_string(dnsSd);
     }
     else
     {

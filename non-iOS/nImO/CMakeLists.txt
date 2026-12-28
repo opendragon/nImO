@@ -218,6 +218,7 @@ add_library(${THIS_TARGET}
             "${THIS_SOURCE_DIR}/nImOstandardErrorCallback.cpp"
             "${THIS_SOURCE_DIR}/nImOstandardOptions.cpp"
             "${THIS_SOURCE_DIR}/nImOstopInputCallback.cpp"
+            "${mdns_plusplus_INCLUDE_DIRS}/mdns.cpp"
             "${nImO_THIRD_PARTY_DIR}/optionparser.cpp"
             "${nImO_THIRD_PARTY_DIR}/whereami.c")
 

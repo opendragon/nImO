@@ -152,27 +152,24 @@ nImO::LoadConfiguration
 {
     ODL_ENTER(); //####
     ODL_S1s(configFilePath); //####
-    boost::filesystem::path workingPath;
+    boost::filesystem::path workingPath{configFilePath};
 
-    // First, identify the configuration file to be used - specified file, file in current directory, file in home folder, default file
-    if (configFilePath.empty())
+    // Identify the configuration file to be used - specified file, file in current directory, file in home folder, default file
+    if ((! boost::filesystem::exists(workingPath)) || configFilePath.empty())
     {
         auto    currentDirectory{boost::filesystem::current_path()};
-        auto    homeDirectory{boost::process::environment::home()};
 
         workingPath = (currentDirectory / nImO_CONFIG_FILE_NAME_);
         if (! boost::filesystem::exists(workingPath))
         {
+            auto    homeDirectory{boost::process::environment::home()};
+
             workingPath = (homeDirectory / nImO_CONFIG_FILE_NAME_);
             if (! boost::filesystem::exists(workingPath))
             {
                 workingPath = kDefaultConfigFilePath;
             }
         }
-    }
-    else
-    {
-        workingPath = configFilePath;
     }
     std::ifstream   inStream{workingPath.string()};
 

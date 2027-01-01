@@ -126,6 +126,10 @@ main
         try
         {
             nImO::SetSignalHandlers(nImO::CatchSignal);
+            if (nImO::ForceLogging())
+            {
+                optionValues._logging = true;
+            }
             auto                ourContext{std::make_shared<nImO::UtilityContext>("addChannel"s, optionValues._logging)};
             nImO::Connection    registryConnection;
 

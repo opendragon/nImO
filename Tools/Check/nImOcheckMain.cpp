@@ -113,6 +113,10 @@ main
         try
         {
             nImO::SetSignalHandlers(nImO::CatchSignal);
+            if (nImO::ForceLogging())
+            {
+                optionValues._logging = true;
+            }
             nImO::DisableWaitForRegistry(true);
             auto    ourContext{std::make_shared<nImO::UtilityContext>("check"s, optionValues._logging)};
 

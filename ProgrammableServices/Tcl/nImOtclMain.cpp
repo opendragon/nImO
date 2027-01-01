@@ -131,6 +131,10 @@ main
             {
                 nImO::SetSignalHandlers(nImO::CatchSignal);
             }
+            if (nImO::ForceLogging())
+            {
+                optionValues._logging = true;
+            }
             std::string         thisService{"Tcl"s};
             auto                nodeName{nImO::ConstructNodeName(optionValues._node, optionValues._randomNodeName, thisService, optionValues._tag,
                                                                  ! optionValues._suppressStandardSuffix)};

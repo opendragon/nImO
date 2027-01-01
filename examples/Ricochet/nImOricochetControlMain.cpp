@@ -115,6 +115,10 @@ main
             nImO::SetSignalHandlers(nImO::CatchSignal);
             nImO::MiscellaneousContext  ourContext;
 
+            if (nImO::ForceLogging())
+            {
+                optionValues._logging = true;
+            }
 std::cerr << "** Unimplemented **\n";
             std::cout << progName << " ready.\n";
             std::cout.flush();

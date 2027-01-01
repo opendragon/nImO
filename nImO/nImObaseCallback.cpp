@@ -76,6 +76,13 @@
 # pragma mark Constructors and Destructors
 #endif // defined(__APPLE__)
 
+nImO::BaseCallback::~BaseCallback
+    (void)
+{
+    ODL_OBJENTER(); //####
+    ODL_OBJEXIT(); //####
+} // nImO::BaseCallback::~BaseCallback
+
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
 #endif // defined(__APPLE__)

@@ -546,6 +546,10 @@ main
         try
         {
             nImO::SetSignalHandlers(nImO::CatchSignal);
+            if (nImO::ForceLogging())
+            {
+                optionValues._logging = true;
+            }
             auto                ourContext{std::make_shared<nImO::UtilityContext>("getParameter"s, optionValues._logging)};
             auto                nodeName{firstArg->getCurrentValue()};
             nImO::Connection    registryConnection;

@@ -182,6 +182,12 @@ namespace nImO
     CheckArgumentDescriptions
         (CRef(DescriptorVector) argumentList);
 
+    /*! @brief Return @c true if the configuration file requests logging.
+     @return @c true if the configuration file requests logging. */
+    bool
+    ForceLogging
+        (void);
+
     /*! @brief Get a value associated with the provided key in the configuration data.
      @param[in] key The key took look up in the configuration data.
      @return The associated value if found, or 'empty'. */

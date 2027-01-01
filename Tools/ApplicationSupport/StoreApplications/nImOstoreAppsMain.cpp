@@ -109,6 +109,10 @@ main
         try
         {
             nImO::SetSignalHandlers(nImO::CatchSignal);
+            if (nImO::ForceLogging())
+            {
+                optionValues._logging = true;
+            }
             auto                nodeName{nImO::GetShortComputerName()};
             auto                ourContext{std::make_shared<nImO::UtilityContext>("storeApps"s, optionValues._logging)};
             nImO::Connection    registryConnection;

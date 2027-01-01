@@ -306,6 +306,10 @@ main
             {
                 nImO::SetSignalHandlers(nImO::CatchSignal);
             }
+            if (nImO::ForceLogging())
+            {
+                optionValues._logging = true;
+            }
             std::string         thisService{"Launcher"s};
             auto                nodeName{nImO::ConstructNodeName(optionValues._node, optionValues._randomNodeName, thisService, optionValues._tag, false)};
             auto                ourContext{std::make_shared<nImO::LauncherContext>(argc, argv, thisService, optionValues._logging, nodeName)};

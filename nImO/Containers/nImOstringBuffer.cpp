@@ -178,7 +178,7 @@ nImO::StringBuffer::addBuffer
     addString(inBuffer.getString());
     ODL_OBJEXIT_P(this); //####
     return *this;
-}   // nImO::StringBuffer::addBuffer
+} // nImO::StringBuffer::addBuffer
 
 nImO::StringBuffer &
 nImO::StringBuffer::addBytes

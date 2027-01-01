@@ -40,6 +40,7 @@
 
 #include <BasicTypes/nImOaddress.h>
 #include <BasicTypes/nImOinteger.h>
+#include <BasicTypes/nImOlogical.h>
 #include <BasicTypes/nImOstring.h>
 #include <nImOstandardOptions.h>
 
@@ -313,7 +314,7 @@ nImO::NetworkingContext::addCustomThread
         _pool.add_thread(customThread);
     }
     ODL_OBJEXIT(); //####
-}   // nImO::NetworkingContext::addCustomThread
+} // nImO::NetworkingContext::addCustomThread
 
 Ptr(nImO::InputOutputContext)
 nImO::NetworkingContext::asInputOutputContext

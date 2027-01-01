@@ -115,6 +115,10 @@ main
         nImO::LoadConfiguration(optionValues._configFilePath);
         try
         {
+            if (nImO::ForceLogging())
+            {
+                optionValues._logging = true;
+            }
             nImO::NetworkingContext ourContext{"post"s, optionValues._logging};
             auto                    header{secondArg->getCurrentValue()};
             auto                    readFromStdin{firstArg->getCurrentValue()};

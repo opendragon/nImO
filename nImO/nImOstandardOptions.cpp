@@ -39,6 +39,7 @@
 #include <nImOstandardOptions.h>
 
 #include <ArgumentDescriptors/nImObaseArgumentDescriptor.h>
+#include <BasicTypes/nImOlogical.h>
 #include <BasicTypes/nImOstring.h>
 #include <BasicTypes/nImOvalue.h>
 #include <Containers/nImOmap.h>
@@ -75,6 +76,9 @@ static const std::string    kDefaultConfigFilePath{nImO_RUN_CONFIG_DIR_ nImO_CON
 
 /*! @brief The loaded configuration values. */
 static nImO::SpValue    lConfigurationValues;
+
+/*! @brief The key for the logger on value in the configuration file. */
+static const std::string    kLoggerOnKey{"logger on"s};
 
 #if defined(__APPLE__)
 # pragma mark Global constants and variables
@@ -123,6 +127,31 @@ nImO::CheckArgumentDescriptions
     }
     ODL_EXIT(); //####
 } // nImO::CheckArgumentDescriptions
+
+bool
+nImO::ForceLogging
+    (void)
+{
+    ODL_OBJENTER(); //####
+    auto    isForced{false};
+    auto    retValue{GetConfiguredValue(kLoggerOnKey)};
+
+    if (retValue)
+    {
+        SpValue actualValue{*retValue};
+
+        if (auto asLogical{actualValue->asLogical()}; nullptr == asLogical)
+        {
+            std::cerr << "Invalid option (" << kLoggerOnKey << ") in configuration file; ignored.\n";
+        }
+        else
+        {
+            isForced = asLogical->getValue();
+        }
+    }
+    ODL_OBJEXIT_B(isForced); //####
+    return isForced;
+} // nImO::ForceLogging
 
 boost::optional<nImO::SpValue>
 nImO::GetConfiguredValue
@@ -180,13 +209,13 @@ nImO::LoadConfiguration
         inStream >> readString;
         if (auto readValue{readString.convertToValue()}; readValue)
         {
+            // Check the structure of the value read.
             if (nullptr == readValue->asMap())
             {
                 std::cerr << "Warning: configuration file did not have the correct structure.\n";
             }
             else
             {
-                // Check the structure of the value read.
                 lConfigurationValues = readValue;
             }
         }

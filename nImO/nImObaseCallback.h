@@ -80,6 +80,10 @@ namespace nImO
                 return _failureReason;
             }
 
+            /*! @brief The destructor. */
+            virtual ~BaseCallback
+                (void);
+
         protected :
             // Protected methods.
 

@@ -167,6 +167,10 @@ main
             {
                 nImO::SetSignalHandlers(nImO::CatchSignal);
             }
+            if (nImO::ForceLogging())
+            {
+                optionValues._logging = true;
+            }
             nImO::DisableWaitForRegistry(true);
             std::string thisService{"Registry"s};
             auto        ourContext{std::make_shared<nImO::RegistryContext>(argc, argv, thisService + "-"s, optionValues._logging, true)};

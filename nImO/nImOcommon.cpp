@@ -44,7 +44,6 @@
 #include <BasicTypes/nImOlogical.h>
 #include <Contexts/nImOcontext.h>
 
-#include <boost/version.hpp>
 #include <random>
 #include <regex>
 #include <string>

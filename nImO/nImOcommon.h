@@ -95,7 +95,9 @@ using namespace std::string_literals;
 #  pragma clang diagnostic push
 #  pragma clang diagnostic ignored "-Wdeprecated-declarations"
 # endif // defined(__APPLE__)
+# include <boost/algorithm/string/join.hpp>
 # include <boost/asio.hpp>
+# include <boost/filesystem.hpp>
 # include <boost/optional.hpp>
 # include <boost/version.hpp>
 # pragma clang diagnostic push

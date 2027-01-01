@@ -65,6 +65,8 @@
 /*! @brief The default location of the configuration file. */
 # define nImO_RUN_CONFIG_DIR_ "@nImO_RUN_CONFIG_DIR_@"
 
+# define nImO_CONFIG_FILE_NAME_ "@nImO_CONFIG_FILE_NAME_@"
+
 /*! @brief The default location of installed executables. */
 # define nImO_BIN_DIR_ "@CMAKE_INSTALL_PREFIX@/bin/"
 

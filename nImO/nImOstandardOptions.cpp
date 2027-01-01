@@ -71,7 +71,7 @@
 #endif // defined(__APPLE__)
 
 /*! @brief The default path to the configuration file. */
-static const std::string    kDefaultConfigFilePath{nImO_RUN_CONFIG_DIR_ "nimo-config.txt"};
+static const std::string    kDefaultConfigFilePath{nImO_RUN_CONFIG_DIR_ nImO_CONFIG_FILE_NAME_};
 
 /*! @brief The loaded configuration values. */
 static nImO::SpValue    lConfigurationValues;
@@ -152,17 +152,29 @@ nImO::LoadConfiguration
 {
     ODL_ENTER(); //####
     ODL_S1s(configFilePath); //####
-    std::string workingPath;
+    boost::filesystem::path workingPath;
 
+    // First, identify the configuration file to be used - specified file, file in current directory, file in home folder, default file
     if (configFilePath.empty())
     {
-        workingPath = kDefaultConfigFilePath;
+        auto    currentDirectory{boost::filesystem::current_path()};
+        auto    homeDirectory{boost::process::environment::home()};
+
+        workingPath = (currentDirectory / nImO_CONFIG_FILE_NAME_);
+        if (! boost::filesystem::exists(workingPath))
+        {
+            workingPath = (homeDirectory / nImO_CONFIG_FILE_NAME_);
+            if (! boost::filesystem::exists(workingPath))
+            {
+                workingPath = kDefaultConfigFilePath;
+            }
+        }
     }
     else
     {
         workingPath = configFilePath;
     }
-    std::ifstream   inStream{workingPath};
+    std::ifstream   inStream{workingPath.string()};
 
     if (inStream)
     {

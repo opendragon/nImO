@@ -163,6 +163,7 @@ list(APPEND CMAKE_PREFIX_PATH $ENV{CMAKE_PREFIX_PATH})
 
 set(nImO_SQLITE_DIR "${PROJECT_SOURCE_DIR}/../SQLite")
 set(nImO_THIRD_PARTY_DIR "${PROJECT_SOURCE_DIR}/../ThirdParty")
+set(nImO_CONFIG_FILE_NAME_ "nimo-config.txt")
 
 if(WIN32)
     set(nImO_RUN_CONFIG_DIR_ "C:/nImO/")
@@ -241,7 +242,7 @@ install(FILES
         COMPONENT scripts)
 
 install(FILES
-        ${CMAKE_CURRENT_BINARY_DIR}/nimo-config.txt
+        ${CMAKE_CURRENT_BINARY_DIR}/${nImO_CONFIG_FILE_NAME_}
         ${CMAKE_CURRENT_BINARY_DIR}/nimo-services.txt
         DESTINATION ${nImO_RUN_CONFIG_DIR_}
         COMPONENT configurations)
